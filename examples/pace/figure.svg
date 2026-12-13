@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 684" width="1400" height="684">
+<defs>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
+<linearGradient id="gHeader" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f5"/><stop offset="1" stop-color="#d8d8d8"/></linearGradient>
+<linearGradient id="gEnc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8ea3de"/><stop offset="0.55" stop-color="#d8b2c8"/><stop offset="1" stop-color="#f0818f"/></linearGradient>
+<linearGradient id="gStream" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cf2f43"/></linearGradient>
+<linearGradient id="gDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eefb"/><stop offset="1" stop-color="#5b7fd0"/></linearGradient>
+<linearGradient id="gBlockArrow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9bbe8"/><stop offset="1" stop-color="#4f73c9"/></linearGradient>
+<linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2301f"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient>
+<linearGradient id="gDouble" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e05265"/><stop offset="1" stop-color="#6f8bd3"/></linearGradient>
+</defs>
+<rect width="1400" height="684" fill="#fff"/>
+<text x="700.0" y="30" fill="#2f55b0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="27" font-weight="bold" font-style="normal" text-anchor="middle" >PACE: Pathology-Aware Continual Editing for Few-Shot Out-of-Domain Adaptation</text>
+<text x="700.5" y="30" fill="#2f55b0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="27" font-weight="bold" font-style="normal" text-anchor="middle" >PACE: Pathology-Aware Continual Editing for Few-Shot Out-of-Domain Adaptation</text>
+<rect x="4" y="50" width="1392" height="296" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.4" stroke-dasharray="6 4" />
+<rect x="7" y="53.5" width="1392" height="36" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="4" y="50" width="1392" height="36" rx="0" fill="url(#gHeader)" stroke="#b5b5b5" stroke-width="1.2" />
+<text x="700.0" y="76.05" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Task Pathology Knowledge Acquisition</text>
+<text x="700.5" y="76.05" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Task Pathology Knowledge Acquisition</text>
+<rect x="62" y="106" width="7" height="222" fill="url(#gStream)"/>
+<polygon points="65.5,96 75,114 56,114" fill="#cf2f43"/>
+<text x="36" y="216" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" transform="rotate(90 36 216)">Tasks Stream</text>
+<text x="36.5" y="216" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" transform="rotate(90 36 216)">Tasks Stream</text>
+<clipPath id="h1"><rect x="84" y="104" width="116" height="58"/></clipPath>
+<g clip-path="url(#h1)">
+<rect x="84" y="104" width="116" height="58" fill="#f2b7cf"/>
+<ellipse cx="121.6" cy="112.7" rx="8.9" ry="2.4" transform="rotate(24 121.6 112.7)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="126.4" cy="107.4" rx="7.6" ry="2.2" transform="rotate(107 126.4 107.4)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="92.1" cy="109.3" rx="6.8" ry="7.0" transform="rotate(57 92.1 109.3)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="157.2" cy="137.8" rx="3.6" ry="5.5" transform="rotate(56 157.2 137.8)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="89.4" cy="153.8" rx="5.6" ry="2.9" transform="rotate(146 89.4 153.8)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="119.8" cy="151.3" rx="4.6" ry="5.5" transform="rotate(95 119.8 151.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="95.3" cy="145.3" rx="8.1" ry="5.7" transform="rotate(174 95.3 145.3)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="145.7" cy="149.1" rx="7.2" ry="7.5" transform="rotate(76 145.7 149.1)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="112.8" cy="114.4" rx="10.0" ry="2.5" transform="rotate(134 112.8 114.4)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="141.4" cy="123.9" rx="7.0" ry="5.7" transform="rotate(30 141.4 123.9)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="143.4" cy="113.6" rx="6.1" ry="7.6" transform="rotate(10 143.4 113.6)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="195.6" cy="108.5" rx="8.0" ry="6.7" transform="rotate(87 195.6 108.5)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="164.7" cy="138.5" rx="8.2" ry="4.7" transform="rotate(69 164.7 138.5)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="139.0" cy="142.5" rx="3.5" ry="6.2" transform="rotate(174 139.0 142.5)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="179.3" cy="120.5" rx="6.5" ry="6.0" transform="rotate(118 179.3 120.5)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="125.2" cy="139.4" rx="7.4" ry="3.3" transform="rotate(33 125.2 139.4)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="169.7" cy="127.1" rx="11.3" ry="5.0" transform="rotate(114 169.7 127.1)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="130.6" cy="120.1" rx="4.2" ry="4.6" transform="rotate(71 130.6 120.1)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="165.9" cy="161.2" rx="9.1" ry="4.3" transform="rotate(38 165.9 161.2)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="93.6" cy="112.8" rx="8.9" ry="2.1" transform="rotate(46 93.6 112.8)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="114.5" cy="104.2" rx="6.8" ry="4.2" transform="rotate(81 114.5 104.2)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="194.6" cy="144.0" rx="7.6" ry="5.7" transform="rotate(116 194.6 144.0)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="188.3" cy="149.2" rx="10.9" ry="6.8" transform="rotate(101 188.3 149.2)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="130.3" cy="110.0" rx="8.7" ry="2.4" transform="rotate(53 130.3 110.0)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="135.1" cy="110.4" rx="8.4" ry="2.6" transform="rotate(38 135.1 110.4)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="146.2" cy="159.0" rx="8.5" ry="2.4" transform="rotate(157 146.2 159.0)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="127.6" cy="140.8" rx="11.6" ry="5.6" transform="rotate(31 127.6 140.8)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="97.4" cy="132.3" rx="11.8" ry="4.9" transform="rotate(21 97.4 132.3)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="100.7" cy="147.5" rx="9.7" ry="4.9" transform="rotate(132 100.7 147.5)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="86.7" cy="159.2" rx="7.8" ry="2.9" transform="rotate(6 86.7 159.2)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="171.9" cy="121.3" rx="8.8" ry="2.5" transform="rotate(132 171.9 121.3)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="126.5" cy="113.7" rx="9.9" ry="5.2" transform="rotate(84 126.5 113.7)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="157.8" cy="139.6" rx="10.1" ry="6.5" transform="rotate(61 157.8 139.6)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="178.9" cy="146.9" rx="5.0" ry="5.1" transform="rotate(7 178.9 146.9)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="198.8" cy="149.8" rx="7.3" ry="3.2" transform="rotate(88 198.8 149.8)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="135.9" cy="158.3" rx="11.9" ry="7.7" transform="rotate(20 135.9 158.3)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="109.6" cy="117.2" rx="4.8" ry="3.2" transform="rotate(156 109.6 117.2)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="181.5" cy="131.8" rx="8.9" ry="6.8" transform="rotate(169 181.5 131.8)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="97.9" cy="126.5" rx="9.4" ry="3.2" transform="rotate(111 97.9 126.5)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="175.5" cy="123.3" rx="10.2" ry="7.8" transform="rotate(118 175.5 123.3)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="130.6" cy="158.9" rx="9.5" ry="3.0" transform="rotate(7 130.6 158.9)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="101.5" cy="156.5" rx="10.3" ry="2.9" transform="rotate(121 101.5 156.5)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="160.2" cy="124.3" rx="7.9" ry="2.8" transform="rotate(166 160.2 124.3)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="95.9" cy="147.5" rx="4.3" ry="7.9" transform="rotate(54 95.9 147.5)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="87.2" cy="116.3" rx="7.5" ry="6.6" transform="rotate(66 87.2 116.3)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="147.1" cy="152.4" rx="3.5" ry="6.4" transform="rotate(169 147.1 152.4)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="151.7" cy="156.4" rx="6.8" ry="7.5" transform="rotate(33 151.7 156.4)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="145.7" cy="134.4" rx="3.2" ry="4.6" transform="rotate(155 145.7 134.4)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="84.5" cy="150.4" rx="4.6" ry="4.8" transform="rotate(142 84.5 150.4)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="91.2" cy="143.6" rx="7.8" ry="4.9" transform="rotate(143 91.2 143.6)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="90.6" cy="115.1" rx="3.4" ry="2.6" transform="rotate(143 90.6 115.1)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="87.2" cy="155.9" rx="3.6" ry="4.0" transform="rotate(155 87.2 155.9)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="143.4" cy="144.2" rx="7.1" ry="5.2" transform="rotate(129 143.4 144.2)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="193.2" cy="144.6" rx="10.9" ry="7.7" transform="rotate(143 193.2 144.6)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="187.6" cy="115.8" rx="7.0" ry="4.5" transform="rotate(113 187.6 115.8)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="120.7" cy="142.9" rx="6.9" ry="3.3" transform="rotate(31 120.7 142.9)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="188.1" cy="113.0" rx="9.4" ry="6.0" transform="rotate(64 188.1 113.0)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="186.4" cy="160.1" rx="5.0" ry="7.7" transform="rotate(124 186.4 160.1)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="102.9" cy="142.7" rx="5.0" ry="6.2" transform="rotate(103 102.9 142.7)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="123.3" cy="115.4" rx="5.9" ry="6.3" transform="rotate(86 123.3 115.4)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="148.3" cy="129.5" rx="3.2" ry="4.0" transform="rotate(75 148.3 129.5)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="143.4" cy="107.7" rx="11.9" ry="6.7" transform="rotate(21 143.4 107.7)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="114.8" cy="106.3" rx="10.0" ry="3.6" transform="rotate(108 114.8 106.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="182.6" cy="143.2" rx="11.5" ry="4.4" transform="rotate(131 182.6 143.2)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="150.2" cy="144.6" rx="3.8" ry="2.3" transform="rotate(108 150.2 144.6)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="187.9" cy="119.6" rx="3.2" ry="2.5" transform="rotate(21 187.9 119.6)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="154.5" cy="116.9" rx="5.4" ry="2.7" transform="rotate(86 154.5 116.9)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="199.3" cy="128.2" rx="11.2" ry="5.7" transform="rotate(134 199.3 128.2)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="166.3" cy="158.4" rx="11.7" ry="3.6" transform="rotate(51 166.3 158.4)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="192.1" cy="140.5" rx="7.8" ry="3.2" transform="rotate(128 192.1 140.5)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="162.0" cy="119.7" rx="10.2" ry="8.0" transform="rotate(3 162.0 119.7)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="86.1" cy="133.3" rx="11.8" ry="5.1" transform="rotate(114 86.1 133.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="96.3" cy="151.5" rx="6.9" ry="5.0" transform="rotate(129 96.3 151.5)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="119.7" cy="116.5" rx="5.1" ry="3.2" transform="rotate(103 119.7 116.5)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="198.8" cy="160.9" rx="4.5" ry="1.6" fill="#5b2f7d"/>
+<ellipse cx="169.9" cy="118.8" rx="2.5" ry="1.8" fill="#7c4aa0"/>
+<ellipse cx="185.0" cy="142.9" rx="2.8" ry="2.1" fill="#7c4aa0"/>
+<ellipse cx="89.2" cy="114.8" rx="2.8" ry="1.6" fill="#7c4aa0"/>
+<ellipse cx="195.6" cy="160.4" rx="3.6" ry="2.1" fill="#7c4aa0"/>
+<ellipse cx="109.3" cy="114.6" rx="3.0" ry="1.8" fill="#7c4aa0"/>
+<ellipse cx="142.3" cy="115.7" rx="3.5" ry="1.6" fill="#7c4aa0"/>
+<ellipse cx="178.8" cy="112.3" rx="3.8" ry="2.4" fill="#7c4aa0"/>
+<ellipse cx="119.3" cy="117.5" rx="3.8" ry="2.7" fill="#6d3b8f"/>
+<ellipse cx="160.3" cy="145.5" rx="4.6" ry="2.4" fill="#7c4aa0"/>
+<ellipse cx="167.6" cy="132.7" rx="2.9" ry="2.8" fill="#6d3b8f"/>
+<ellipse cx="89.1" cy="152.4" rx="4.7" ry="2.9" fill="#5b2f7d"/>
+<ellipse cx="165.3" cy="133.3" rx="4.7" ry="3.1" fill="#5b2f7d"/>
+<ellipse cx="180.9" cy="150.7" rx="4.5" ry="2.8" fill="#5b2f7d"/>
+<ellipse cx="163.2" cy="144.2" rx="2.7" ry="1.7" fill="#6d3b8f"/>
+<ellipse cx="157.9" cy="159.7" rx="3.1" ry="2.5" fill="#6d3b8f"/>
+<ellipse cx="156.8" cy="140.3" rx="4.0" ry="2.6" fill="#6d3b8f"/>
+<ellipse cx="137.0" cy="108.1" rx="4.8" ry="3.4" fill="#6d3b8f"/>
+<ellipse cx="160.5" cy="107.8" rx="4.2" ry="2.1" fill="#6d3b8f"/>
+<ellipse cx="182.2" cy="117.6" rx="4.3" ry="2.1" fill="#5b2f7d"/>
+<ellipse cx="197.2" cy="132.6" rx="3.1" ry="2.6" fill="#5b2f7d"/>
+<ellipse cx="117.3" cy="106.7" rx="3.9" ry="2.0" fill="#5b2f7d"/>
+<ellipse cx="101.1" cy="118.7" rx="4.2" ry="2.2" fill="#5b2f7d"/>
+<ellipse cx="99.5" cy="132.0" rx="3.5" ry="3.5" fill="#6d3b8f"/>
+<ellipse cx="164.3" cy="143.2" rx="2.9" ry="2.6" fill="#7c4aa0"/>
+</g>
+<rect x="84" y="104" width="116" height="58" rx="0" fill="none" stroke="#7a4b8c" stroke-width="1.2" />
+<rect x="84" y="162" width="116" height="24" rx="0" fill="#f8d3da" stroke="#d9798b" stroke-width="1.2" />
+<text x="142" y="180" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<text x="142.5" y="180" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<polygon points="212.0,160.0 215.2,167.6 223.4,168.3 217.1,173.7 219.1,181.7 212.0,177.4 204.9,181.7 206.9,173.7 200.6,168.3 208.8,167.6" fill="#f7c6cf" stroke="#d63447" stroke-width="2" stroke-linejoin="round"/>
+<text x="228" y="179" fill="#d63447" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="start" >PAPF</text>
+<text x="228.5" y="179" fill="#d63447" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="start" >PAPF</text>
+<rect x="84" y="198" width="136" height="128" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.3" stroke-dasharray="5 3" />
+<rect x="94" y="207" width="116" height="24" rx="0" fill="#fbe2e7" stroke="none" stroke-width="1.5" />
+<text x="152" y="225" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >Organs</text>
+<rect x="94" y="238" width="116" height="24" rx="0" fill="#b9c6ea" stroke="none" stroke-width="1.5" />
+<text x="152" y="256" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >Tissues</text>
+<text x="152" y="278" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >...</text>
+<text x="152" y="312" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >Historical tasks</text>
+<line x1="224" y1="214" x2="268.9" y2="214.0" stroke="#d63447" stroke-width="5.5" stroke-linecap="butt"/>
+<polygon points="286.0,214.0 268.4,222.4 268.4,205.6" fill="#d63447"/>
+<polygon points="292.0,112.0 392.0,135.0 392.0,285.0 292.0,308.0" transform="translate(4,5)" fill="#000" opacity="0.25" filter="url(#soft)"/>
+<polygon points="292.0,112.0 392.0,135.0 392.0,285.0 292.0,308.0" fill="url(#gEnc)" stroke="none" stroke-width="0"/>
+<text x="342.0" y="191.14" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Pretrained</text>
+<text x="342.5" y="191.14" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Pretrained</text>
+<text x="342.0" y="217.82" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >VLM</text>
+<text x="342.5" y="217.82" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >VLM</text>
+<text x="342.0" y="244.5" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<text x="342.5" y="244.5" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<line x1="394" y1="168" x2="414.00937006160257" y2="143.37308300110453" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="420.0,136.0 417.4,146.8 410.0,140.7" fill="#1d1d1f"/>
+<line x1="394" y1="252" x2="413.7781598850305" y2="274.8209537134967" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="420.0,282.0 409.8,277.6 417.1,271.3" fill="#1d1d1f"/>
+<rect x="424" y="106" width="574" height="230" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.4" stroke-dasharray="6 4" />
+<rect x="449" y="143.5" width="120" height="156" rx="12" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="446" y="140" width="120" height="156" rx="12" fill="#cfd8f1" stroke="#7189cc" stroke-width="2" />
+<text x="506" y="180" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-in</text>
+<text x="506.5" y="180" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-in</text>
+<text x="506" y="208" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layer</text>
+<text x="506.5" y="208" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layer</text>
+<text x="506" y="262" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">W</tspan><tspan font-size="18" dy="-9">(l)</tspan><tspan font-size="18" dx="-17" dy="18">in</tspan><tspan dy="-9"> <tspan font-family="DejaVu Sans, Arial, sans-serif">∈</tspan> <tspan font-family="DejaVu Sans, Arial, sans-serif">ℝ</tspan></tspan><tspan font-size="18" dy="-9" font-style="italic">h×d</tspan></text>
+<polygon points="578.0,211.1 595.7,211.1 595.7,203.0 612.0,218.0 595.7,233.0 595.7,224.9 578.0,224.9" fill="url(#gBlockArrow)"/>
+<polygon points="656.0,196.0 678.0,205.0 656.0,214.0 634.0,205.0" fill="#f1a7b8" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="656.0,187.0 678.0,196.0 656.0,205.0 634.0,196.0" fill="#b7a6db" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="656.0,178.0 678.0,187.0 656.0,196.0 634.0,187.0" fill="#6f83c9" stroke="#ffffff" stroke-width="1.4"/>
+<text x="656" y="256" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">K</tspan><tspan font-size="18" dy="8" font-style="italic">t</tspan><tspan font-size="18" dy="-20">(l)</tspan></text>
+<polygon points="700.0,211.1 717.7,211.1 717.7,203.0 734.0,218.0 717.7,233.0 717.7,224.9 700.0,224.9" fill="url(#gBlockArrow)"/>
+<rect x="751" y="143.5" width="120" height="156" rx="12" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="748" y="140" width="120" height="156" rx="12" fill="#f8d3da" stroke="#d9798b" stroke-width="2" />
+<text x="808" y="180" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-out</text>
+<text x="808.5" y="180" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-out</text>
+<text x="808" y="208" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layer</text>
+<text x="808.5" y="208" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layer</text>
+<text x="808" y="262" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">W</tspan><tspan font-size="18" dy="-9">(l)</tspan><tspan font-size="18" dx="-17" dy="18">out</tspan><tspan dy="-9"> <tspan font-family="DejaVu Sans, Arial, sans-serif">∈</tspan> <tspan font-family="DejaVu Sans, Arial, sans-serif">ℝ</tspan></tspan><tspan font-size="18" dy="-9" font-style="italic">d×h</tspan></text>
+<path d="M752,112.7 C758.9,124.2 770.4,131.1 768.1,144.9 C765.8,156.4 738.2,156.4 735.9,143.75 C734.75,133.4 745.1,131.1 745.1,121.9 C749.7,126.5 750.85,119.6 752,112.7 Z" fill="url(#gFlame)"/>
+<path d="M752,133.4 C757.75,139.15 760.05,144.9 756.6,149.5 C753.15,152.95 745.1,151.8 745.1,144.9 C745.1,140.3 750.85,138 752,133.4 Z" fill="#ffd34d"/>
+<polygon points="880.0,211.1 897.7,211.1 897.7,203.0 914.0,218.0 897.7,233.0 897.7,224.9 880.0,224.9" fill="url(#gBlockArrow)"/>
+<polygon points="958.0,196.0 980.0,205.0 958.0,214.0 936.0,205.0" fill="#f1a7b8" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="958.0,187.0 980.0,196.0 958.0,205.0 936.0,196.0" fill="#b7a6db" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="958.0,178.0 980.0,187.0 958.0,196.0 936.0,187.0" fill="#6f83c9" stroke="#ffffff" stroke-width="1.4"/>
+<text x="958" y="256" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">V</tspan><tspan font-size="18" dy="8" font-style="italic">t</tspan><tspan font-size="18" dy="-20">(l)</tspan></text>
+<line x1="988" y1="214" x2="1006.9" y2="214.0" stroke="#d63447" stroke-width="5.5" stroke-linecap="butt"/>
+<polygon points="1024.0,214.0 1006.4,222.4 1006.4,205.6" fill="#d63447"/>
+<text x="1115.6" y="125.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Unbalanced</text>
+<text x="1114" y="124" fill="#9a1d2e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Unbalanced</text>
+<text x="1114.5" y="124" fill="#9a1d2e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Unbalanced</text>
+<text x="1115.6" y="154.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge</text>
+<text x="1114" y="153" fill="#9a1d2e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge</text>
+<text x="1114.5" y="153" fill="#9a1d2e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge</text>
+<rect x="1030" y="192" width="182" height="40" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-dasharray="4 3" />
+<polygon points="1056.0,211.0 1071.8,217.5 1056.0,224.0 1040.2,217.5" fill="#f1a7b8" stroke="#ffffff" stroke-width="1.008"/>
+<polygon points="1056.0,204.5 1071.8,211.0 1056.0,217.5 1040.2,211.0" fill="#b7a6db" stroke="#ffffff" stroke-width="1.008"/>
+<polygon points="1056.0,198.0 1071.8,204.5 1056.0,211.0 1040.2,204.5" fill="#6f83c9" stroke="#ffffff" stroke-width="1.008"/>
+<rect x="1078" y="198" width="128" height="28" rx="0" fill="#f4a9b7" stroke="#d9798b" stroke-width="1.2" />
+<text x="1142" y="218" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<text x="1142.5" y="218" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<polygon points="1121,236 1133,248 1127,248 1127,256 1133,256 1121,268 1109,256 1115,256 1115,248 1109,248" fill="url(#gDouble)"/>
+<rect x="1030" y="272" width="182" height="56" rx="0" fill="#fff" stroke="#9aa8cf" stroke-width="1.2" stroke-dasharray="4 3" />
+<path d="M1041.55,283.0 v34.0 a14.45,5.95 0 0 0 28.9,0 v-34.0" fill="#fff" stroke="#3c4a63" stroke-width="1.7"/>
+<ellipse cx="1056" cy="283.0" rx="14.45" ry="5.95" fill="#fff" stroke="#3c4a63" stroke-width="1.7"/>
+<path d="M1041.55,294.3333333333333 a14.45,5.95 0 0 0 28.9,0" fill="none" stroke="#3c4a63" stroke-width="1.7"/>
+<path d="M1041.55,305.6666666666667 a14.45,5.95 0 0 0 28.9,0" fill="none" stroke="#3c4a63" stroke-width="1.7"/>
+<rect x="1078" y="278" width="128" height="44" rx="0" fill="#cfd8f1" stroke="none" stroke-width="1.5" />
+<text x="1142" y="296" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >History</text>
+<text x="1142" y="317" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >Knowledge</text>
+<rect x="1222" y="138" width="172" height="168" rx="8" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-dasharray="4 3" />
+<polygon points="1244.0,144.0 1246.6,150.4 1253.5,150.9 1248.3,155.4 1249.9,162.1 1244.0,158.5 1238.1,162.1 1239.7,155.4 1234.5,150.9 1241.4,150.4" fill="#f7c6cf" stroke="#d63447" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1244,170.6 C1248.2,177.6 1255.2,181.8 1253.8,190.2 C1252.4,197.2 1235.6,197.2 1234.2,189.5 C1233.5,183.2 1239.8,181.8 1239.8,176.2 C1242.6,179.0 1243.3,174.8 1244,170.6 Z" fill="url(#gFlame)"/>
+<path d="M1244,183.2 C1247.5,186.7 1248.9,190.2 1246.8,193.0 C1244.7,195.1 1239.8,194.4 1239.8,190.2 C1239.8,187.4 1243.3,186 1244,183.2 Z" fill="#ffd34d"/>
+<polygon points="1244.0,214.0 1257.2,219.4 1244.0,224.8 1230.8,219.4" fill="#f1a7b8" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="1244.0,208.6 1257.2,214.0 1244.0,219.4 1230.8,214.0" fill="#b7a6db" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="1244.0,203.2 1257.2,208.6 1244.0,214.0 1230.8,208.6" fill="#6f83c9" stroke="#ffffff" stroke-width="0.95"/>
+<path d="M1234.65,233.0 v22.0 a9.350000000000001,3.8500000000000005 0 0 0 18.700000000000003,0 v-22.0" fill="#fff" stroke="#3c4a63" stroke-width="1.1"/>
+<ellipse cx="1244" cy="233.0" rx="9.350000000000001" ry="3.8500000000000005" fill="#fff" stroke="#3c4a63" stroke-width="1.1"/>
+<path d="M1234.65,240.33333333333334 a9.350000000000001,3.8500000000000005 0 0 0 18.700000000000003,0" fill="none" stroke="#3c4a63" stroke-width="1.1"/>
+<path d="M1234.65,247.66666666666666 a9.350000000000001,3.8500000000000005 0 0 0 18.700000000000003,0" fill="none" stroke="#3c4a63" stroke-width="1.1"/>
+<polygon points="1248.8,278.4 1248.6,280.1 1246.0,280.9 1245.4,282.0 1246.2,284.6 1244.9,285.7 1242.5,284.4 1241.3,284.8 1240.0,287.2 1238.3,287.0 1237.5,284.4 1236.4,283.8 1233.8,284.6 1232.7,283.3 1234.0,280.9 1233.6,279.7 1231.2,278.4 1231.4,276.7 1234.0,275.9 1234.6,274.8 1233.8,272.2 1235.1,271.1 1237.5,272.4 1238.7,272.0 1240.0,269.6 1241.7,269.8 1242.5,272.4 1243.6,273.0 1246.2,272.2 1247.3,273.5 1246.0,275.9 1246.4,277.1" fill="#2f3135"/>
+<circle cx="1240.0" cy="278.4" r="2.8160000000000003" fill="#fff"/>
+<polygon points="1258.0,268.8 1257.8,270.1 1256.0,270.7 1255.5,271.6 1255.7,273.5 1254.6,274.2 1253.0,273.1 1252.0,273.2 1250.7,274.6 1249.4,274.2 1249.2,272.3 1248.5,271.6 1246.6,271.4 1246.2,270.1 1247.6,268.8 1247.7,267.8 1246.6,266.2 1247.3,265.1 1249.2,265.3 1250.1,264.8 1250.7,263.0 1252.0,262.8 1253.0,264.5 1253.9,264.8 1255.7,264.1 1256.7,265.1 1256.0,266.9 1256.3,267.8" fill="#2f3135"/>
+<circle cx="1252.0" cy="268.8" r="1.92" fill="#fff"/>
+<text x="1256" y="160" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="start" >:PAPF</text>
+<text x="1256" y="190" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="start" >:Trained</text>
+<text x="1256" y="220" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="start" >:Knowledge</text>
+<text x="1256" y="250" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="start" >:Knowledge Set</text>
+<text x="1256" y="282" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="start" >:Editing</text>
+
+<polygon points="470,344 600,344 600,358 650,358 535,398 420,358 470,358" fill="url(#gDown)"/>
+<text x="723.6" y="383.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Task Adaptation</text>
+<text x="722" y="382" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Task Adaptation</text>
+<text x="722.5" y="382" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Task Adaptation</text>
+<g transform="translate(0,20)">
+<rect x="4" y="380" width="388" height="274" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.4" stroke-dasharray="6 4" />
+<rect x="7" y="383.5" width="388" height="36" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="4" y="380" width="388" height="36" rx="0" fill="url(#gHeader)" stroke="#b5b5b5" stroke-width="1.2" />
+<text x="198.0" y="406.05" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="normal" font-style="normal" text-anchor="middle" >Patho-Aware Prototype Fusion</text>
+<rect x="19" y="439.5" width="158" height="62" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="16" y="436" width="158" height="62" rx="0" fill="#bccbee" stroke="none" stroke-width="1.5" />
+<text x="95" y="461" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Medical Anchor:</text>
+<text x="95.5" y="461" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Medical Anchor:</text>
+<text x="95" y="486" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >“Gleason pattern 4”</text>
+<line x1="176" y1="467" x2="190.5" y2="467.0" stroke="#6f8bd3" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="200.0,467.0 190.0,471.8 190.0,462.2" fill="#6f8bd3"/>
+<polygon points="200,428 278,444 278,490 200,506" fill="#fff" stroke="#6f8bd3" stroke-width="2"/>
+<text x="238" y="462" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Text</text>
+<text x="238.5" y="462" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Text</text>
+<text x="238" y="482" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<text x="238.5" y="482" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<line x1="280" y1="467" x2="292.5" y2="467.0" stroke="#6f8bd3" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="302.0,467.0 292.0,471.8 292.0,462.2" fill="#6f8bd3"/>
+<rect x="306" y="459" width="17" height="17" rx="2" fill="#b9c6ea" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="327" y="459" width="17" height="17" rx="2" fill="#93a9df" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="348" y="459" width="17" height="17" rx="2" fill="#6f8bd3" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="369" y="459" width="17" height="17" rx="2" fill="#b9c6ea" stroke="#4a4f6a" stroke-width="1.2" />
+<line x1="345" y1="482" x2="345.0" y2="497.5" stroke="#8a7cc2" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="345.0,506.0 340.7,497.0 349.3,497.0" fill="#8a7cc2"/>
+<polygon points="314.0,510.0 316.6,516.4 323.5,516.9 318.3,521.4 319.9,528.1 314.0,524.5 308.1,528.1 309.7,521.4 304.5,516.9 311.4,516.4" fill="#f7c6cf" stroke="#d63447" stroke-width="2" stroke-linejoin="round"/>
+<text x="328" y="526" fill="#d63447" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="start" >PAPF</text>
+<text x="328.5" y="526" fill="#d63447" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="start" >PAPF</text>
+<rect x="306" y="532" width="17" height="17" rx="2" fill="#c9bde9" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="327" y="532" width="17" height="17" rx="2" fill="#a993da" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="348" y="532" width="17" height="17" rx="2" fill="#c9bde9" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="369" y="532" width="17" height="17" rx="2" fill="#a993da" stroke="#4a4f6a" stroke-width="1.2" />
+<line x1="345" y1="578" x2="345.0" y2="563.5" stroke="#d9798b" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="345.0,555.0 349.3,564.0 340.7,564.0" fill="#d9798b"/>
+<rect x="19" y="541.5" width="170" height="78" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="16" y="538" width="170" height="78" rx="0" fill="#f8d0d8" stroke="none" stroke-width="1.5" />
+<clipPath id="h2"><rect x="148" y="512" width="38" height="34"/></clipPath>
+<g clip-path="url(#h2)">
+<rect x="148" y="512" width="38" height="34" fill="#f2b7cf"/>
+<ellipse cx="165.2" cy="531.0" rx="11.3" ry="4.8" transform="rotate(150 165.2 531.0)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="155.2" cy="539.3" rx="7.3" ry="5.7" transform="rotate(24 155.2 539.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="165.0" cy="516.8" rx="7.8" ry="7.3" transform="rotate(152 165.0 516.8)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="185.3" cy="544.8" rx="8.9" ry="5.7" transform="rotate(159 185.3 544.8)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="148.6" cy="530.0" rx="3.5" ry="3.1" transform="rotate(153 148.6 530.0)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="149.1" cy="527.8" rx="7.0" ry="7.1" transform="rotate(59 149.1 527.8)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="172.3" cy="529.0" rx="9.0" ry="4.7" transform="rotate(104 172.3 529.0)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="185.9" cy="545.9" rx="10.6" ry="6.2" transform="rotate(58 185.9 545.9)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="167.5" cy="513.0" rx="8.1" ry="2.6" transform="rotate(74 167.5 513.0)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="162.7" cy="544.6" rx="10.6" ry="2.0" transform="rotate(13 162.7 544.6)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="165.9" cy="545.3" rx="6.6" ry="2.4" transform="rotate(172 165.9 545.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="158.3" cy="515.0" rx="6.0" ry="7.8" transform="rotate(34 158.3 515.0)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="157.4" cy="515.4" rx="3.5" ry="6.8" transform="rotate(174 157.4 515.4)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="169.3" cy="527.2" rx="4.7" ry="6.4" transform="rotate(107 169.3 527.2)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="172.5" cy="516.0" rx="3.3" ry="2.0" fill="#7c4aa0"/>
+<ellipse cx="180.8" cy="545.1" rx="3.8" ry="3.6" fill="#6d3b8f"/>
+<ellipse cx="156.0" cy="525.4" rx="4.6" ry="2.9" fill="#6d3b8f"/>
+<ellipse cx="149.6" cy="517.0" rx="3.3" ry="1.6" fill="#5b2f7d"/>
+</g>
+<rect x="148" y="512" width="38" height="34" rx="0" fill="none" stroke="#7a4b8c" stroke-width="1.2" />
+<path d="M146,526 Q134,530 130,542" fill="none" stroke="#26282c" stroke-width="2.2"/>
+<polygon points="125,538 134,546 127,550" fill="#26282c"/>
+<text x="82" y="562" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Morphology:</text>
+<text x="82.5" y="562" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Morphology:</text>
+<text x="98" y="586" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >“Cribriform ...</text>
+<text x="98" y="607" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="normal" font-style="normal" text-anchor="middle" >fused and ...”</text>
+<line x1="188" y1="586" x2="192.5" y2="586.0" stroke="#d9798b" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="200.0,586.0 192.0,589.8 192.0,582.2" fill="#d9798b"/>
+<polygon points="200,546 278,562 278,608 200,624" fill="#fff" stroke="#d9798b" stroke-width="2"/>
+<text x="238" y="582" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Text</text>
+<text x="238.5" y="582" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Text</text>
+<text x="238" y="602" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<text x="238.5" y="602" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<line x1="280" y1="587" x2="292.5" y2="587.0" stroke="#d9798b" stroke-width="3" stroke-linecap="butt"/>
+<polygon points="302.0,587.0 292.0,591.8 292.0,582.2" fill="#d9798b"/>
+<rect x="306" y="579" width="17" height="17" rx="2" fill="#f6c1cb" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="327" y="579" width="17" height="17" rx="2" fill="#e98a9c" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="348" y="579" width="17" height="17" rx="2" fill="#d55a73" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="369" y="579" width="17" height="17" rx="2" fill="#f6c1cb" stroke="#4a4f6a" stroke-width="1.2" />
+<rect x="400" y="380" width="996" height="274" rx="0" fill="none" stroke="#5a5a5a" stroke-width="1.4" stroke-dasharray="6 4" />
+<rect x="403" y="383.5" width="996" height="36" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="400" y="380" width="996" height="36" rx="0" fill="url(#gHeader)" stroke="#b5b5b5" stroke-width="1.2" />
+<text x="898.0" y="406.05" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge-Balanced Continual Model Editing</text>
+<text x="898.5" y="406.05" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge-Balanced Continual Model Editing</text>
+<text x="533.6" y="445.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Calibration</text>
+<text x="532" y="444" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Calibration</text>
+<text x="532.5" y="444" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Calibration</text>
+<rect x="408" y="456" width="250" height="164" rx="10" fill="none" stroke="#5a5a5a" stroke-width="1.3" stroke-dasharray="5 3" />
+<text x="534.6" y="481.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Measure Scale</text>
+<text x="533" y="480" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Measure Scale</text>
+<text x="533.5" y="480" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Measure Scale</text>
+<text x="533" y="510" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">s</tspan><tspan font-size="18" dy="5" font-style="italic">t</tspan><tspan dy="-5"> = mean</tspan><tspan font-size="18" dy="5" font-style="italic">l</tspan><tspan dy="-5"> ‖</tspan><tspan font-style="italic">K</tspan><tspan font-size="18" dy="-8"><tspan font-family="DejaVu Sans, Arial, sans-serif">⊤</tspan></tspan><tspan dy="8" font-style="italic">K</tspan><tspan dy="0">‖</tspan><tspan font-size="18" dy="5" font-style="italic">F</tspan></text>
+<text x="534.6" y="549.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Inverse Weighting</text>
+<text x="533" y="548" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Inverse Weighting</text>
+<text x="533.5" y="548" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >Inverse Weighting</text>
+<text x="475" y="584" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" ><tspan font-style="italic">α</tspan><tspan font-size="18" dy="5" font-style="italic">t</tspan><tspan dy="-5"> <tspan font-family="DejaVu Sans, Arial, sans-serif">∝</tspan> 1 / (</tspan><tspan font-style="italic">s</tspan><tspan font-size="18" dy="5" font-style="italic">t</tspan><tspan dy="-5"> + </tspan><tspan font-style="italic">ε</tspan><tspan>)</tspan></text>
+<polygon points="540.0,572.9 553.5,572.9 553.5,567.0 566.0,578.0 553.5,589.0 553.5,583.1 540.0,583.1" fill="url(#gBlockArrow)"/>
+<text x="574" y="585" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">α</tspan><tspan font-size="18" dy="5" font-style="italic">t</tspan><tspan dy="-5"> [</tspan></text>
+<polygon points="624.0,578.0 636.1,583.0 624.0,587.9 611.9,583.0" fill="#f1a7b8" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="624.0,573.0 636.1,578.0 624.0,583.0 611.9,578.0" fill="#b7a6db" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="624.0,568.1 636.1,573.0 624.0,578.0 611.9,573.0" fill="#6f83c9" stroke="#ffffff" stroke-width="0.95"/>
+<text x="642" y="585" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" >]</text>
+<polygon points="666.0,520.8 685.8,520.8 685.8,510.0 704.0,530.0 685.8,550.0 685.8,539.2 666.0,539.2" fill="url(#gBlockArrow)"/>
+<text x="801.6" y="435.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Balanced</text>
+<text x="800" y="434" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Balanced</text>
+<text x="800.5" y="434" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >New Balanced</text>
+<text x="801.6" y="461.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Set</text>
+<text x="800" y="460" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Set</text>
+<text x="800.5" y="460" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Knowledge Set</text>
+<rect x="715" y="479.5" width="176" height="136" rx="0" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="712" y="476" width="176" height="136" rx="0" fill="#fff" stroke="#c3c3c3" stroke-width="1.2" />
+<rect x="722" y="484" width="158" height="34" rx="0" fill="#dfe6f7" stroke="#9aa8cf" stroke-width="1" stroke-dasharray="4 3" />
+<polygon points="746.0,501.0 760.5,506.9 746.0,512.9 731.5,506.9" fill="#f1a7b8" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="746.0,495.1 760.5,501.0 746.0,506.9 731.5,501.0" fill="#b7a6db" stroke="#ffffff" stroke-width="0.95"/>
+<polygon points="746.0,489.1 760.5,495.1 746.0,501.0 731.5,495.1" fill="#6f83c9" stroke="#ffffff" stroke-width="0.95"/>
+<text x="816" y="508" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<text x="816.5" y="508" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" >New Task</text>
+<text x="816" y="538" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Add into</text>
+<text x="816.5" y="538" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="18" font-weight="bold" font-style="normal" text-anchor="middle" >Add into</text>
+<path d="M744,520 Q730,534 738,544" fill="none" stroke="#26282c" stroke-width="2.6"/>
+<polygon points="731,542 746,542 740,556" fill="#26282c"/>
+<rect x="722" y="552" width="158" height="52" rx="0" fill="#cfd8f1" stroke="none" stroke-width="1.5" />
+<path d="M731.55,561.0 v34.0 a14.45,5.95 0 0 0 28.9,0 v-34.0" fill="#fff" stroke="#3c4a63" stroke-width="1.7"/>
+<ellipse cx="746" cy="561.0" rx="14.45" ry="5.95" fill="#fff" stroke="#3c4a63" stroke-width="1.7"/>
+<path d="M731.55,572.3333333333334 a14.45,5.95 0 0 0 28.9,0" fill="none" stroke="#3c4a63" stroke-width="1.7"/>
+<path d="M731.55,583.6666666666666 a14.45,5.95 0 0 0 28.9,0" fill="none" stroke="#3c4a63" stroke-width="1.7"/>
+<text x="816" y="572" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" >History</text>
+<text x="816" y="594" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="middle" >Knowledge</text>
+<path d="M896,478 Q910,478 910,492 L910,532 Q910,544 922,544 Q910,544 910,556 L910,598 Q910,610 896,610" fill="none" stroke="#26282c" stroke-width="2.2"/>
+<polygon points="930.0,432.0 1048.0,459.0 1048.0,595.0 930.0,622.0" transform="translate(4,5)" fill="#000" opacity="0.25" filter="url(#soft)"/>
+<polygon points="930.0,432.0 1048.0,459.0 1048.0,595.0 930.0,622.0" fill="url(#gEnc)" stroke="none" stroke-width="0"/>
+<text x="989.0" y="508.14" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Pretrained</text>
+<text x="989.5" y="508.14" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Pretrained</text>
+<text x="989.0" y="534.8199999999999" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >VLM</text>
+<text x="989.5" y="534.8199999999999" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >VLM</text>
+<text x="989.0" y="561.5" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<text x="989.5" y="561.5" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Encoder</text>
+<polygon points="1046.3,455.1 1046.1,457.4 1042.6,458.4 1041.9,459.9 1042.9,463.3 1041.2,464.8 1038.0,463.0 1036.4,463.5 1034.8,466.7 1032.5,466.5 1031.5,463.0 1030.0,462.3 1026.6,463.3 1025.1,461.6 1026.9,458.4 1026.4,456.8 1023.2,455.1 1023.4,452.9 1026.9,451.9 1027.6,450.4 1026.6,447.0 1028.3,445.5 1031.5,447.3 1033.1,446.8 1034.8,443.6 1037.0,443.8 1038.0,447.3 1039.5,448.0 1042.9,447.0 1044.4,448.7 1042.6,451.9 1043.1,453.5" fill="#2f3135"/>
+<circle cx="1034.75" cy="455.15" r="3.696" fill="#fff"/>
+<polygon points="1058.4,442.6 1058.2,444.3 1055.8,445.1 1055.1,446.2 1055.4,448.7 1053.9,449.6 1051.8,448.2 1050.5,448.4 1048.7,450.2 1047.1,449.6 1046.9,447.1 1045.9,446.2 1043.4,446.0 1042.8,444.3 1044.7,442.6 1044.8,441.3 1043.4,439.1 1044.3,437.6 1046.9,438.0 1048.0,437.3 1048.7,434.9 1050.5,434.7 1051.8,436.9 1053.0,437.3 1055.4,436.4 1056.7,437.6 1055.8,440.0 1056.2,441.3" fill="#2f3135"/>
+<circle cx="1050.5" cy="442.55" r="2.52" fill="#fff"/>
+<polygon points="1046.3,605.1 1046.1,607.4 1042.6,608.4 1041.9,609.9 1042.9,613.3 1041.2,614.8 1038.0,613.0 1036.4,613.5 1034.8,616.7 1032.5,616.5 1031.5,613.0 1030.0,612.3 1026.6,613.3 1025.1,611.6 1026.9,608.4 1026.4,606.8 1023.2,605.1 1023.4,602.9 1026.9,601.9 1027.6,600.4 1026.6,597.0 1028.3,595.5 1031.5,597.3 1033.1,596.8 1034.8,593.6 1037.0,593.8 1038.0,597.3 1039.5,598.0 1042.9,597.0 1044.4,598.7 1042.6,601.9 1043.1,603.5" fill="#2f3135"/>
+<circle cx="1034.75" cy="605.15" r="3.696" fill="#fff"/>
+<polygon points="1058.4,592.5 1058.2,594.3 1055.8,595.1 1055.1,596.2 1055.4,598.7 1053.9,599.6 1051.8,598.2 1050.5,598.4 1048.7,600.2 1047.1,599.6 1046.9,597.1 1045.9,596.2 1043.4,596.0 1042.8,594.3 1044.7,592.5 1044.8,591.3 1043.4,589.1 1044.3,587.6 1046.9,588.0 1048.0,587.3 1048.7,584.9 1050.5,584.7 1051.8,586.9 1053.0,587.3 1055.4,586.4 1056.7,587.6 1055.8,590.0 1056.2,591.3" fill="#2f3135"/>
+<circle cx="1050.5" cy="592.55" r="2.52" fill="#fff"/>
+<line x1="1058" y1="452" x2="1103.4404841372884" y2="473.87875162165744" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="1112.0,478.0 1100.9,478.0 1105.1,469.3" fill="#1d1d1f"/>
+<line x1="1058" y1="592" x2="1106.2695320235362" y2="557.5217628403313" stroke="#1d1d1f" stroke-width="2.2" stroke-linecap="butt"/>
+<polygon points="1114.0,552.0 1108.7,561.7 1103.1,553.9" fill="#1d1d1f"/>
+<rect x="1121" y="473.5" width="132" height="96" rx="12" fill="#000" opacity="0.28" filter="url(#soft)"/>
+<rect x="1118" y="470" width="132" height="96" rx="12" fill="#f8d3da" stroke="#d9798b" stroke-width="2" />
+<text x="1184" y="510" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-out</text>
+<text x="1184.5" y="510" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >FFN-out</text>
+<text x="1184" y="538" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layers</text>
+<text x="1184.5" y="538" fill="#b9324e" font-family="'Times New Roman','STIXGeneral',serif" font-size="23" font-weight="bold" font-style="normal" text-anchor="middle" >Layers</text>
+<polygon points="1256.0,511.1 1271.6,511.1 1271.6,503.0 1286.0,518.0 1271.6,533.0 1271.6,524.9 1256.0,524.9" fill="url(#gBlockArrow)"/>
+<text x="1329.6" y="439.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Balanced</text>
+<text x="1328" y="438" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Balanced</text>
+<text x="1328.5" y="438" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Balanced</text>
+<text x="1329.6" y="466.6" fill="#b9b9b9" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Edited Model</text>
+<text x="1328" y="465" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Edited Model</text>
+<text x="1328.5" y="465" fill="#3b5cb4" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="bold" font-style="normal" text-anchor="middle" text-decoration="underline">Edited Model</text>
+<clipPath id="h3"><rect x="1290" y="494" width="40" height="46"/></clipPath>
+<g clip-path="url(#h3)">
+<rect x="1290" y="494" width="40" height="46" fill="#f2b7cf"/>
+<ellipse cx="1314.9" cy="528.1" rx="10.2" ry="7.7" transform="rotate(7 1314.9 528.1)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="1323.6" cy="529.7" rx="5.2" ry="2.3" transform="rotate(28 1323.6 529.7)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1304.9" cy="533.9" rx="6.4" ry="2.6" transform="rotate(3 1304.9 533.9)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1319.2" cy="512.8" rx="4.6" ry="7.2" transform="rotate(40 1319.2 512.8)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="1320.5" cy="497.3" rx="8.6" ry="4.7" transform="rotate(0 1320.5 497.3)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1328.9" cy="494.2" rx="10.0" ry="7.8" transform="rotate(42 1328.9 494.2)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1301.6" cy="538.2" rx="7.9" ry="6.1" transform="rotate(46 1301.6 538.2)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1327.6" cy="525.8" rx="11.7" ry="7.4" transform="rotate(5 1327.6 525.8)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="1304.4" cy="501.6" rx="4.3" ry="2.4" transform="rotate(154 1304.4 501.6)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="1313.4" cy="521.4" rx="9.4" ry="2.4" transform="rotate(78 1313.4 521.4)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="1309.2" cy="508.5" rx="7.3" ry="6.2" transform="rotate(65 1309.2 508.5)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="1329.0" cy="495.1" rx="9.7" ry="7.1" transform="rotate(140 1329.0 495.1)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="1321.5" cy="510.8" rx="8.2" ry="2.1" transform="rotate(46 1321.5 510.8)" fill="#e98bb3" opacity="0.85"/>
+<ellipse cx="1314.9" cy="537.9" rx="4.1" ry="3.5" transform="rotate(88 1314.9 537.9)" fill="#fbe3ee" opacity="0.85"/>
+<ellipse cx="1310.5" cy="535.1" rx="5.3" ry="4.8" transform="rotate(94 1310.5 535.1)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="1324.4" cy="495.7" rx="11.5" ry="2.5" transform="rotate(131 1324.4 495.7)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="1314.4" cy="536.2" rx="6.1" ry="7.5" transform="rotate(23 1314.4 536.2)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="1302.5" cy="508.6" rx="4.6" ry="2.5" transform="rotate(176 1302.5 508.6)" fill="#f6cde0" opacity="0.85"/>
+<ellipse cx="1302.4" cy="516.3" rx="9.5" ry="2.5" transform="rotate(136 1302.4 516.3)" fill="#e7a1c4" opacity="0.85"/>
+<ellipse cx="1326.9" cy="495.5" rx="9.7" ry="4.1" transform="rotate(116 1326.9 495.5)" fill="#d87aa6" opacity="0.85"/>
+<ellipse cx="1316.0" cy="500.7" rx="4.9" ry="2.9" fill="#7c4aa0"/>
+<ellipse cx="1303.4" cy="503.5" rx="4.9" ry="2.7" fill="#6d3b8f"/>
+<ellipse cx="1315.2" cy="530.2" rx="2.3" ry="2.5" fill="#6d3b8f"/>
+<ellipse cx="1292.4" cy="513.3" rx="2.4" ry="3.4" fill="#5b2f7d"/>
+<ellipse cx="1324.1" cy="538.9" rx="3.4" ry="2.6" fill="#5b2f7d"/>
+<ellipse cx="1302.7" cy="506.6" rx="3.4" ry="3.4" fill="#6d3b8f"/>
+<ellipse cx="1305.1" cy="539.5" rx="4.9" ry="2.9" fill="#7c4aa0"/>
+</g>
+<rect x="1290" y="494" width="40" height="46" rx="0" fill="none" stroke="#7a4b8c" stroke-width="1.2" />
+<path d="M1319.0,533.8 C1303.8,530.0 1301.9,509.1 1313.3,501.5 C1317.1,492 1334.2,490.1 1341.8,499.6 C1353.2,501.5 1355.1,518.6 1347.5,526.2 C1345.6,535.7 1332.3,537.6 1326.6,531.9 Z" fill="#fff" stroke="#26282c" stroke-width="2.28"/>
+<line x1="1317.1" y1="509.1" x2="1328.5" y2="509.1" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1328.5" y1="509.1" x2="1328.5" y2="520.5" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1328.5" y1="520.5" x2="1339.9" y2="520.5" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1322.8" y1="524.3" x2="1334.2" y2="524.3" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1334.2" y1="524.3" x2="1334.2" y2="512.9" stroke="#26282c" stroke-width="1.9"/>
+<circle cx="1317.1" cy="509.1" r="2.4699999999999998" fill="#fff" stroke="#26282c" stroke-width="1.71"/>
+<circle cx="1339.9" cy="520.5" r="2.4699999999999998" fill="#fff" stroke="#26282c" stroke-width="1.71"/>
+<circle cx="1322.8" cy="524.3" r="2.4699999999999998" fill="#fff" stroke="#26282c" stroke-width="1.71"/>
+<circle cx="1334.2" cy="512.9" r="2.4699999999999998" fill="#fff" stroke="#26282c" stroke-width="1.71"/>
+<rect x="1353.2" y="499.6" width="32.3" height="34.199999999999996" rx="3.8" fill="#fff" stroke="#26282c" stroke-width="2.28"/>
+<line x1="1360.8" y1="507.2" x2="1378.8500000000001" y2="507.2" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1360.8" y1="513.85" x2="1378.8500000000001" y2="513.85" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1360.8" y1="520.5" x2="1378.8500000000001" y2="520.5" stroke="#26282c" stroke-width="1.9"/>
+<line x1="1360.8" y1="527.15" x2="1378.8500000000001" y2="527.15" stroke="#26282c" stroke-width="1.9"/>
+<path d="M1118,580 Q1118,574 1124,574 L1178,574 Q1184,574 1184,568 Q1184,574 1190,574 L1244,574 Q1250,574 1250,580" fill="none" stroke="#26282c" stroke-width="1.6"/>
+<rect x="1100" y="584" width="294" height="62" rx="6" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-dasharray="4 3" />
+<text x="1112" y="606" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" ><tspan font-style="italic">W</tspan><tspan font-size="18" dy="5" font-style="italic">t</tspan><tspan font-size="18" dy="-12">*</tspan><tspan dy="7"> = argmin Σ</tspan><tspan font-size="18" dy="5" font-style="italic">j</tspan><tspan dy="-5" font-style="italic"> α</tspan><tspan font-size="18" dy="5" font-style="italic">j</tspan><tspan dy="-5"> ‖</tspan><tspan font-style="italic">K</tspan><tspan font-size="18" dy="5" font-style="italic">j</tspan><tspan dy="-5" font-style="italic">W</tspan><tspan> − </tspan><tspan font-style="italic">V</tspan><tspan font-size="18" dy="5" font-style="italic">j</tspan><tspan dy="-5">‖²</tspan></text>
+<text x="1150" y="634" fill="#1d1d1f" font-family="'Times New Roman','STIXGeneral',serif" font-size="20" font-weight="normal" font-style="normal" text-anchor="start" ><tspan>+ </tspan><tspan font-style="italic">λ</tspan><tspan font-size="18" dy="5">0</tspan><tspan dy="-5"> ‖</tspan><tspan font-style="italic">W</tspan><tspan> − </tspan><tspan font-style="italic">W</tspan><tspan font-size="18" dy="5">0</tspan><tspan dy="-5">‖²</tspan></text>
+</g>
+</svg>

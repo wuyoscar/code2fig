@@ -1,0 +1,4 @@
+interface:
+  display_name: "code2fig"
+  short_description: "Redraw paper figures as editable SVG and vector PDF"
+  default_prompt: "Use $code2fig to reconstruct this figure in a self-contained folder, run the code and compare the SVG and PDF with the reference."

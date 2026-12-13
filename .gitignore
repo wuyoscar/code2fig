@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.review/
+.DS_Store
+.env
+.env.*
+*.log
+*.aux
+*.out
+.ruff_cache/
