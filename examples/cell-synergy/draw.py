@@ -1,355 +1,312 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pymupdf>=1.25,<2"]
 # ///
-"""Modality fusion and information overlap.
-
-Cell synergy · Fig. 1
-https://www.nature.com/articles/s42256-026-01328-3
-Five coordinated panels use procedural motifs for image and expression inputs. These shapes are illustrative.
-
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
+"""Cell synergy, Figure 1. Placeholder frames mark missing scientific images.
+Run uv run draw.py with Chromium installed. No external image assets are used.
 """
 
-from math import cos, degrees, radians, sin
+from html import escape
 from pathlib import Path
 
-import matplotlib as mpl
-
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
-from matplotlib.path import Path as Shape
-
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#2d549e", "#309890", "#9f874e", "#bd675d"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+W, H = 1056, 849
+INK = "#111111"
+FONT = "Arial,Helvetica,sans-serif"
+out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
+add = out.append
 
 
-DEPTH = 0.0
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
-        )
+def box(x, y, w, h, fill, edge="none", r=0, lw=1.5, dash="none"):
+    add(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{edge}" stroke-width="{lw}" stroke-dasharray="{dash}"/>'
     )
 
 
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
+def dot(x, y, r, fill, edge="none", lw=1.5):
+    add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{edge}" stroke-width="{lw}"/>')
 
 
-def poly(points, fill, edge="none", lw=0.7):
-    ax.add_patch(p.Polygon(points, fc=fill, ec=edge, lw=lw, joinstyle="round", zorder=1))
-
-
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
+def path(d, fill="none", edge=INK, lw=1.55):
+    add(
+        f'<path d="{d}" fill="{fill}" stroke="{edge}" stroke-width="{lw}" stroke-linejoin="round" stroke-linecap="round"/>'
     )
 
 
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
-            (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
+def label(x, y, s, size=20, bold=False, c=INK, dy=None, family=FONT):
+    for i, line in enumerate(str(s).split("|")):
+        body = (
+            escape(line)
+            .replace("ₙₛ", '<tspan dy="3">ns</tspan><tspan dy="-3"> </tspan>')
+            .replace("ₛ", '<tspan dy="3">s</tspan><tspan dy="-3"> </tspan>')
         )
-    )
-
-
-def link(points, c=grey, lw=1.25):
-    if len(points) > 2:
-        line(points[:-1], c, lw * 0.9)
-    arrow(*points[-2], *points[-1], c, lw)
-
-
-def curve(x, y, u, v, c=grey, lw=1):
-    mid = (x + u) / 2
-    path = Shape([(x, y), (mid, y), (mid, v), (u, v)], [1, 4, 4, 4])
-    ax.add_patch(p.PathPatch(path, fc="none", ec=c, lw=lw, zorder=1))
-
-
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
-        x,
-        y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
-    )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
-
-
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.12), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
-
-
-def panel(x, y, w, h, title, c=blue, sz=8, fill=white, head=17):
-    box(x, y, w, h, fill, light(c, 0.64), 5)
-    box(x + 0.4, y + 0.4, w - 0.8, head, light(c, 0.22), r=4)
-    box(x + 0.4, y + head - 3.5, w - 0.8, 4, light(c, 0.22), r=0)
-    text(x + w / 2, y + head / 2 + 0.5, title, sz, True, ink, w - 5)
-
-
-def step(x, y, k, s, c=ink, w=175):
-    dot(x, y, 6, c)
-    text(x, y, k, 7, True, white)
-    text(x + 10, y, s, 8.6, True, ink, w - 10, "left")
-
-
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
-
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
-
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
-    else:
-        raise ValueError(kind)
-
-
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    fig.savefig(HERE / "figure.png", dpi=300)
-    plt.close(fig)
-
-
-# Figure layout
-canvas(399, 538)
-
-
-# Separate input views, latent representations, downstream tasks and information terms.
-def tissue(x, y, r, col):
-    dot(x, y, r, light(col, 0.17))
-    for i in range(95):
-        a = 2.39996 * i
-        u = r * 0.88 * (i / 95) ** 0.5
-        dot(
-            x + cos(a) * u,
-            y + sin(a) * u,
-            r * (0.022 + 0.059 * (i % 7) / 7),
-            light(col, 0.46 + 0.12 * (i % 4)),
+        add(
+            f'<text x="{x}" y="{y + i * (dy or size * 1.12)}" fill="{c}" text-anchor="middle" font-family="{family}" font-weight="{700 if bold else 400}" font-size="{size}">{body}</text>'
         )
 
 
-def cells(x, y, r, view=0):
-    for i in range(75):
-        a = radians(i * 137.5)
-        d = r * (i / 75) ** 0.5
-        u, v = d * cos(a), d * sin(a)
-        group = [
-            i % 3,
-            int((degrees(a) % 360) // 120),
-            int(2.7 * d / r),
-            int(1.5 + 1.45 * cos(a * 2)),
-        ][view]
-        col = [gold, teal, cyan][group]
-        dot(x + u, y + v, r * 0.074, light(col, 0.83))
-        if view == 2 and i % 4 == 0:
-            line([(x, y), (x + u, y + v)], light(teal, 0.62), 0.45)
+def group(x, y, scale=1):
+    add(f'<g transform="translate({x} {y}) scale({scale})">')
 
 
-for x, y, k, t in [
-    (11, 12, "a", "Multimodal representation"),
-    (11, 147, "b", "Fusion mechanisms"),
-    (342, 12, "c", "Downstream tasks"),
-    (11, 275, "d", "Information decomposition"),
-    (295, 275, "e", "Fusion comparison"),
-]:
-    step(x, y, k, t, ink, 194)
-for j in range(4):
-    tissue(32 + j % 2 * 44, 49 + j // 2 * 48, 19, pink)
-for j, (name, c) in enumerate([("Image", red), ("GEX", blue)]):
-    y = 50 + j * 51
-    line([(74, 69), (112, y)], grey, 0.75, True)
-    (tissue if not j else lambda a, b, d, e: cells(a, b, d))(126, y, 19, c)
-    poly([(151, y - 22), (185, y - 11), (185, y + 11), (151, y + 22)], light(c, 0.38), c)
-    text(167, y, name, 7, True)
-    tag(189, y - 11, 33, 22, "Z" + str(j + 1), c, 8)
-    link([(222, y), (232, y), (232, 75), (244, 75)], grey, 1.15)
-tag(244, 60, 39, 30, "Fusion", gold)
-arrow(283, 75, 296, 75)
-tag(296, 60, 32, 30, "Z", grey, 9)
-for i, (title, c) in enumerate([("Aggregation", green), ("Alignment", red), ("Integration", teal)]):
-    x = 6 + i * 108
-    panel(x, 161, 101, 98, title, c)
-    for k, v in enumerate(["Image", "GEX"]):
-        tag(x + 6 + k * 47, 185, 41, 16, v, [red, blue][k])
-        arrow(x + 26 + k * 47, 201, x + 41 + 19 * k, 215, c, 1.2)
-    tag(x + 8, 215, 85, 37, ["Combined\nfeatures", "Shared\nfeatures", "Joint\nfeatures"][i], c, 8)
-for i, s in enumerate(
-    ["Niche classification", "Cell-type prediction", "Spatial neighbors", "State consistency"]
+def end():
+    add("</g>")
+
+
+# Five panels in the original coordinate frame. Data images have reserved slots.
+add("""<defs>
+<linearGradient id="pink"><stop stop-color="#ce7b78"/><stop offset="1" stop-color="#d9d6ca"/></linearGradient>
+<linearGradient id="blue"><stop stop-color="#4976b4"/><stop offset="1" stop-color="#d9d6ca"/></linearGradient>
+<linearGradient id="link1"><stop stop-color="#e4babb"/><stop offset="1" stop-color="#fbf3df"/></linearGradient>
+<linearGradient id="link2"><stop stop-color="#a4b9d6"/><stop offset="1" stop-color="#fbf3df"/></linearGradient>
+<marker id="arrow" markerWidth="6" markerHeight="5" refX="5" refY="2.5" orient="auto-start-reverse"><path d="M0 0 L6 2.5 0 5 1.4 2.5Z" fill="#aaa"/></marker>
+</defs>""")
+
+
+def arrow(d, c="#aaa", both=False, lw=1.6):
+    start = 'marker-start="url(#arrow)"' if both else ""
+    add(
+        f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{lw}" marker-end="url(#arrow)" {start}/>'
+    )
+
+
+def slot(x, y, w, h, edge="#d2d2d2"):
+    # Reserve the original footprint. No simulated tissue or observations.
+    box(x, y, w, h, "#fdfdfd", edge, 1, 1)
+
+
+def variable(x, y, title, n, w=48, h=30):
+    box(x, y, w, h, "#d6d2c6")
+    label(x + w / 2, y + h / 2 - 4, title, 13.1)
+    label(x + w / 2, y + h / 2 + 10, "Z" + n, 13.1)
+
+
+def modality(x, y, title, col):
+    box(x, y, 48, 29, col)
+    label(x + 24, y + 19, title, 13.2)
+
+
+for x, y, s in [(3, 18, "a"), (5, 308, "b"), (693, 18, "c"), (3, 590, "d"), (580, 602, "e")]:
+    label(x + 5, y, s, 19, True)
+# a and c. Multimodal model and task targets.
+slot(3, 58, 234, 204)
+box(158, 162, 20, 22, "none", "#e2b358", lw=2)
+arrow("M177 163Q204 103 274 91", "#d88751")
+arrow("M177 180Q199 239 274 241", "#7386a1")
+for j, (title, c) in enumerate([("IMG", "#ca7774"), ("GEX", "#4d76af")]):
+    y = 29 + j * 143
+    slot(284, y, 116, 117, c if j else "#d8d8d8")
+    modality(319, y + 82, title, c)
+    path(f"M408 {y}l73 44v30l-73 44Z", "url(#pink)" if not j else "url(#blue)", "none")
+    box(420, y + 41, 49, 36, c)
+    label(444, y + 55, title + "|FM", 13.2)
+    variable(486, y + 44, title, ["₂", "₁"][j])
+path("M510 103V216M510 159H534", edge="#cdcbbf", lw=2)
+box(534, 142, 53, 32, "#d6d2c6")
+label(560, 154, "Fusion|g", 13.4)
+arrow("M587 159H618", "#d1cec3")
+variable(618, 138, "MM", "₃", 48, 43)
+variable(693, 251, "MM", "₃", 48, 43)
+path("M741 274H759M759 74V488", edge="#a3a3a3", lw=1.8)
+for j, (y, title) in enumerate(
+    [
+        (17, "Niche|classification|Predict distinct|niche labels"),
+        (155, "Cell-type|composition|regression|Predict|proportions of|cell types"),
+        (293, "Spatial neighbour|prediction|Given centre|patch, predict|neighbour labels"),
+        (430, "Spatial and niche|consistency|Same region?|Same niche|label?"),
+    ]
 ):
-    y = 26 + i * 58
-    curve(328, 75, 349, y + 26, light(grey, 0.55))
-    box(349, y, 182, 52, light(grey, 0.06), light(grey, 0.3), 2)
-    text(405, y + 26, s, 7.65, True, w=103)
-    cells(490, y + 26, 23, i)
-    if i > 1:
-        dot(490, y + 26, 9, "none", red)
-tissue(29, 313, 19, pink)
-cells(29, 363, 19)
-for x, y, c, name in [
-    (109, 317, pink, "Image"),
-    (109, 354, blue, "GEX"),
-    (220, 336, gold, "Synergy"),
+    box(785, y, 259, 126, "#e3e3e3", "#a5a5a5", lw=1.1)
+    arrow(f"M759 {y + 57}H782")
+    label(851 if j != 1 else 839, y + 52 - 8 * (title.count("|") - 3), title, 13.4, dy=15.7)
+    if j != 3:
+        slot(923, y + 4, 117, 117)
+    if j == 0:
+        path("M913 103Q953 100 972 56", edge="#aaa", lw=1)
+    if j == 2:
+        path("M920 371Q938 331 960 326 M920 402Q973 397 986 345", edge="#aaa", lw=1)
+    if j == 3:
+        path("M930 542Q978 537 981 485", edge="#aaa", lw=1)
+    if j == 3:
+        slot(923, y + 34, 43, 43)
+        slot(998, y + 34, 43, 43)
+        arrow("M967 486H997", both=True, lw=1.1)
+    if j == 1:
+        for k, t in enumerate(["Cell-type A", "Cell-type B"]):
+            box(899, y + 6 + k * 31, 100, 24, "white", "#b7b7b7", lw=0.8)
+            label(949, y + 22 + k * 31, t, 13.3)
+        box(1002, y + 54, 39, 25, "white", "#b7b7b7", lw=0.8)
+        label(1021, y + 71, "…", 15)
+# b. The three operators have different internal topology.
+for j, (name, c) in enumerate(
+    [("Aggregation", "#b8c6a2"), ("Alignment", "#dea09a"), ("Integration", "#7fc5c1")]
+):
+    x = 4 + 229 * j
+    box(x, 312, 208, 249, "white", c, lw=2)
+    box(x + 21, 320, 53, 32, "#d6d2c6")
+    label(x + 47, 332, "Fusion|g", 13.1)
+    label(x + 119, 342, ": " + name, 13.4)
+    for k, t in enumerate(["GEX", "IMG"]):
+        variable(x + 23 + k * 111, 361, t, ["₁", "₂"][k], 48, 44)
+    path(f"M{x + 47} 405q0 20 18 20t17 20 M{x + 159} 405q0 20 -18 20t-17 20", edge=c, lw=1.7)
+    box(x + 10, 443, 188, 112, c)
+    if j == 0:
+        for k, t in enumerate(["GEX", "IMG"]):
+            variable(x + 95, 451 + 48 * k, t, ["₁", "₂"][k], 48, 43)
+        path(f"M{x + 96} 447h-4v103h4M{x + 143} 447h4v103h-4", lw=1.3)
+        label(x + 76, 503, "Z₃ =", 13.6)
+    else:
+        top = 466 if j == 1 else 444
+        for k, t in enumerate(["GEX", "IMG"]):
+            variable(x + 11 + 139 * k, top, t, ["₁", "₂"][k], 47, 43)
+        if j == 1:
+            arrow(f"M{x + 63} 488h82", "#f0dbd0", True)
+        else:
+            path(f"M{x + 58} 466h92 M{x + 104} 466v22", edge="#f1ede7")
+            for a in range(3):
+                for b in range(3):
+                    path(f"M{x + 91 + a * 13} 491L{x + 91 + b * 13} 514", edge="#f1ede7", lw=1)
+            for a in range(3):
+                for b in [491, 514]:
+                    dot(x + 91 + a * 13, b, 2.5, c, "#f1ede7", 1.3)
+        label(
+            x + 104,
+            528 if j == 1 else 533,
+            ["", "Redundancy|Z₃ = gₛ (Z₁, Z₂)", "Nonlinear|Z₃ = gₙₛ (Z₁, Z₂)"][j],
+            13.1,
+        )
+# d. Overlapping sources and the synergy term.
+for j, (t, c) in enumerate([("IMG", "#cd7778"), ("GEX", "#5073aa")]):
+    y = 594 + j * 119
+    slot(2, y, 116, 116, c)
+    modality(34, y + 83, t, c)
+    arrow(f"M120 {y + 54}H191", c)
+path("M302 590L483 640V700L302 725Z", "url(#link1)", "none")
+path("M302 730L483 696V775L302 830Z", "url(#link2)", "none")
+for x, y, r, c in [(283, 675, 87, "#e3bcbc"), (283, 747, 87, "#a6b9d6"), (486, 710, 73, "#efddaa")]:
+    dot(x, y, r, c, "#253350", 1.15)
+path("M204 711A87 87 0 0 1 362 711 A87 87 0 0 1 204 711Z", "#9999b8", "#253350", 1.1)
+for x, y, s in [
+    (295, 637, "Unique Z₂"),
+    (299, 716, "Redundant"),
+    (296, 794, "Unique Z₁"),
+    (505, 716, "Synergistic"),
 ]:
-    dot(x, y, 36, light(c, 0.25), c)
-    text(x, y + (y - 336) * 0.44, name, 7.4, True)
-for y in (313, 363):
-    line([(50, y), (72, y)], grey)
-poly([(155, 330), (182, 299), (182, 370), (155, 342)], light(gold, 0.22))
-dot(109, 336, 17, light(violet, 0.6))
-text(109, 336, "Shared", 7, True, white)
-for j, s in enumerate(["Unique A", "Shared", "Unique B", "Synergy"]):
-    tag(352 + 44 * j, 292, 42, 17, s, [pink, violet, blue, gold][j], 6.8)
-for i, s in enumerate(["Aggregate", "Align", "Integrate"]):
-    y = 324 + i * 25
-    tag(290, y - 9, 58, 18, s, [green, red, teal][i], 7)
-    for j in range(4):
-        v = [[1, 1, 1, 0], [0, 1, 0, 0], [1, 1, 1, 1]][i][j]
-        icon(373 + 44 * j, y, "yes" if v else "no", teal if v else light(grey, 0.43), 6)
-export()
+    label(x, y, s, 13.2)
+dot(245, 628, 15, "none", INK, 2)
+dot(245, 628, 12, "none", INK, 1)
+path("M234 639l-14 14", lw=5)
+dot(237, 713, 12, "#56586e")
+dot(237, 713, 7, "#282b3a")
+for a in [-1, 1]:
+    path(f"M221 {789 + a * 10}c9 {-22 * a} 23 {22 * a} 33 {-18 * a}", edge="#283b53", lw=3.2)
+for x, y in [(431, 702), (447, 708), (430, 716), (444, 725)]:
+    dot(x, y, 7.5, "#fae6a6", INK, 1.85)
+    dot(x, y, 2.5, "#ceaa56", INK, 1)
+# e. Presence, emphasis and limitations are different marks.
+for j, (s, c) in enumerate(
+    [
+        ("Unique Z₂", "#e3bcbc"),
+        ("Redundant", "#9999b8"),
+        ("Unique Z₁", "#a6b9d6"),
+        ("Synergistic", "#efddaa"),
+    ]
+):
+    x = 722 + j * 92
+    add(f'<ellipse cx="{x}" cy="607" rx="44" ry="15" fill="{c}" stroke="#404048"/>')
+    label(x, 612, s, 13.1)
+for y in [638, 756, 822]:
+    path(f"M579 {y}H1050", edge="#999", lw=1)
+for i, (s, marks) in enumerate(
+    [
+        ("Aggregation", "1110"),
+        ("Spectral", "010-"),
+        ("Non-spectral", "1111"),
+        ("Unimodal sufficient", "1110"),
+        ("Cross-modal|dependent", "1111"),
+    ]
+):
+    y = [666, 701, 731, 780, 810][i]
+    if i < 3:
+        box(581, y - 15, 112, 27, "none", ["#b8c6a2", "#dea09a", "#7fc5c1"][i], lw=2)
+    label(637, y + (4 if i != 4 else -6), s, 13.1)
+    for j, m in enumerate(marks):
+        x = 722 + j * 92
+        if m == "1":
+            path(f"M{x - 4} {y}l3 4 8 -10", lw=2.4)
+        if m == "0":
+            dot(x, y, 3.7, "none", INK, 1)
+        if m == "-":
+            path(f"M{x - 4} {y}h8", lw=2)
+path("M675 833l3 4 7-10", lw=2.5)
+label(865, 839, "  Emphasized       ○  Available       −  Limited (with respect to Y)", 13.4)
+
+
+def publish(svg):
+    """Use a fresh browser profile to print SVG text and paths into a PDF."""
+    import os
+    import re
+    import shutil
+    import subprocess
+    import tempfile
+
+    import pymupdf
+
+    root = Path(__file__).resolve().parent
+    (root / "figure.svg").write_text(svg, encoding="utf-8")
+    candidates = [
+        os.environ.get("FIG_CHROME"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "chromium",
+        "chromium-browser",
+        "google-chrome",
+        "msedge",
+        os.path.expandvars(r"%PROGRAMFILES%\Google\Chrome\Application\chrome.exe"),
+    ]
+    browser = next((shutil.which(v) for v in candidates if v and shutil.which(v)), None)
+    if not browser:
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
+    width = 7
+    height = H / W * width
+    css = (
+        f"@page {{ size: {width}in {height}in; margin:0 }}"
+        "html,body { margin:0; overflow:hidden }"
+        f"svg {{ display:block; width:{width}in; height:{height}in }}"
+    )
+    clean = re.sub(r"<[?]xml.*?[?]>", "", svg)
+    with tempfile.TemporaryDirectory() as work:
+        temp = Path(work)
+        html = temp / "figure.html"
+        html.write_text(
+            f'<!doctype html><meta charset="utf-8"><style>{css}</style>{clean}', encoding="utf-8"
+        )
+        pdf = temp / "figure.pdf"
+        result = subprocess.run(
+            [
+                browser,
+                "--headless",
+                "--disable-gpu",
+                "--no-first-run",
+                "--disable-background-networking",
+                "--no-pdf-header-footer",
+                f"--user-data-dir={temp / 'profile'}",
+                f"--print-to-pdf={pdf}",
+                html.as_uri(),
+            ],
+            capture_output=True,
+            timeout=90,
+            check=False,
+        )
+        if not pdf.exists():
+            raise RuntimeError(result.stderr.decode(errors="replace")[-500:])
+        with pymupdf.open(pdf) as doc:
+            if len(doc) != 1 or not doc[0].get_text().strip():
+                raise ValueError("Expected one page with selectable labels")
+            doc.set_metadata({})
+            doc.del_xml_metadata()
+            (root / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+    print("Saved figure.svg, figure.pdf")
+
+
+add("</svg>")
+publish("\n".join(out))

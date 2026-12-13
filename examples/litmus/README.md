@@ -2,9 +2,9 @@
 
 构建、维度与依赖关系
 
-[![Construction, dimensions and dependencies](figure.png)](figure.pdf)
+[![Construction, dimensions and dependencies](../../assets/litmus.webp)](figure.pdf)
 
-[Drawing code](draw.py#L233) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf) · [PNG](figure.png)
+[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
 
@@ -12,14 +12,24 @@
 uv run draw.py
 ```
 
-Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
+Python 3.11+ · PyMuPDF and a Chromium browser. Set `FIG_CHROME` to a browser executable if discovery fails.
 
-The script contains the drawing inputs. It writes or replaces the three figure files in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. The code builds individual SVG paths, labels and groups, then prints the result into one PDF page.
+
+## Reproduce from the original PDF
+
+With the matching paper saved as `paper.pdf`, run this from the repository root. Check that the detected figure belongs to the correct edition.
+
+```sh
+uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 2 --out work/litmus
+```
+
+This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
 ## Reference
 
 [LITMUS · Fig. 2](https://arxiv.org/abs/2605.10779)
 
-A compact selection of labels shows how to build the grouped matrix.
+This standalone adaptation retains the five scope cards, the separate total, counts, feedback path, dashed box and dependency strip. Its SVG icons are redrawn. For original paths, use the paper workflow below.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

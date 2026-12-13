@@ -2,9 +2,9 @@
 
 浏览器实验的嵌套架构
 
-[![Nested browser experiment layers](figure.png)](figure.pdf)
+[![Nested browser experiment layers](../../assets/browsergym.webp)](figure.pdf)
 
-[Drawing code](draw.py#L237) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf) · [PNG](figure.png)
+[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
 
@@ -14,7 +14,7 @@ uv run draw.py
 
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
-The script contains the drawing inputs. It writes or replaces the three figure files in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
 ## Reference
 

@@ -101,7 +101,7 @@ def publish(svg):
     ]
     browser = next((shutil.which(v) for v in candidates if v and shutil.which(v)), None)
     if not browser:
-        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF and PNG.")
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
     width = 7
     height = H / W * width
     css = (
@@ -140,9 +140,8 @@ def publish(svg):
                 raise ValueError("Expected one page with selectable labels")
             doc.set_metadata({})
             doc.del_xml_metadata()
-            doc[0].get_pixmap(dpi=300, alpha=False).save(root / "figure.png")
             (root / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
-    print("Saved figure.svg, figure.pdf and figure.png")
+    print("Saved figure.svg and figure.pdf")
 
 
 # Layer 1 · Panel surfaces, chrome, glyphs and connectors

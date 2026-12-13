@@ -207,7 +207,6 @@ def export():
     rows = svg.read_text(encoding="utf-8").splitlines()
     svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
     fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    fig.savefig(HERE / "figure.png", dpi=300)
     plt.close(fig)
 
 

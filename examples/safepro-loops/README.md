@@ -2,9 +2,9 @@
 
 外层澄清与内层优化
 
-[![Outer clarification and inner optimization](figure.png)](figure.pdf)
+[![Outer clarification and inner optimization](../../assets/safepro-loops.webp)](figure.pdf)
 
-[Drawing code](draw.py#L287) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf) · [PNG](figure.png)
+[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
 
@@ -14,7 +14,7 @@ uv run draw.py
 
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
-The script contains the drawing inputs. It writes or replaces the three figure files in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
 ## Reference
 

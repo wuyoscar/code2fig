@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code2Fig · Create"
+  short_description: "Turn a research idea into a new editable paper diagram"
+  default_prompt: "Use $code2fig-create to draw my research method as a new editable diagram with Python, SVG and PDF."

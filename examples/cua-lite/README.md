@@ -2,9 +2,9 @@
 
 环境交互、渲染与记录路径
 
-[![Rollout, render and record paths](figure.png)](figure.pdf)
+[![Rollout, render and record paths](../../assets/cua-lite.webp)](figure.pdf)
 
-[Drawing code](draw.py#L367) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf) · [PNG](figure.png)
+[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
 
@@ -14,7 +14,17 @@ uv run draw.py
 
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
-The script contains the drawing inputs. It writes or replaces the three figure files in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+
+## Reproduce from the original PDF
+
+With the matching paper saved as `paper.pdf`, run this from the repository root. Check that the detected figure belongs to the correct edition.
+
+```sh
+uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out work/cua-lite
+```
+
+This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
 ## Reference
 
