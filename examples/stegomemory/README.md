@@ -1,18 +1,18 @@
 # StegoMemory · Fig. 3 · Attacks and benchmarks targeting agent memory
 
-StegoMemory · 图 3 · 针对智能体记忆的攻击与基准
+StegoMemory
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/stegomemory.webp"><img src="../../assets/ref/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/stegomemory.png"><img src="../../assets/rebuilt/stegomemory.png" width="100%" alt="StegoMemory · Fig. 3 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/stegomemory.webp"><img src="../../assets/ref/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/stegomemory.png"><img src="../../assets/rebuilt/stegomemory.png" width="100%" alt="StegoMemory · Fig. 3 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/stegomemory)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/stegomemory)
 
 Unzip, open the `stegomemory/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `stegomemory/` folder and run the command below. [uv](https://do
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 3 paths · 1 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF (set `FIG_CHROME` if not found). Edit `WP` for the road, `PINS` and `BOXES` for pins and labels, `ROWS` for the table.
 
-## Source
+## Source and citation
 
-Mukhopadhyay et al. *StegoMemory: Agentic Memory Acts as Covert Steganographic Channel*. arXiv, 2026. Figure 3. [Paper](https://arxiv.org/abs/2610.04589)
+Mukhopadhyay and Nair. *StegoMemory: Agentic Memory Acts as Covert Steganographic Channel*. arXiv:2610.04589, 2026. Fig. 3. [Paper](https://arxiv.org/abs/2610.04589)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{mukhopadhyay2026stegomemoryagenticmemoryacts,
+  title = {StegoMemory: Agentic Memory Acts as Covert Steganographic Channel},
+  author = {Snehasis Mukhopadhyay and Arun Nair},
+  year = {2026},
+  eprint = {2610.04589},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.04589}
+}
+```
 
 ## Differences in the alternative template
 
@@ -61,4 +75,4 @@ Mukhopadhyay et al. *StegoMemory: Agentic Memory Acts as Covert Steganographic C
 - Label and citation text use Arial Rounded MT Bold (original: a rounded sans), fitted to the measured widths. Table text uses Helvetica in place of Inter, fitted to the measured widths.
 - The crop includes the table's bottom rule; page size is 452.9 x 321.1 pt after browser rounding.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

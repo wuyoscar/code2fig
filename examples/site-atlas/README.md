@@ -1,12 +1,10 @@
 # Website atlas · A semicircle with six site callouts
 
-半圆分层与六组站点卡片
-
 <table>
-<tr><th width="50%">Earlier version · 早期版本</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Earlier version</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/site-atlas.webp"><img src="../../assets/ref/site-atlas.webp" width="100%" alt="Website atlas — Earlier version · 早期版本"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/site-atlas.png"><img src="../../assets/rebuilt/site-atlas.png" width="100%" alt="site-atlas · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/site-atlas.webp"><img src="../../assets/ref/site-atlas.webp" width="100%" alt="Website atlas — Earlier version"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/site-atlas.png"><img src="../../assets/rebuilt/site-atlas.png" width="100%" alt="site-atlas · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/site-atlas)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/site-atlas)
 
 Unzip, open the `site-atlas/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `site-atlas/` folder and run the command below. [uv](https://doc
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 673 paths · 0 image placements
 
@@ -63,4 +61,4 @@ The left image is the [earlier code2fig design](https://github.com/wuyoscar/code
 
 The wedge widths reflect the number of fictional subtopics. The letters are identifiers. All six example sites and the inspection panels are original illustrations.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

@@ -1,12 +1,10 @@
 # AgentFlow · Fig. 2 · A multi-turn system and one expanded turn
 
-多轮系统与单轮展开
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/agentflow.webp"><img src="../../assets/ref/agentflow.webp" width="100%" alt="AgentFlow · Fig. 2 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/agentflow.png"><img src="../../assets/rebuilt/agentflow.png" width="100%" alt="agentflow · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/agentflow.webp"><img src="../../assets/ref/agentflow.webp" width="100%" alt="AgentFlow · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/agentflow.png"><img src="../../assets/rebuilt/agentflow.png" width="100%" alt="agentflow · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/agentflow)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/agentflow)
 
 Unzip, open the `agentflow/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `agentflow/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 12 drawing groups · 193 paths · 5 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-AgentFlow · Fig. 2. [Paper](https://arxiv.org/abs/2510.05592)
+Li et al. *In-the-Flow Agentic System Optimization for Effective Planning and Tool Use*. arXiv:2510.05592, 2026. Fig. 2. [Paper](https://arxiv.org/abs/2510.05592)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{li2026intheflowagenticoptimizationeffective,
+  title = {In-the-Flow Agentic System Optimization for Effective Planning and Tool Use},
+  author = {Zhuofeng Li and Haoxiang Zhang and Seungju Han and Sheng Liu and Jianwen Xie and Yu Zhang and Yejin Choi and James Zou and Pan Lu},
+  year = {2026},
+  eprint = {2510.05592},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2510.05592}
+}
+```
 
 ## Notes
 
 Repeated planning steps on the left link to module inputs and outputs on the right.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

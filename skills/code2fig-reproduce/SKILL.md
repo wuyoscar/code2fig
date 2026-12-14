@@ -1,6 +1,6 @@
 ---
 name: code2fig-reproduce
-description: Reproduce a paper figure or table from a PDF, editable file or screenshot. Measure type hierarchy, spacing, layout, dimensions and rendering layers before coding. Rebuild the figure, run the delivered code and compare the PDF at two scales. Use for 复刻原图、按图号还原、拆图、转可编辑 PPT. For new designs use code2fig-create.
+description: Reproduce a paper figure or table from a PDF, editable file or screenshot. Measure type hierarchy, spacing, layout, dimensions and rendering layers before coding. Rebuild the figure, run the delivered code and compare the PDF at two scales. Use for redrawing an original figure, rebuilding a figure by number, splitting a figure into layers, or converting it to editable PowerPoint. For new designs use code2fig-create.
 ---
 
 # Reproduce a figure

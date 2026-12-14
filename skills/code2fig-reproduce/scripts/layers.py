@@ -156,7 +156,7 @@ def find_figure(src, identifier, only_page=None):
     pattern = re.compile(
         r"^\s*(?:Figure|Fig\.?)\s*"
         + re.escape(identifier)
-        + r"(?=\s*[:|：\n]|\.(?:\s|$)|[ \t]+[A-Z])",
+        + r"(?=\s*[:|\uff1a\n]|\.(?:\s|$)|[ \t]+[A-Z])",
         re.IGNORECASE,
     )
     with fitz.open(src) as doc, pdf.open(src) as source:

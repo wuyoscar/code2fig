@@ -1,0 +1,11 @@
+{
+ "original": "原图",
+ "wordmark": "字标",
+ "icon_table_head": "| 品牌 | 彩色 | 单色 |",
+ "icon_table_summary": "全部图标的 SVG 与 PDF",
+ "colors_head": "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。画图时把色值贴进请求即可，例如“用 #52759B #83AC67 #F3BE40 画一个三段流程图”。",
+ "icons_head": "## 模型与厂商图标",
+ "icons_intro": "[Lobe Icons](icons/NOTICE.md) 的 **{n} 款透明底矢量图标**，覆盖 {b} 个品牌。格子底纹表示透明。点卡片打开 SVG；下方展开可看到每个图标的 SVG 和 PDF，PDF 可直接插入 LaTeX。创作技能自带整套图标，可离线使用。",
+ "icons_links": "<p align=\"center\">\n  <a href=\"icons/atlas.pdf\"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href=\"skills/code2fig-create/assets/icons.zip\"><strong>整包下载</strong></a> &nbsp;·&nbsp; <a href=\"icons/NOTICE.md\"><strong>来源与许可</strong></a>\n</p>",
+ "colors_nav": "配色"
+}

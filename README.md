@@ -206,6 +206,8 @@ Palettes taken from figures in the gallery, five colours each, in the order the 
 
 Each image shows the paper original beside the rebuild (stacked on phones). Select it to open the example, or use the links underneath for each image on its own. “Layer rebuild” shows the result of replaying the source PDF layers. Download the ZIP to reproduce the PDF. Standalone templates are separate adaptations.
 
+Every figure here comes from a published paper. The **Paper** link under each image opens it, each example page gives its BibTeX, and [references/papers.bib](references/papers.bib) collects all of them. Cite the original paper when you reuse or adapt one of its figures.
+
 ### Agent frameworks
 
 <a id="pair-metagpt-sop"></a>
@@ -318,7 +320,7 @@ Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/che
 
 <a id="systems"></a>
 
-### 01　Frameworks and systems
+### 01 Frameworks and systems
 
 <a id="pair-browsergym"></a>
 
@@ -337,7 +339,7 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="maps"></a>
 
-### 02　Taxonomies and maps
+### 02 Taxonomies and maps
 
 <a id="pair-blenderworld"></a>
 
@@ -365,7 +367,7 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="interfaces"></a>
 
-### 03　Interfaces and agent traces
+### 03 Interfaces and agent traces
 
 <a id="pair-osworld"></a>
 
@@ -385,7 +387,7 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="training"></a>
 
-### 04　Training and representations
+### 04 Training and representations
 
 <a id="pair-pearl-tokens"></a>
 
@@ -409,7 +411,7 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="datasets"></a>
 
-### 05　Dataset construction and review
+### 05 Dataset construction and review
 
 <a id="pair-mmjailbench"></a>
 
@@ -429,7 +431,7 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="feedback"></a>
 
-### 06　Multi-panel figures and feedback loops
+### 06 Multi-panel figures and feedback loops
 
 <a id="pair-gmai"></a>
 

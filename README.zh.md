@@ -206,6 +206,8 @@ uv run draw.py
 
 每组图左为论文原图、右为复刻结果，手机上改为上下排列。点图进入示例目录，图下链接可单独打开原图和复刻图。标为「分层复刻」的右图来自原始 PDF 图层，下载 ZIP 即可在本地生成 PDF。独立模板另列，可能简化细节。
 
+每张图都来自已发表的论文。图下的「论文」链接打开原文，示例页附 BibTeX，全部条目见 [references/papers.bib](references/papers.bib)。复用或改编某张图时，请引用原论文。
+
 ### 智能体框架
 
 <a id="pair-metagpt-sop"></a>
@@ -318,7 +320,7 @@ uv run draw.py
 
 <a id="systems"></a>
 
-### 01　框架与系统
+### 01 框架与系统
 
 <a id="pair-browsergym"></a>
 
@@ -337,7 +339,7 @@ uv run draw.py
 
 <a id="maps"></a>
 
-### 02　分类与图谱
+### 02 分类与图谱
 
 <a id="pair-blenderworld"></a>
 
@@ -365,7 +367,7 @@ uv run draw.py
 
 <a id="interfaces"></a>
 
-### 03　界面与智能体轨迹
+### 03 界面与智能体轨迹
 
 <a id="pair-osworld"></a>
 
@@ -385,7 +387,7 @@ uv run draw.py
 
 <a id="training"></a>
 
-### 04　训练与表示
+### 04 训练与表示
 
 <a id="pair-pearl-tokens"></a>
 
@@ -409,7 +411,7 @@ uv run draw.py
 
 <a id="datasets"></a>
 
-### 05　数据集构建与审核
+### 05 数据集构建与审核
 
 <a id="pair-mmjailbench"></a>
 
@@ -429,7 +431,7 @@ uv run draw.py
 
 <a id="feedback"></a>
 
-### 06　多面板图与反馈回路
+### 06 多面板图与反馈回路
 
 <a id="pair-gmai"></a>
 

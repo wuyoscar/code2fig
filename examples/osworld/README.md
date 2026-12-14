@@ -1,12 +1,10 @@
 # OSWorld · Two desktop traces and a virtual machine
 
-两条桌面轨迹与虚拟机
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/osworld.webp"><img src="../../assets/ref/osworld.webp" width="100%" alt="OSWorld · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/osworld.png"><img src="../../assets/rebuilt/osworld.png" width="100%" alt="osworld · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/osworld.webp"><img src="../../assets/ref/osworld.webp" width="100%" alt="OSWorld · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/osworld.png"><img src="../../assets/rebuilt/osworld.png" width="100%" alt="osworld · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/osworld)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/osworld)
 
 Unzip, open the `osworld/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `osworld/` folder and run the command below. [uv](https://docs.a
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 117 paths · 58 image placements
 
@@ -57,12 +55,26 @@ Set `FIG_CHROME` to your browser executable if it is not found. Use `node draw.m
 
 The SVG uses a 1060 × 654 grid. Edit `sheet`, `receipts` and `editor` for the six illustrated desktops. The two pointer paths are independent Bézier curves. Chrome prints live text and vector layers with the fonts available on your machine. The in-app text fragments are illustrative marks.
 
-## Source
+## Source and citation
 
-OSWorld · Fig. 1. [Paper](https://arxiv.org/abs/2404.07972)
+Xie et al. *OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments*. arXiv:2404.07972, 2024. Fig. 1. [Paper](https://arxiv.org/abs/2404.07972)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{xie2024osworldbenchmarkingmultimodalagents,
+  title = {OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments},
+  author = {Tianbao Xie and Danyang Zhang and Jixuan Chen and Xiaochuan Li and Siheng Zhao and Ruisheng Cao and Toh Jing Hua and Zhoujun Cheng and Dongchan Shin and Fangyu Lei and Yitao Liu and Yiheng Xu and Shuyan Zhou and Silvio Savarese and Caiming Xiong and Victor Zhong and Tao Yu},
+  year = {2024},
+  eprint = {2404.07972},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2404.07972}
+}
+```
 
 ## Notes
 
 Two illustrated task sequences share one environment diagram.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

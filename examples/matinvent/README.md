@@ -1,18 +1,18 @@
 # MatInvent · Fig. 4 · Magnet design: target distribution, progress, examples
 
-MatInvent · 图 4 · 磁体设计：目标分布、优化进程与示例结构
+MatInvent
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/matinvent.webp"><img src="../../assets/ref/matinvent.webp" width="100%" alt="MatInvent · Fig. 4 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/matinvent.png"><img src="../../assets/rebuilt/matinvent.png" width="100%" alt="MatInvent · Fig. 4 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/matinvent.webp"><img src="../../assets/ref/matinvent.webp" width="100%" alt="MatInvent · Fig. 4 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/matinvent.png"><img src="../../assets/rebuilt/matinvent.png" width="100%" alt="MatInvent · Fig. 4 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/matinvent)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/matinvent)
 
 Unzip, open the `matinvent/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `matinvent/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 260 drawing groups · 457 paths · 5 image placements
 
@@ -50,9 +50,25 @@ uv run draw.py
 
 Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF (set `FIG_CHROME` if not found; without one the script writes `figure.svg` only). Edit the data lists at the top (`DENSITY`, `MARGINAL`, `POINTS`, `SERIES_*`, `BARS`, `TEXT`) to change plotted values and labels.
 
-## Source
+## Source and citation
 
-Chen et al. *Accelerating inverse materials design using generative diffusion models with reinforcement learning*. Nature Machine Intelligence, 2026. Figure 4. [Paper](https://www.nature.com/articles/s42256-026-01334-5)
+Chen et al. *Accelerating inverse materials design using generative diffusion models with reinforcement learning*. Nature Machine Intelligence 8, 1812-1822, 2026. Fig. 4. [Paper](https://www.nature.com/articles/s42256-026-01334-5)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@article{chen2026accelerating,
+  title = {Accelerating inverse materials design using generative diffusion models with reinforcement learning},
+  author = {Chen, Junwu and Guo, Jeff and Fako, Edvin and Schwaller, Philippe},
+  journal = {Nature Machine Intelligence},
+  volume = {8},
+  number = {11},
+  pages = {1812--1822},
+  year = {2026},
+  doi = {10.1038/s42256-026-01334-5},
+  url = {https://doi.org/10.1038/s42256-026-01334-5}
+}
+```
 
 ## Differences in the alternative template
 
@@ -63,4 +79,4 @@ Chen et al. *Accelerating inverse materials design using generative diffusion mo
 - The overbar in the space group of the LiMn8FeO10 label is a combining macron and sits slightly off the original position.
 - The figure crop excludes the caption.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

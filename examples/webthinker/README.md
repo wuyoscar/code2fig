@@ -1,12 +1,10 @@
 # WebThinker · Nested reasoning, search and writing
 
-推理、检索与写作嵌套流程
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/webthinker.webp"><img src="../../assets/ref/webthinker.webp" width="100%" alt="WebThinker · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/webthinker.png"><img src="../../assets/rebuilt/webthinker.png" width="100%" alt="webthinker · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/webthinker.webp"><img src="../../assets/ref/webthinker.webp" width="100%" alt="WebThinker · Fig. 3 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/webthinker.png"><img src="../../assets/rebuilt/webthinker.png" width="100%" alt="webthinker · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/webthinker)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/webthinker)
 
 Unzip, open the `webthinker/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `webthinker/` folder and run the command below. [uv](https://doc
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 207 paths · 10 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-WebThinker · Fig. 3. [Paper](https://arxiv.org/abs/2504.21776)
+Li et al. *WebThinker: Empowering Large Reasoning Models with Deep Research Capability*. arXiv:2504.21776, 2025. Fig. 3. [Paper](https://arxiv.org/abs/2504.21776)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{li2025webthinkerempoweringlargereasoning,
+  title = {WebThinker: Empowering Large Reasoning Models with Deep Research Capability},
+  author = {Xiaoxi Li and Jiajie Jin and Guanting Dong and Hongjin Qian and Yongkang Wu and Ji-Rong Wen and Yutao Zhu and Zhicheng Dou},
+  year = {2025},
+  eprint = {2504.21776},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2504.21776}
+}
+```
 
 ## Notes
 
 Small node chains mark transitions between the three systems.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

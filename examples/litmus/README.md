@@ -1,12 +1,10 @@
 # LITMUS · Construction, dimensions and dependencies
 
-构建、维度与依赖关系
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/litmus.webp"><img src="../../assets/ref/litmus.webp" width="100%" alt="LITMUS · Fig. 2 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/litmus.png"><img src="../../assets/rebuilt/litmus.png" width="100%" alt="litmus · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/litmus.webp"><img src="../../assets/ref/litmus.webp" width="100%" alt="LITMUS · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/litmus.png"><img src="../../assets/rebuilt/litmus.png" width="100%" alt="litmus · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/litmus)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/litmus)
 
 Unzip, open the `litmus/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `litmus/` folder and run the command below. [uv](https://docs.as
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 6 drawing groups · 4047 paths · 1 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF. `uv run` instal
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. The code builds individual SVG paths, labels and groups, then prints the result into one PDF page.
 
-## Source
+## Source and citation
 
-LITMUS · Fig. 2. [Paper](https://arxiv.org/abs/2605.10779)
+Zhang et al. *LITMUS: Benchmarking Behavioral Jailbreaks of LLM Agents in Real OS Environments*. arXiv:2605.10779, 2026. Fig. 2. [Paper](https://arxiv.org/abs/2605.10779)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{zhang2026litmusbenchmarkingbehavioraljailbreaks,
+  title = {LITMUS: Benchmarking Behavioral Jailbreaks of LLM Agents in Real OS Environments},
+  author = {Chiyu Zhang and Lu Zhou and Xiaogang Xu and Huiqin Yang and Bendong Jiang and Xiaolei Zhang and Yiran Zhao and Ruyi Chen and Jiafei Wu and Liming Fang and Zhe Liu},
+  year = {2026},
+  eprint = {2605.10779},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2605.10779}
+}
+```
 
 ## Notes
 
 This standalone adaptation retains the five scope cards, the separate total, counts, feedback path, dashed box and dependency strip. Its SVG icons are redrawn. For original paths, use the layer workflow above.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

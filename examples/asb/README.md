@@ -1,12 +1,10 @@
 # ASB · Four parallel agent configurations
 
-四种智能体配置对照
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/asb.webp"><img src="../../assets/ref/asb.webp" width="100%" alt="ASB · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/asb.png"><img src="../../assets/rebuilt/asb.png" width="100%" alt="asb · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/asb.webp"><img src="../../assets/ref/asb.webp" width="100%" alt="ASB · Fig. 3 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/asb.png"><img src="../../assets/rebuilt/asb.png" width="100%" alt="asb · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/asb)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/asb)
 
 Unzip, open the `asb/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `asb/` folder and run the command below. [uv](https://docs.astra
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 108 paths · 82 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-ASB · Fig. 3. [Paper](https://arxiv.org/abs/2410.02644)
+Zhang et al. *Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents*. arXiv:2410.02644, 2025. Fig. 3. [Paper](https://arxiv.org/abs/2410.02644)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{zhang2025agentsecuritybenchasb,
+  title = {Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents},
+  author = {Hanrong Zhang and Jingyuan Huang and Kai Mei and Yifei Yao and Zhenting Wang and Chenlu Zhan and Hongwei Wang and Yongfeng Zhang},
+  year = {2025},
+  eprint = {2410.02644},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2410.02644}
+}
+```
 
 ## Notes
 
 Each quadrant reuses the same node vocabulary. The content is intentionally abstract.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

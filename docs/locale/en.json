@@ -1,0 +1,11 @@
+{
+ "original": "Original",
+ "wordmark": "wordmark",
+ "icon_table_head": "| Brand | Color | Mono |",
+ "icon_table_summary": "SVG and PDF for every icon",
+ "colors_head": "## Colours\n\nPalettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Paste the hex values into a request, for example “draw a three-stage pipeline with #52759B #83AC67 #F3BE40.”",
+ "icons_head": "## Model and provider icons",
+ "icons_intro": "**{n} transparent vector icons for {b} brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select a card for its SVG; open the list below for every SVG and the matching PDF for LaTeX. The create skill includes the full set offline.",
+ "icons_links": "<p align=\"center\">\n  <a href=\"icons/atlas.pdf\"><strong>Icon&nbsp;sheet&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href=\"skills/code2fig-create/assets/icons.zip\"><strong>Download&nbsp;ZIP</strong></a> &nbsp;·&nbsp; <a href=\"icons/NOTICE.md\"><strong>Credits</strong></a>\n</p>",
+ "colors_nav": "Colours"
+}

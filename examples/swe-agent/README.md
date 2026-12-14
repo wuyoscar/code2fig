@@ -1,18 +1,18 @@
 # SWE-agent · Fig. 1 · Agent-computer interface between an LM agent and a computer
 
-SWE-agent · 图 1 · LM 智能体与计算机之间的智能体-计算机接口
+SWE-agent
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/swe-agent.webp"><img src="../../assets/ref/swe-agent.webp" width="100%" alt="SWE-agent · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/swe-agent.png"><img src="../../assets/rebuilt/swe-agent.png" width="100%" alt="SWE-agent · Fig. 1 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/swe-agent.webp"><img src="../../assets/ref/swe-agent.webp" width="100%" alt="SWE-agent · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/swe-agent.png"><img src="../../assets/rebuilt/swe-agent.png" width="100%" alt="SWE-agent · Fig. 1 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/swe-agent)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/swe-agent)
 
 Unzip, open the `swe-agent/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `swe-agent/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 90 paths · 3 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` if not found). Edit the `text(...)` and `rrect(...)` calls to change labels, positions and colours.
 
-## Source
+## Source and citation
 
-Yang et al. *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering*. NeurIPS, 2024. Figure 1. [Paper](https://arxiv.org/abs/2405.15793)
+Yang et al. *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering*. NeurIPS 2024. Fig. 1. [Paper](https://arxiv.org/abs/2405.15793)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{yang2024sweagentagentcomputerinterfacesenable,
+  title = {SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering},
+  author = {John Yang and Carlos E. Jimenez and Alexander Wettig and Kilian Lieret and Shunyu Yao and Karthik Narasimhan and Ofir Press},
+  year = {2024},
+  eprint = {2405.15793},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url = {https://arxiv.org/abs/2405.15793}
+}
+```
 
 ## Differences in the alternative template
 
@@ -61,4 +75,4 @@ Yang et al. *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engi
 - Box shadows (two soft bitmaps in the original) are approximated with stacked translucent rectangles.
 - Text under 6.2 pt is as small in the original.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

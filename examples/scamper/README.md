@@ -1,18 +1,18 @@
 # SCAMPER · Fig. 1 · Four training stages
 
-SCAMPER · 图 1 · 四个训练阶段
+SCAMPER
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/scamper.webp"><img src="../../assets/ref/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/scamper.png"><img src="../../assets/rebuilt/scamper.png" width="100%" alt="SCAMPER · Fig. 1 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/scamper.webp"><img src="../../assets/ref/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/scamper.png"><img src="../../assets/rebuilt/scamper.png" width="100%" alt="SCAMPER · Fig. 1 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/scamper)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/scamper)
 
 Unzip, open the `scamper/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `scamper/` folder and run the command below. [uv](https://docs.a
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 479 paths · 13 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF (set `FIG_CHROME` if not found). Edit `SHAPES` for panels, boxes, bars and arrows, `TEXTS` for labels, `MATHS` for symbols.
 
-## Source
+## Source and citation
 
-Sirbu et al. *A latent control model for realistic rodent motion*. arXiv, 2026. Figure 1. [Paper](https://arxiv.org/abs/2610.27279)
+Sirbu et al. *A latent control model for realistic rodent motion*. arXiv:2610.27279, 2026. Fig. 1. [Paper](https://arxiv.org/abs/2610.27279)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{sirbu2026latentcontrolmodelrealistic,
+  title = {A latent control model for realistic rodent motion},
+  author = {Aidan Sirbu and Charles Y. Zhang and Yuanjia Yang and Bence P. Ölveczky and Talmo D. Pereira and Blake A. Richards},
+  year = {2026},
+  eprint = {2610.27279},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2610.27279}
+}
+```
 
 ## Differences in the alternative template
 
@@ -61,4 +75,4 @@ Sirbu et al. *A latent control model for realistic rodent motion*. arXiv, 2026. 
 - The JAX logo is a simplified redraw. The MuJoCo banner is a two-colour gradient rectangle with live text.
 - The crop excludes the caption; page size is 406 x 352.4 pt.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

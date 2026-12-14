@@ -1,12 +1,10 @@
 # AIR-Bench · Benchmark coverage and a nested taxonomy
 
-分层分类与覆盖对照
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/airbench.webp"><img src="../../assets/ref/airbench.webp" width="100%" alt="AIR-Bench · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/airbench.png"><img src="../../assets/rebuilt/airbench.png" width="100%" alt="airbench · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/airbench.webp"><img src="../../assets/ref/airbench.webp" width="100%" alt="AIR-Bench · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/airbench.png"><img src="../../assets/rebuilt/airbench.png" width="100%" alt="airbench · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/airbench)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/airbench)
 
 Unzip, open the `airbench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `airbench/` folder and run the command below. [uv](https://docs.
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 2 drawing groups · 232 paths · 211 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-AIR-Bench · Fig. 1. [Paper](https://arxiv.org/abs/2407.17436)
+Zeng et al. *AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies*. arXiv:2407.17436, 2024. Fig. 1. [Paper](https://arxiv.org/abs/2407.17436)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{zeng2024airbench2024safetybenchmark,
+  title = {AIR-Bench 2024: A Safety Benchmark Based on Risk Categories from Regulations and Policies},
+  author = {Yi Zeng and Yu Yang and Andy Zhou and Jeffrey Ziwei Tan and Yuheng Tu and Yifan Mai and Kevin Klyman and Minzhou Pan and Ruoxi Jia and Dawn Song and Percy Liang and Bo Li},
+  year = {2024},
+  eprint = {2407.17436},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CY},
+  url = {https://arxiv.org/abs/2407.17436}
+}
+```
 
 ## Notes
 
 The small coverage arcs are visual estimates. The original uses shared counts for topics 39–40 and 41–42. Each pair repeats its common value here. Do not sum these rows. Topic names and angular spans are condensed.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

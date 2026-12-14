@@ -1,12 +1,10 @@
 # Reflexion · Reflection across three tasks
 
-三类任务的反思轨迹
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/reflexion.webp"><img src="../../assets/ref/reflexion.webp" width="100%" alt="Reflexion · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/reflexion.png"><img src="../../assets/rebuilt/reflexion.png" width="100%" alt="reflexion · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/reflexion.webp"><img src="../../assets/ref/reflexion.webp" width="100%" alt="Reflexion · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/reflexion.png"><img src="../../assets/rebuilt/reflexion.png" width="100%" alt="reflexion · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/reflexion)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/reflexion)
 
 Unzip, open the `reflexion/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `reflexion/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 127 paths · 0 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-Reflexion · Fig. 1. [Paper](https://arxiv.org/abs/2303.11366)
+Shinn et al. *Reflexion: Language Agents with Verbal Reinforcement Learning*. arXiv:2303.11366, 2023. Fig. 1. [Paper](https://arxiv.org/abs/2303.11366)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{shinn2023reflexionlanguageagentsverbal,
+  title = {Reflexion: Language Agents with Verbal Reinforcement Learning},
+  author = {Noah Shinn and Federico Cassano and Edward Berman and Ashwin Gopinath and Karthik Narasimhan and Shunyu Yao},
+  year = {2023},
+  eprint = {2303.11366},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2303.11366}
+}
+```
 
 ## Notes
 
 Condensed examples show feedback, reflection and the next action in three columns.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

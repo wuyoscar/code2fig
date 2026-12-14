@@ -1,18 +1,16 @@
 # SAFE-PRO · Fig. 2 · Six stages read in alternating directions
 
-蛇形阅读的六步管线
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/safepro-stages.webp"><img src="../../assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/safepro-stages.webp"><img src="../../assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Code output"></a></td>
 </tr>
 </table>
 
 ## Portable PDF
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/safepro-stages)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/safepro-stages)
 
 Unzip, open the `safepro-stages/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +18,10 @@ Unzip, open the `safepro-stages/` folder and run the command below. [uv](https:/
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 468 paths · 5 image placements
 
@@ -50,12 +48,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-SAFE-PRO · Fig. 2. [Paper](https://arxiv.org/abs/2610.22068)
+Cai et al. *When Reasoning Is Not Enough: Proactive Inquiry for Cross-Modal Safety in Multimodal Large Language Models*. arXiv:2610.22068, 2026. Fig. 2. [Paper](https://arxiv.org/abs/2610.22068)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{cai2026reasoningenoughproactiveinquiry,
+  title = {When Reasoning Is Not Enough: Proactive Inquiry for Cross-Modal Safety in Multimodal Large Language Models},
+  author = {Wei Cai and Jian Zhao and Yuchen Yuan and Xuelong Li},
+  year = {2026},
+  eprint = {2610.22068},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2610.22068}
+}
+```
 
 ## Differences from the original
 
 The user portraits, reviewer, curator and clarifier come from the original. Card content, some icons and line breaks differ.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

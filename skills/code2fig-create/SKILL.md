@@ -1,6 +1,6 @@
 ---
 name: code2fig-create
-description: Draw a new editable paper figure from an idea, method or draft, planning type hierarchy and spacing at print size, with or without a style reference. Use for 画论文框架图、根据想法作图、参考风格画新图. To preserve the same figure and content use code2fig-reproduce.
+description: Draw a new editable paper figure from an idea, method or draft, planning type hierarchy and spacing at print size, with or without a style reference. Use for framework diagrams, figures drawn from an idea, and new figures in a reference style. To preserve the same figure and content use code2fig-reproduce.
 ---
 
 # Create a figure

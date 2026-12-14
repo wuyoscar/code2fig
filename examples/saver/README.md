@@ -1,12 +1,10 @@
 # SAVER · Five linked facets and a governance map
 
-五面环图与治理框架
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/saver.webp"><img src="../../assets/ref/saver.webp" width="100%" alt="SAVER · Fig. 2 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/saver.png"><img src="../../assets/rebuilt/saver.png" width="100%" alt="saver · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/saver.webp"><img src="../../assets/ref/saver.webp" width="100%" alt="SAVER · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/saver.png"><img src="../../assets/rebuilt/saver.png" width="100%" alt="saver · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/saver)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/saver)
 
 Unzip, open the `saver/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `saver/` folder and run the command below. [uv](https://docs.ast
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 78 paths · 149 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-SAVER · Fig. 2. [Paper](https://arxiv.org/abs/2610.00093)
+Chen et al. *Safety in Self-Evolving Agents: A Survey*. arXiv:2610.00093, 2026. Fig. 2. [Paper](https://arxiv.org/abs/2610.00093)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{chen2026safetyselfevolvingagentssurvey,
+  title = {Safety in Self-Evolving Agents: A Survey},
+  author = {Jiahao Chen and Zhou Feng and Oubo Ma and Yichen Yan and Ruixiao Lin and Hangtao Zhang and Linkang Du and Hengyu An and Yong Yang and Jun Liu and Junhao Li and Naen Xu and Chunyi Zhou and Yuan Su and Zehao Jin and Qianli Ma and Leyi Qi and Yiming Wang and Zhe Ma and Yuwen Pu and Mengyao Du and Yuanyi Song and Enhao Huang and Zhihui Fu and Jun Wang and Jinfeng Li and Yuefeng Chen and Hui Xue and Yiming Li and Tianyu Du and Shouling Ji},
+  year = {2026},
+  eprint = {2610.00093},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url = {https://arxiv.org/abs/2610.00093}
+}
+```
 
 ## Notes
 
 The illustrated hierarchy condenses the five facets around an agent.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

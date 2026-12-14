@@ -52,4 +52,4 @@ The first command should list the templates, including `safepro-loops`. The seco
 
 Open a fresh agent session if the skill list is cached. Confirm the requested names appear once. Report what changed, the active location, the tracked revision when available, and any skipped checks. Keep generated figures in a separate working directory so a skill update cannot replace them.
 
-[English quick start](../README.md#install) · [中文快速上手](../README.zh.md#install)
+[English quick start](../README.md#install) · [Chinese quick start](../README.zh.md#install)

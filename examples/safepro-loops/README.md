@@ -1,18 +1,16 @@
 # SAFE-PRO · Fig. 4 · Outer clarification and inner optimization
 
-外层澄清与内层优化
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/safepro-loops.webp"><img src="../../assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/safepro-loops.webp"><img src="../../assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Code output"></a></td>
 </tr>
 </table>
 
 ## Portable PDF
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/safepro-loops)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/safepro-loops)
 
 Unzip, open the `safepro-loops/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +18,10 @@ Unzip, open the `safepro-loops/` folder and run the command below. [uv](https://
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 114 paths · 2 image placements
 
@@ -52,12 +50,26 @@ The script contains the drawing inputs. It writes or replaces the SVG and PDF in
 
 In the SVG, labels containing mathematics use vector outlines to preserve their glyphs in viewers without the math font. Edit their values in `draw.py`. Ordinary labels remain SVG text, and the PDF embeds its fonts.
 
-## Source
+## Source and citation
 
-SAFE-PRO · Fig. 4. [Paper](https://arxiv.org/abs/2610.22068)
+Cai et al. *When Reasoning Is Not Enough: Proactive Inquiry for Cross-Modal Safety in Multimodal Large Language Models*. arXiv:2610.22068, 2026. Fig. 4. [Paper](https://arxiv.org/abs/2610.22068)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{cai2026reasoningenoughproactiveinquiry,
+  title = {When Reasoning Is Not Enough: Proactive Inquiry for Cross-Modal Safety in Multimodal Large Language Models},
+  author = {Wei Cai and Jian Zhao and Yuchen Yuan and Xuelong Li},
+  year = {2026},
+  eprint = {2610.22068},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2610.22068}
+}
+```
 
 ## Differences from the original
 
 The input photo and assistant illustration come from the original. The tree, formula spacing and borders are approximations.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

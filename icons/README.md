@@ -1,12 +1,10 @@
-# Model and provider icons · 模型与厂商图标
+# Model and provider icons
 
-**40 brands · 76 variants**　[Download all SVGs and PDFs](../skills/code2fig-create/assets/icons.zip) · [Vector contact sheet](atlas.pdf) · [Credits](NOTICE.md)
+**40 brands · 76 variants** [Download all SVGs and PDFs](../skills/code2fig-create/assets/icons.zip) · [Vector contact sheet](atlas.pdf) · [Credits](NOTICE.md)
 
 [![Forty model and provider marks. Open the PDF to zoom in.](preview.webp)](atlas.pdf)
 
 Each file contains one transparent vector mark. Choose SVG for a diagram editor or PDF for LaTeX. The filenames match across formats. Use the monochrome Kimi mark on white. The color version has a white letter designed for dark backgrounds.
-
-每个文件只含一个透明底矢量图标。画图可直接用 SVG，写 LaTeX 可插入同名 PDF。白底请选择单色 Kimi，彩色版的字母是白色，适合深色背景。
 
 ```tex
 % With \usepackage{graphicx}, from the repository root
@@ -14,9 +12,9 @@ Each file contains one transparent vector mark. Choose SVG for a diagram editor 
 \includegraphics[height=1em]{icons/pdf/openai.pdf}
 ```
 
-## Models and providers · 模型与厂商
+## Models and providers
 
-| Name 名称 | Color 彩色 | Mono 单色 |
+| Name | Color | Mono |
 |---|---|---|
 | **OpenAI** | — | [SVG](svg/openai.svg) · [PDF](pdf/openai.pdf) |
 | **Claude** | [SVG](svg/claude-color.svg) · [PDF](pdf/claude-color.pdf) | [SVG](svg/claude.svg) · [PDF](pdf/claude.pdf) |
@@ -35,9 +33,9 @@ Each file contains one transparent vector mark. Choose SVG for a diagram editor 
 | **Perplexity** | [SVG](svg/perplexity-color.svg) · [PDF](pdf/perplexity-color.pdf) | [SVG](svg/perplexity.svg) · [PDF](pdf/perplexity.pdf) |
 | **Hugging Face** | [SVG](svg/huggingface-color.svg) · [PDF](pdf/huggingface-color.pdf) | [SVG](svg/huggingface.svg) · [PDF](pdf/huggingface.pdf) |
 
-## More models and services · 更多模型与服务
+## More models and services
 
-| Name 名称 | Color 彩色 | Mono 单色 |
+| Name | Color | Mono |
 |---|---|---|
 | **Alibaba** | [SVG](svg/alibaba-color.svg) · [PDF](pdf/alibaba-color.pdf) | [SVG](svg/alibaba.svg) · [PDF](pdf/alibaba.pdf) |
 | **Apple** | — | [SVG](svg/apple.svg) · [PDF](pdf/apple.pdf) |
@@ -64,19 +62,17 @@ Each file contains one transparent vector mark. Choose SVG for a diagram editor 
 | **Yi** | [SVG](svg/yi-color.svg) · [PDF](pdf/yi-color.pdf) | [SVG](svg/yi.svg) · [PDF](pdf/yi.pdf) |
 | **Zhipu** | [SVG](svg/zhipu-color.svg) · [PDF](pdf/zhipu-color.pdf) | [SVG](svg/zhipu.svg) · [PDF](pdf/zhipu.pdf) |
 
-## Wordmarks · 字标
+## Wordmarks
 
-| Name 名称 | SVG | PDF |
+| Name | SVG | PDF |
 |---|---|---|
 | **OpenAI** | [SVG](svg/openai-text.svg) | [PDF](pdf/openai-text.pdf) |
 | **Anthropic** | [SVG](svg/anthropic-text.svg) | [PDF](pdf/anthropic-text.pdf) |
 | **xAI** | [SVG](svg/xai-text.svg) | [PDF](pdf/xai-text.pdf) |
 
-## Use with the skill · 在技能中使用
+## Use with the skill
 
 The create skill includes the same collection. From its directory, copy only the marks you need. Each name selects an SVG and its matching PDF.
-
-在创作技能目录中运行下面的命令，就能离线取出所选图标的 SVG 和 PDF。
 
 ```sh
 python3 scripts/icons.py --list

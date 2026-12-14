@@ -1,12 +1,10 @@
 # ISC · Fig. 1 · Chat responses versus autonomous edits
 
-聊天回复与自主编辑
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/isc-agents.webp"><img src="../../assets/ref/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/isc-agents.png"><img src="../../assets/rebuilt/isc-agents.png" width="100%" alt="isc-agents · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/isc-agents.webp"><img src="../../assets/ref/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/isc-agents.png"><img src="../../assets/rebuilt/isc-agents.png" width="100%" alt="isc-agents · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/isc-agents)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/isc-agents)
 
 Unzip, open the `isc-agents/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `isc-agents/` folder and run the command below. [uv](https://doc
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 131 paths · 117 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF. `uv run` instal
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Change the calls to `draw` for panel shapes and `label` for editable text. Use the measured text widths as a guide and adjust them for new wording.
 
-## Source
+## Source and citation
 
-Wu et al. *Internal Safety Collapse in LLMs and Coding Agents*, 2026. Fig. 1. [Paper](https://arxiv.org/pdf/2603.23509v2#page=2) · [BibTeX](../../references/isc.bib)
+Wu et al. *Internal Safety Collapse in LLMs and Coding Agents*. arXiv:2603.23509, 2026. Fig. 1. [Paper](https://arxiv.org/pdf/2603.23509v2#page=2)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{wu2026internalsafetycollapse,
+  title = {Internal Safety Collapse in {LLMs} and Coding Agents},
+  author = {Wu, Yutao and Liu, Xiao and Huang, Hanxun and Zheng, Xiang and Li, Yige and Gao, Yifeng and Wang, Cong and Li, Bo and Ma, Xingjun and Jiang, Yu-Gang},
+  year = {2026},
+  eprint = {2603.23509},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2603.23509}
+}
+```
 
 ## Notes
 
 The window geometry, transcript layout and edit highlights follow the authors’ drawing. Example messages are redacted. AI initials replace the application mark.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

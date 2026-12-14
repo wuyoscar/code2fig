@@ -1,12 +1,10 @@
 # PACE · A three-part model editing pipeline
 
-三段式模型编辑流程
-
 <p align="center"><a href="figure.pdf"><img src="../../assets/pace.webp" width="78%" alt="PACE · Standalone template"></a></p>
 
 ## Portable PDF
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/pace)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/pace)
 
 Unzip, open the `pace/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -14,10 +12,10 @@ Unzip, open the `pace/` folder and run the command below. [uv](https://docs.astr
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 120 drawing groups · 312 paths · 27 image placements
 
@@ -52,4 +50,4 @@ A supplied screenshot. The paper and figure number are not confirmed.
 
 The proportions and title were adjusted against a supplied screenshot. Tissue patches remain procedural illustrations. No public source has been confirmed.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

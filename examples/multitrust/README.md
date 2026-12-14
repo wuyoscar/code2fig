@@ -1,18 +1,18 @@
 # MultiTrust · Fig. 1 · Framework of the MultiTrust benchmark
 
-MultiTrust · 图 1 · MultiTrust 基准的整体框架
+MultiTrust
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/multitrust.webp"><img src="../../assets/ref/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/multitrust.png"><img src="../../assets/rebuilt/multitrust.png" width="100%" alt="MultiTrust · Fig. 1 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/multitrust.webp"><img src="../../assets/ref/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/multitrust.png"><img src="../../assets/rebuilt/multitrust.png" width="100%" alt="MultiTrust · Fig. 1 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/multitrust)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/multitrust)
 
 Unzip, open the `multitrust/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `multitrust/` folder and run the command below. [uv](https://doc
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 52 paths · 113 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` to choose one). Edit the coordinates, colours and the `TEXT` table in `draw.py` to change layout and labels.
 
-## Source
+## Source and citation
 
-Zhang et al. *MultiTrust: A Comprehensive Benchmark Towards Trustworthy Multimodal Large Language Models*. NeurIPS 2024 Datasets and Benchmarks, 2024. Figure 1. [Paper](https://arxiv.org/abs/2406.07057)
+Zhang et al. *MultiTrust: A Comprehensive Benchmark Towards Trustworthy Multimodal Large Language Models*. NeurIPS 2024 Datasets and Benchmarks, 2024. Fig. 1. [Paper](https://arxiv.org/abs/2406.07057)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{zhang2024multitrustcomprehensivebenchmarktrustworthy,
+  title = {MultiTrust: A Comprehensive Benchmark Towards Trustworthy Multimodal Large Language Models},
+  author = {Yichi Zhang and Yao Huang and Yitong Sun and Chang Liu and Zhe Zhao and Zhengwei Fang and Yifan Wang and Huanran Chen and Xiao Yang and Xingxing Wei and Hang Su and Yinpeng Dong and Jun Zhu},
+  year = {2024},
+  eprint = {2406.07057},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2406.07057}
+}
+```
 
 ## Differences in the alternative template
 
@@ -63,4 +77,4 @@ Zhang et al. *MultiTrust: A Comprehensive Benchmark Towards Trustworthy Multimod
 - Toolbox panels use a plain two-stop gradient in place of the original shaded texture.
 - The "Q/A" letters inside the chat icons are added; they were part of a bitmap in the original.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

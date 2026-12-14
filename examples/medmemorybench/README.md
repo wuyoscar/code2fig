@@ -1,18 +1,18 @@
 # MedMemoryBench · Fig. 3 · Four-stage data construction pipeline
 
-MedMemoryBench · 图 3 · 四阶段数据构建流程
+MedMemoryBench
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/medmemorybench.webp"><img src="../../assets/ref/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/medmemorybench.png"><img src="../../assets/rebuilt/medmemorybench.png" width="100%" alt="MedMemoryBench · Fig. 3 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/medmemorybench.webp"><img src="../../assets/ref/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/medmemorybench.png"><img src="../../assets/rebuilt/medmemorybench.png" width="100%" alt="MedMemoryBench · Fig. 3 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/medmemorybench)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/medmemorybench)
 
 Unzip, open the `medmemorybench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `medmemorybench/` folder and run the command below. [uv](https:/
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 2 drawing groups · 155 paths · 70 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` to choose one). Edit the `PATHS` and `TEXT` tables in `draw.py` to change shapes and labels.
 
-## Source
+## Source and citation
 
-Wang et al. *MedMemoryBench: Benchmarking Agent Memory in Personalized Healthcare*. arXiv preprint, 2026. Figure 3. [Paper](https://arxiv.org/abs/2605.11814)
+Wang et al. *MedMemoryBench: Benchmarking Agent Memory in Personalized Healthcare*. arXiv:2605.11814, 2026. Fig. 3. [Paper](https://arxiv.org/abs/2605.11814)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{wang2026medmemorybenchbenchmarkingagentmemory,
+  title = {MedMemoryBench: Benchmarking Agent Memory in Personalized Healthcare},
+  author = {Yihao Wang and Haoran Xu and Renjie Gu and Yixuan Ye and Xinyi Chen and Xinyu Mu and Yuan Gao and Chunxiao Guo and Peng Wei and Jinjie Gu and Huan Li and Ke Chen and Lidan Shou},
+  year = {2026},
+  eprint = {2605.11814},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2605.11814}
+}
+```
 
 ## Differences in the alternative template
 
@@ -64,4 +78,4 @@ Wang et al. *MedMemoryBench: Benchmarking Agent Memory in Personalized Healthcar
 - The hand-hatched circles (Q1–Q5, event graph, legend) are redrawn with a pattern fill; the blue graph arrows and the Memory Feedback arrow are redrawn with plain strokes.
 - "PASS" and "REVISE" are live text added over redrawn pills; they were part of a bitmap in the original.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

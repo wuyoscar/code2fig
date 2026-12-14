@@ -1,12 +1,12 @@
 # Cell synergy · Fig. 1 · Fusion in CFMs: pipeline, tasks, information decomposition
 
-Cell synergy · 图 1 · CFM 中的融合：流程、下游任务与信息分解
+Cell synergy
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/cell-synergy.webp"><img src="../../assets/ref/cell-synergy.webp" width="100%" alt="Cell synergy · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/cell-synergy.png"><img src="../../assets/rebuilt/cell-synergy.png" width="100%" alt="cell-synergy · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/cell-synergy.webp"><img src="../../assets/ref/cell-synergy.webp" width="100%" alt="Cell synergy · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/cell-synergy.png"><img src="../../assets/rebuilt/cell-synergy.png" width="100%" alt="cell-synergy · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +14,7 @@ Cell synergy · 图 1 · CFM 中的融合：流程、下游任务与信息分解
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/cell-synergy)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/cell-synergy)
 
 Unzip, open the `cell-synergy/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +22,10 @@ Unzip, open the `cell-synergy/` folder and run the command below. [uv](https://d
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 8 drawing groups · 143 paths · 24 image placements
 
@@ -53,9 +53,25 @@ uv run draw.py
 
 Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF (set `FIG_CHROME` if not found; without one the script writes `figure.svg` only). Edit `ITEMS` (boxes, tables, arrows, icons), `TEXT` (labels) and the `FRAMES_*` lists (image placeholders).
 
-## Source
+## Source and citation
 
-Richter et al. *Multimodal cell foundation models require synergistic integration beyond alignment*. Nature Machine Intelligence, 2026. Figure 1. [Paper](https://www.nature.com/articles/s42256-026-01328-3)
+Richter et al. *Multimodal cell foundation models require synergistic integration beyond alignment*. Nature Machine Intelligence 8, 1756-1772, 2026. Fig. 1. [Paper](https://www.nature.com/articles/s42256-026-01328-3)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@article{richter2026multimodal,
+  title = {Multimodal cell foundation models require synergistic integration beyond alignment},
+  author = {Richter, Till and Zimmermann, Eric and Hall, James and Theis, Fabian J. and Raghavan, Srivatsan and Winter, Peter S. and Amini, Ava P. and Crawford, Lorin},
+  journal = {Nature Machine Intelligence},
+  volume = {8},
+  number = {11},
+  pages = {1756--1772},
+  year = {2026},
+  doi = {10.1038/s42256-026-01328-3},
+  url = {https://doi.org/10.1038/s42256-026-01328-3}
+}
+```
 
 ## Differences from the original
 
@@ -65,4 +81,4 @@ Richter et al. *Multimodal cell foundation models require synergistic integratio
 - Font: Arial in place of the journal font; text widths differ slightly.
 - The figure crop excludes the caption.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

@@ -9,6 +9,7 @@ Each "original | rebuild" table becomes one stitched image: side by side on wide
 screens, stacked on phones (<picture> with a max-width source). Needs cwebp on PATH
 and a CJK-capable font for the Chinese labels.
 """
+import json
 import re, subprocess
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
@@ -63,6 +64,14 @@ def original(src):
     return src
 
 
+LOCALE = {lang: json.loads((ROOT / f"docs/locale/{lang}.json").read_text()) for lang in ("en", "zh")}
+
+
+def T(zh, key):
+    """README text for one language; Chinese strings live in docs/locale/zh.json."""
+    return LOCALE["zh" if zh else "en"][key]
+
+
 def stitch(left, right, labels, out_h, out_v, w=720):
     font = ImageFont.truetype(FONT_FILE, 22, index=1)
     ims = []
@@ -100,7 +109,7 @@ def stitched_pairs(s, zh):
         slug, l1, l2, lh, ls, la, rh, rs, ra_, cap = m.groups()
         h, v = f"assets/pairs/{slug}-{lang}.webp", f"assets/pairs/{slug}-{lang}-stacked.webp"
         stitch(original(ls), original(rs), (l1, l2), h, v)
-        extra = (f' · <a href="{lh}">{"原图" if zh else "Original"}</a> · <a href="{rh}">{l2}</a>')
+        extra = (f' · <a href="{lh}">{T(zh, "original")}</a> · <a href="{rh}">{l2}</a>')
         cap = cap.replace("</sub>", extra + "</sub>", 1) if "</sub>" in cap else cap + f"<br><sub>{extra[3:]}</sub>"
         folder = re.search(r'href="(examples/[^"]+/)"', cap)
         target = folder.group(1) if folder else h
@@ -155,9 +164,9 @@ def icon_section(zh):
         c, m, x = pick("-color"), pick(""), pick("-text")
         rows.append(f"| **{name}** | {cell(c) if c else '—'} | {cell(m) if m else '—'} |")
         if x:
-            rows.append(f"| **{name}** {'字标' if zh else 'wordmark'} | — | {cell(x)} |")
-    head = "| 品牌 | 彩色 | 单色 |" if zh else "| Brand | Color | Mono |"
-    summary = "全部图标的 SVG 与 PDF" if zh else "SVG and PDF for every icon"
+            rows.append(f"| **{name}** {T(zh, "wordmark")} | — | {cell(x)} |")
+    head = T(zh, "icon_table_head")
+    summary = T(zh, "icon_table_summary")
     grid = ('<p align="center">\n' + "\n".join(cards) + "\n</p>\n\n"
             f"<details>\n<summary><b>{summary}</b></summary>\n\n{head}\n|---|---|---|\n" + "\n".join(rows) + "\n\n</details>")
     return grid, len(names), len(brands)
@@ -165,26 +174,19 @@ def icon_section(zh):
 
 def color_section(zh):
     cards = "\n".join(f'<a href="examples/{s}/"><img src="assets/colors/{s}.svg" width="272" alt="{n} palette: {" ".join(c)}"></a>' for s, n, u, c in ra.PALETTES)
-    if zh:
-        head = "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。画图时把色值贴进请求即可，例如“用 #52759B #83AC67 #F3BE40 画一个三段流程图”。"
-    else:
-        head = "## Colours\n\nPalettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Paste the hex values into a request, for example “draw a three-stage pipeline with #52759B #83AC67 #F3BE40.”"
+    head = T(zh, "colors_head")
     return f'<a id="colors"></a>\n\n{head}\n\n<p align="center">\n{cards}\n</p>\n\n'
 
 
 for p, zh in (("README.md", False), ("README.zh.md", True)):
     s = stitched_pairs(light_images((ROOT / p).read_text()), zh)
     grid, n, b = icon_section(zh)
-    head = "## 模型与厂商图标" if zh else "## Model and provider icons"
-    if zh:
-        intro = f"[Lobe Icons](icons/NOTICE.md) 的 **{n} 款透明底矢量图标**，覆盖 {b} 个品牌。格子底纹表示透明。点卡片打开 SVG；下方展开可看到每个图标的 SVG 和 PDF，PDF 可直接插入 LaTeX。创作技能自带整套图标，可离线使用。"
-        links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>整包下载</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>来源与许可</strong></a>\n</p>'
-    else:
-        intro = f"**{n} transparent vector icons for {b} brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select a card for its SVG; open the list below for every SVG and the matching PDF for LaTeX. The create skill includes the full set offline."
-        links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>Credits</strong></a>\n</p>'
+    head = T(zh, "icons_head")
+    intro = T(zh, "icons_intro").format(n=n, b=b)
+    links = T(zh, "icons_links")
     body = f"{head}\n\n{intro}\n\n{grid}\n\n{links}\n\n"
     s = re.sub(re.escape(head) + r"\n.*?(?=(?:<a id=\"colors\"></a>\n\n)?<a id=\"reproductions\"></a>)", lambda m: body + color_section(zh), s, count=1, flags=re.S)
     if '<a href="#colors">' not in s.split("<a id=\"install\">")[0]:
-        s = re.sub(r'(<a href="#icons"><strong>[^<]+</strong></a> · )', r'\1<a href="#colors"><strong>' + ("配色" if zh else "Colours") + "</strong></a> · ", s, count=1)
+        s = re.sub(r'(<a href="#icons"><strong>[^<]+</strong></a> · )', r'\1<a href="#colors"><strong>' + T(zh, "colors_nav") + "</strong></a> · ", s, count=1)
     (ROOT / p).write_text(s)
     print(p, "ok")

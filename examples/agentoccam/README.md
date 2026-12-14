@@ -1,12 +1,10 @@
 # AgentOccam · Aligning actions and observations
 
-动作与观察空间对齐
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/agentoccam.webp"><img src="../../assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/agentoccam.png"><img src="../../assets/rebuilt/agentoccam.png" width="100%" alt="agentoccam · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/agentoccam.webp"><img src="../../assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/agentoccam.png"><img src="../../assets/rebuilt/agentoccam.png" width="100%" alt="agentoccam · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/agentoccam)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/agentoccam)
 
 Unzip, open the `agentoccam/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `agentoccam/` folder and run the command below. [uv](https://doc
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 368 paths · 9 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script writes `figure.svg` and `figure.pdf` beside itself. The drawing grid is 1060 × 369, with its origin at the top left. Edit `connections()` to reroute the two paths. Edit `actions()`, `speech()` or `observations()` to change their contents.
 
-## Source
+## Source and citation
 
-AgentOccam · Fig. 1. [Paper](https://arxiv.org/abs/2410.13825)
+Yang et al. *AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents*. arXiv:2410.13825, 2025. Fig. 1. [Paper](https://arxiv.org/abs/2410.13825)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{yang2025agentoccamsimplestrongbaseline,
+  title = {AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents},
+  author = {Ke Yang and Yao Liu and Sapana Chaudhary and Rasool Fakoor and Pratik Chaudhari and George Karypis and Huzefa Rangwala},
+  year = {2025},
+  eprint = {2410.13825},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2410.13825}
+}
+```
 
 ## Notes
 
 This vector adaptation follows the original panel proportions, color palette and feedback paths. The robot and browser windows are hand-coded illustrations. The observation excerpts are shortened to fit at seven inches. The script uses bundled DejaVu fonts.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

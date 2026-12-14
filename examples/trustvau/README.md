@@ -1,12 +1,10 @@
 # TrustVAU · From event descriptions to matching
 
-从事件描述到匹配
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/trustvau.webp"><img src="../../assets/ref/trustvau.webp" width="100%" alt="TrustVAU · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/trustvau.png"><img src="../../assets/rebuilt/trustvau.png" width="100%" alt="trustvau · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/trustvau.webp"><img src="../../assets/ref/trustvau.webp" width="100%" alt="TrustVAU · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/trustvau.png"><img src="../../assets/rebuilt/trustvau.png" width="100%" alt="trustvau · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/trustvau)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/trustvau)
 
 Unzip, open the `trustvau/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `trustvau/` folder and run the command below. [uv](https://docs.
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 104 paths · 8 image placements
 
@@ -55,12 +53,24 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-TrustVAU · Fig. 1. [Paper](https://openreview.net/forum?id=7waVdY1WmW)
+Leng et al. *Towards Trustworthy Video Anomaly Understanding: A Class-Guided Chain-of-Evaluation Metric and An Anomaly-focused Meta-Benchmark*. ICML 2026. Fig. 1. [Paper](https://openreview.net/forum?id=7waVdY1WmW)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@inproceedings{leng2026trustworthyvau,
+  title = {Towards Trustworthy Video Anomaly Understanding: A Class-Guided Chain-of-Evaluation Metric and An Anomaly-focused Meta-Benchmark},
+  author = {Jiaxu Leng and Zhoujie Huang and Mingpi Tan and Zhanjie Wu and Xinbo Gao},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning (ICML)},
+  year = {2026},
+  url = {https://openreview.net/forum?id=7waVdY1WmW}
+}
+```
 
 ## Notes
 
 A condensed example shows the layout of extraction, event alignment and scoring.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

@@ -1,12 +1,10 @@
 # SWE-bench · Issue, generated patch and tests
 
-问题、补丁与测试
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/swebench.webp"><img src="../../assets/ref/swebench.webp" width="100%" alt="SWE-bench · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/swebench.png"><img src="../../assets/rebuilt/swebench.png" width="100%" alt="swebench · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/swebench.webp"><img src="../../assets/ref/swebench.webp" width="100%" alt="SWE-bench · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/swebench.png"><img src="../../assets/rebuilt/swebench.png" width="100%" alt="swebench · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/swebench)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/swebench)
 
 Unzip, open the `swebench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `swebench/` folder and run the command below. [uv](https://docs.
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 2 drawing groups · 120 paths · 0 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-SWE-bench · Fig. 1. [Paper](https://arxiv.org/abs/2310.06770)
+Jimenez et al. *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?*. arXiv:2310.06770, 2024. Fig. 1. [Paper](https://arxiv.org/abs/2310.06770)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{jimenez2024swebenchlanguagemodelsresolve,
+  title = {SWE-bench: Can Language Models Resolve Real-World GitHub Issues?},
+  author = {Carlos E. Jimenez and John Yang and Alexander Wettig and Shunyu Yao and Kexin Pei and Ofir Press and Karthik Narasimhan},
+  year = {2024},
+  eprint = {2310.06770},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2310.06770}
+}
+```
 
 ## Notes
 
 A fictional repository and illustrative test outcomes replace the original text.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

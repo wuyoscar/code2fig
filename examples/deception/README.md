@@ -1,12 +1,10 @@
 # DeceptionBench · A pyramid with two independent axes
 
-双轴分级金字塔
-
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/deception.webp"><img src="../../assets/ref/deception.webp" width="100%" alt="DeceptionBench · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/deception.png"><img src="../../assets/rebuilt/deception.png" width="100%" alt="deception · Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/deception.webp"><img src="../../assets/ref/deception.webp" width="100%" alt="DeceptionBench · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/deception.png"><img src="../../assets/rebuilt/deception.png" width="100%" alt="deception · Layer rebuild"></a></td>
 </tr>
 </table>
 
@@ -14,7 +12,7 @@
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/deception)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/deception)
 
 Unzip, open the `deception/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -22,10 +20,10 @@ Unzip, open the `deception/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing groups · 53 paths · 37 image placements
 
@@ -55,12 +53,26 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Source
+## Source and citation
 
-DeceptionBench · Fig. 1. [Paper](https://arxiv.org/abs/2510.15501v2)
+Huang et al. *DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios*. arXiv:2510.15501, 2025. Fig. 1. [Paper](https://arxiv.org/abs/2510.15501v2)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{huang2025deceptionbenchcomprehensivebenchmarkai,
+  title = {DeceptionBench: A Comprehensive Benchmark for AI Deception Behaviors in Real-world Scenarios},
+  author = {Yao Huang and Yitong Sun and Yichi Zhang and Ruochen Zhang and Yinpeng Dong and Xingxing Wei},
+  year = {2025},
+  eprint = {2510.15501},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2510.15501}
+}
+```
 
 ## Notes
 
 A tiered pyramid organizes the scenario and interaction dimensions.
 
-[All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
+[All figures](../../README.md#gallery)

@@ -1,18 +1,18 @@
 # VSI-Bench · Table 1 · Evaluation results with radar chart
 
-VSI-Bench · 表 1 · 评测结果与雷达图
+VSI-Bench
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/vsi-bench.webp"><img src="../../assets/ref/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/vsi-bench.png"><img src="../../assets/rebuilt/vsi-bench.png" width="100%" alt="VSI-Bench · Table 1 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/vsi-bench.webp"><img src="../../assets/ref/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/vsi-bench.png"><img src="../../assets/rebuilt/vsi-bench.png" width="100%" alt="VSI-Bench · Table 1 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/vsi-bench)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/vsi-bench)
 
 Unzip, open the `vsi-bench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `vsi-bench/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 2 drawing groups · 157 paths · 0 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · PyMuPDF · Chrome, Chromium or Edge for the PDF (set `FIG_CHROME` if not found). Edit the `TEXTS` list for cell strings and `PATHS` for shading, rules and the radar polygons.
 
-## Source
+## Source and citation
 
-Yang et al. *Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces*. arXiv, 2025. Table 1. [Paper](https://arxiv.org/abs/2412.14171)
+Yang et al. *Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces*. arXiv:2412.14171, 2025. Table 1. [Paper](https://arxiv.org/abs/2412.14171)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{yang2025thinkingspacemultimodallarge,
+  title = {Thinking in Space: How Multimodal Large Language Models See, Remember, and Recall Spaces},
+  author = {Jihan Yang and Shusheng Yang and Anjali W. Gupta and Rilyn Han and Li Fei-Fei and Saining Xie},
+  year = {2025},
+  eprint = {2412.14171},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2412.14171}
+}
+```
 
 ## Differences in the alternative template
 
@@ -60,4 +74,4 @@ Yang et al. *Thinking in Space: How Multimodal Large Language Models See, Rememb
 - Nimbus Roman, Nimbus Mono and Times New Roman are replaced by Times New Roman and Courier New; each text run keeps its measured width.
 - No bitmaps in the original; nothing left as a frame.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

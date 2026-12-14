@@ -1,18 +1,18 @@
 # DeepAgent · Fig. 3 · Framework with memory folding and ToolPO training
 
-DeepAgent · 图 3 · 含记忆折叠与 ToolPO 训练的框架
+DeepAgent
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/deepagent.webp"><img src="../../assets/ref/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="../../assets/rebuilt/deepagent.png"><img src="../../assets/rebuilt/deepagent.png" width="100%" alt="DeepAgent · Fig. 3 — Layer rebuild · 分层复刻"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/deepagent.webp"><img src="../../assets/ref/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/deepagent.png"><img src="../../assets/rebuilt/deepagent.png" width="100%" alt="DeepAgent · Fig. 3 — Layer rebuild"></a></td>
 </tr>
 </table>
 
 ## Layer rebuild
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/deepagent)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/deepagent)
 
 Unzip, open the `deepagent/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `deepagent/` folder and run the command below. [uv](https://docs
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 200 paths · 41 image placements
 
@@ -50,9 +50,23 @@ uv run draw.py
 
 Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` if not found). Edit the `rect(...)`, `tri_arrow(...)`, `chev_arrow(...)` calls for layout and the `TEXTS` table for labels.
 
-## Source
+## Source and citation
 
-Li et al. *DeepAgent: A General Reasoning Agent with Scalable Toolsets*. WWW '26, 2026 (arXiv:2510.21618). Figure 3. [Paper](https://arxiv.org/abs/2510.21618)
+Li et al. *DeepAgent: A General Reasoning Agent with Scalable Toolsets*. WWW 2026. Fig. 3. [Paper](https://arxiv.org/abs/2510.21618)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{li2026deepagentgeneralreasoningagent,
+  title = {DeepAgent: A General Reasoning Agent with Scalable Toolsets},
+  author = {Xiaoxi Li and Wenxiang Jiao and Jiarui Jin and Guanting Dong and Jiajie Jin and Yinuo Wang and Hao Wang and Yutao Zhu and Ji-Rong Wen and Yuan Lu and Zhicheng Dou},
+  year = {2026},
+  eprint = {2510.21618},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2510.21618}
+}
+```
 
 ## Differences in the alternative template
 
@@ -62,4 +76,4 @@ Li et al. *DeepAgent: A General Reasoning Agent with Scalable Toolsets*. WWW '26
 - Wavy "multiple steps" lines are fitted sine curves; dash phases on some dashed boxes are not matched.
 - Text under 6.2 pt is as small in the original.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)

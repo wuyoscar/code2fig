@@ -1,18 +1,18 @@
 # MetaGPT · Fig. 1 · Agents collaborating along a developing SOP
 
-MetaGPT · 图 1 · 智能体沿开发 SOP 协作
+MetaGPT
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
 <tr>
-<td align="center" valign="middle"><a href="../../assets/ref/metagpt-sop.webp"><img src="../../assets/ref/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/ref/metagpt-sop.webp"><img src="../../assets/ref/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Code output"></a></td>
 </tr>
 </table>
 
 ## Portable PDF
 
-[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/metagpt-sop)
+[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/metagpt-sop)
 
 Unzip, open the `metagpt-sop/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
@@ -20,10 +20,10 @@ Unzip, open the `metagpt-sop/` folder and run the command below. [uv](https://do
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
 
 <details>
-<summary>Layers, typography and assets · 图层、字体与素材</summary>
+<summary>Layers, typography and assets</summary>
 
 1 drawing group · 86 paths · 18 image placements
 
@@ -48,12 +48,26 @@ uv run draw.py
 
 Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` if not found). Edit the label tables and the connector lists in `build()` to change text or routing.
 
-## Source
+## Source and citation
 
-Hong et al. *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework*. ICLR, 2024. Figure 1. [Paper](https://arxiv.org/abs/2308.00352)
+Hong et al. *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework*. ICLR 2024. Fig. 1. [Paper](https://arxiv.org/abs/2308.00352)
+
+If you reuse or adapt this figure, cite the original paper. All entries are in [references/papers.bib](../../references/papers.bib).
+
+```bibtex
+@misc{hong2024metagptmetaprogrammingmultiagent,
+  title = {MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework},
+  author = {Sirui Hong and Mingchen Zhuge and Jiaqi Chen and Xiawu Zheng and Yuheng Cheng and Ceyao Zhang and Jinlin Wang and Zili Wang and Steven Ka Shing Yau and Zijuan Lin and Liyang Zhou and Chenyu Ran and Lingfeng Xiao and Chenglin Wu and Jürgen Schmidhuber},
+  year = {2024},
+  eprint = {2308.00352},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2308.00352}
+}
+```
 
 ## Differences from the original
 
 Role badges, portraits and the payment detail come from the paper. The connectors, type and document icons are redrawn.
 
-[All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)
+[All figures](../../README.md#reproductions)
