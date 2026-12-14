@@ -1,10 +1,16 @@
-"""Rewrite README image links to light thumbnails and rebuild the icon and colour sections.
+# /// script
+# dependencies = ["pillow"]
+# ///
+"""Rewrite README images to light WebP files and rebuild the icon and colour sections.
 
-    python3 docs/readme_assets.py && python3 docs/readme_sections.py
+    python3 docs/readme_assets.py && uv run docs/readme_sections.py
 
-Needs cwebp on PATH for new thumbnails (720 px WebP in assets/thumb/).
+Each "original | rebuild" table becomes one stitched image: side by side on wide
+screens, stacked on phones (<picture> with a max-width source). Needs cwebp on PATH
+and a CJK-capable font for the Chinese labels.
 """
 import re, subprocess
+from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,7 +31,7 @@ def thumb(src):
 
 
 def light_images(s):
-    skip = ("assets/thumb/", "assets/badges/", "assets/colors/", "icons/")
+    skip = ("assets/thumb/", "assets/badges/", "assets/colors/", "assets/pairs/", "icons/")
     def img(m):
         href, src = m.group(1), m.group(2)
         if src.startswith(skip) or src.endswith(".svg") or not (ROOT / src).exists():
@@ -33,7 +39,7 @@ def light_images(s):
         t = thumb(src)
         if href.endswith(".pdf"):
             href = src  # open the full-size image, not the PDF viewer
-        return m.group(0).replace(f'href="{m.group(1)}"', f'href="{href}"', 1).replace(f'src="{src}"', f'src="{t}" loading="lazy"', 1)
+        return m.group(0).replace(f'href="{m.group(1)}"', f'href="{href}"', 1).replace(f'src="{src}"', f'src="{t}"', 1)
     s = re.sub(r'<a href="([^"]+)"><img src="([^"]+)"', img, s)
     def md(m):
         alt, src, href = m.groups()
@@ -42,6 +48,66 @@ def light_images(s):
         return f"[![{alt}]({thumb(src)})]({src if href.endswith('.pdf') else href})"
     s = re.sub(r'\[!\[([^\]]*)\]\((assets/[^)]+\.(?:webp|png))\)\]\(([^)]+)\)', md, s)
     return s.replace('src="assets/code2fig.gif"', 'src="assets/code2fig.webp"')
+
+FONT_FILE = "/System/Library/Fonts/Hiragino Sans GB.ttc"
+
+
+def original(src):
+    """assets/thumb/x.webp -> the full-size file it was made from."""
+    if not src.startswith("assets/thumb/"):
+        return src
+    stem = "assets/" + src[len("assets/thumb/"):].rsplit(".", 1)[0]
+    for ext in (".png", ".webp", ".jpg"):
+        if (ROOT / (stem + ext)).exists():
+            return stem + ext
+    return src
+
+
+def stitch(left, right, labels, out_h, out_v, w=720):
+    font = ImageFont.truetype(FONT_FILE, 22, index=1)
+    ims = []
+    for f in (left, right):
+        im = Image.open(ROOT / f).convert("RGB")
+        ims.append(im.resize((w, round(im.height * w / im.width)), Image.LANCZOS))
+    bar, gap = 44, 28
+
+    def label(d, x, y, text):
+        d.rectangle([x, y, x + w - 1, y + bar - 1], fill="#F6F8FA")
+        d.text((x + 14, y + bar / 2), text, font=font, fill="#1F2328", anchor="lm")
+
+    hh = bar + max(i.height for i in ims)
+    H = Image.new("RGB", (2 * w + gap, hh), "white"); d = ImageDraw.Draw(H)
+    for k, (im, t) in enumerate(zip(ims, labels)):
+        x = k * (w + gap); label(d, x, 0, t); H.paste(im, (x, bar))
+    V = Image.new("RGB", (w, 2 * bar + ims[0].height + ims[1].height + gap), "white"); d = ImageDraw.Draw(V)
+    y = 0
+    for im, t in zip(ims, labels):
+        label(d, 0, y, t); V.paste(im, (0, y + bar)); y += bar + im.height + gap
+    (ROOT / out_h).parent.mkdir(parents=True, exist_ok=True)
+    H.save(ROOT / out_h, "WEBP", quality=78, method=6)
+    V.save(ROOT / out_v, "WEBP", quality=78, method=6)
+
+
+PAIR = re.compile(r'<a id="pair-([^"]+)"></a>\n\n<table>\n<tr><th[^>]*>([^<]*)</th><th[^>]*>([^<]*)</th></tr>\n<tr>\n'
+                  r'<td[^>]*><a href="([^"]+)"><img src="([^"]+)"[^>]*alt="([^"]*)"></a></td>\n'
+                  r'<td[^>]*><a href="([^"]+)"><img src="([^"]+)"[^>]*alt="([^"]*)"></a></td>\n</tr>\n'
+                  r'<tr><td colspan="2" align="center">(.*?)</td></tr>\n</table>')
+
+
+def stitched_pairs(s, zh):
+    lang = "zh" if zh else "en"
+    def one(m):
+        slug, l1, l2, lh, ls, la, rh, rs, ra_, cap = m.groups()
+        h, v = f"assets/pairs/{slug}-{lang}.webp", f"assets/pairs/{slug}-{lang}-stacked.webp"
+        stitch(original(ls), original(rs), (l1, l2), h, v)
+        extra = (f' · <a href="{lh}">{"原图" if zh else "Original"}</a> · <a href="{rh}">{l2}</a>')
+        cap = cap.replace("</sub>", extra + "</sub>", 1) if "</sub>" in cap else cap + f"<br><sub>{extra[3:]}</sub>"
+        folder = re.search(r'href="(examples/[^"]+/)"', cap)
+        target = folder.group(1) if folder else h
+        return (f'<a id="pair-{slug}"></a>\n\n<p align="center"><a href="{target}"><picture>'
+                f'<source media="(max-width: 700px)" srcset="{v}"><img src="{h}" width="100%" alt="{la} / {ra_}">'
+                f'</picture></a><br>{cap}</p>')
+    return PAIR.sub(one, s)
 
 
 def icon_names():
@@ -107,7 +173,7 @@ def color_section(zh):
 
 
 for p, zh in (("README.md", False), ("README.zh.md", True)):
-    s = light_images((ROOT / p).read_text())
+    s = stitched_pairs(light_images((ROOT / p).read_text()), zh)
     grid, n, b = icon_section(zh)
     head = "## 模型与厂商图标" if zh else "## Model and provider icons"
     if zh:

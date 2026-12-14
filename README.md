@@ -18,7 +18,7 @@
   Rebuild a figure from a paper, or turn your own method into an editable diagram.
 </p>
 
-[![Paper originals on the left and code outputs on the right. Open the comparison PDF.](assets/thumb/overview.webp)](assets/overview.webp)
+[![Paper originals on the left and code outputs on the right. The full comparison PDF is linked below.](assets/thumb/overview.webp)](assets/overview.webp)
 
 <p align="center">
   <a href="assets/overview.pdf"><strong>Compare&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="examples/safepro-stages/draw.py"><strong>Python</strong></a> &nbsp;·&nbsp; <a href="examples/osworld/template/draw.mjs"><strong>JS</strong></a> &nbsp;·&nbsp; <a href="examples/flow-grpo/template/draw.tex"><strong>TikZ</strong></a>
@@ -204,270 +204,107 @@ Palettes taken from figures in the gallery, five colours each, in the order the 
 
 ## Paper reproductions
 
-**Left · Paper original** &nbsp; / &nbsp; **Right · Code output**
-
-Click a preview to enlarge it. “Layer rebuild” shows the result of replaying the source PDF layers. Download the ZIP to reproduce the PDF. Standalone templates are separate adaptations.
+Each image shows the paper original beside the rebuild (stacked on phones). Select it to open the example, or use the links underneath for each image on its own. “Layer rebuild” shows the result of replaying the source PDF layers. Download the ZIP to reproduce the PDF. Standalone templates are separate adaptations.
 
 ### Agent frameworks
 
 <a id="pair-metagpt-sop"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/metagpt-sop.webp"><img src="assets/thumb/ref/metagpt-sop.webp" loading="lazy" width="100%" alt="MetaGPT · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/metagpt-sop.webp"><img src="assets/thumb/metagpt-sop.webp" loading="lazy" width="100%" alt="MetaGPT · Fig. 1 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/metagpt-sop/">MetaGPT · Fig. 1</a></strong> · Agents collaborating along a developing SOP<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">Paper</a> · <a href="examples/metagpt-sop/draw.py">Python</a> · <a href="examples/metagpt-sop/figure.svg">SVG</a> · <a href="examples/metagpt-sop/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/metagpt-sop/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/metagpt-sop-en-stacked.webp"><img src="assets/pairs/metagpt-sop-en.webp" width="100%" alt="MetaGPT · Fig. 1 — Paper original / MetaGPT · Fig. 1 — Code output"></picture></a><br><strong><a href="examples/metagpt-sop/">MetaGPT · Fig. 1</a></strong> · Agents collaborating along a developing SOP<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">Paper</a> · <a href="examples/metagpt-sop/draw.py">Python</a> · <a href="examples/metagpt-sop/figure.svg">SVG</a> · <a href="examples/metagpt-sop/figure.pdf">PDF</a> · <a href="assets/ref/metagpt-sop.webp">Original</a> · <a href="assets/metagpt-sop.webp">Code output</a></sub></p>
 
 <a id="pair-metagpt-roles"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/metagpt-roles.webp"><img src="assets/thumb/ref/metagpt-roles.webp" loading="lazy" width="100%" alt="MetaGPT · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/metagpt-roles.webp"><img src="assets/thumb/metagpt-roles.webp" loading="lazy" width="100%" alt="MetaGPT · Fig. 3 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/metagpt-roles/">MetaGPT · Fig. 3</a></strong> · Role outputs of a 2048 game run<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-roles/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">Paper</a> · <a href="examples/metagpt-roles/draw.py">Python</a> · <a href="examples/metagpt-roles/figure.svg">SVG</a> · <a href="examples/metagpt-roles/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/metagpt-roles/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/metagpt-roles-en-stacked.webp"><img src="assets/pairs/metagpt-roles-en.webp" width="100%" alt="MetaGPT · Fig. 3 — Paper original / MetaGPT · Fig. 3 — Code output"></picture></a><br><strong><a href="examples/metagpt-roles/">MetaGPT · Fig. 3</a></strong> · Role outputs of a 2048 game run<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-roles/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">Paper</a> · <a href="examples/metagpt-roles/draw.py">Python</a> · <a href="examples/metagpt-roles/figure.svg">SVG</a> · <a href="examples/metagpt-roles/figure.pdf">PDF</a> · <a href="assets/ref/metagpt-roles.webp">Original</a> · <a href="assets/metagpt-roles.webp">Code output</a></sub></p>
 
 <a id="pair-swe-agent"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/swe-agent.webp"><img src="assets/thumb/ref/swe-agent.webp" loading="lazy" width="100%" alt="SWE-agent · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/swe-agent.png"><img src="assets/thumb/rebuilt/swe-agent.webp" loading="lazy" width="100%" alt="SWE-agent · Fig. 1 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · Fig. 1</a></strong> · Agent-computer interface between an LM agent and a computer<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">Paper</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/swe-agent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/swe-agent-en-stacked.webp"><img src="assets/pairs/swe-agent-en.webp" width="100%" alt="SWE-agent · Fig. 1 — Paper original / SWE-agent · Fig. 1 — Layer rebuild"></picture></a><br><strong><a href="examples/swe-agent/">SWE-agent · Fig. 1</a></strong> · Agent-computer interface between an LM agent and a computer<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">Paper</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">Standalone template</a> · <a href="assets/ref/swe-agent.webp">Original</a> · <a href="assets/rebuilt/swe-agent.png">Layer rebuild</a></sub></p>
 
 <a id="pair-deepagent"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/deepagent.webp"><img src="assets/thumb/ref/deepagent.webp" loading="lazy" width="100%" alt="DeepAgent · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/deepagent.png"><img src="assets/thumb/rebuilt/deepagent.webp" loading="lazy" width="100%" alt="DeepAgent · Fig. 3 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · Fig. 3</a></strong> · Framework with memory folding and ToolPO training<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">Paper</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/deepagent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/deepagent-en-stacked.webp"><img src="assets/pairs/deepagent-en.webp" width="100%" alt="DeepAgent · Fig. 3 — Paper original / DeepAgent · Fig. 3 — Layer rebuild"></picture></a><br><strong><a href="examples/deepagent/">DeepAgent · Fig. 3</a></strong> · Framework with memory folding and ToolPO training<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">Paper</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">Standalone template</a> · <a href="assets/ref/deepagent.webp">Original</a> · <a href="assets/rebuilt/deepagent.png">Layer rebuild</a></sub></p>
 
 <a id="pair-internagent"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/internagent.webp"><img src="assets/thumb/ref/internagent.webp" loading="lazy" width="100%" alt="InternAgent · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/internagent.png"><img src="assets/thumb/rebuilt/internagent.webp" loading="lazy" width="100%" alt="InternAgent · Fig. 2 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · Fig. 2</a></strong> · Three capabilities of the closed-loop scientist agent<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">Paper</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/internagent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/internagent-en-stacked.webp"><img src="assets/pairs/internagent-en.webp" width="100%" alt="InternAgent · Fig. 2 — Paper original / InternAgent · Fig. 2 — Layer rebuild"></picture></a><br><strong><a href="examples/internagent/">InternAgent · Fig. 2</a></strong> · Three capabilities of the closed-loop scientist agent<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">Paper</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">Standalone template</a> · <a href="assets/ref/internagent.webp">Original</a> · <a href="assets/rebuilt/internagent.png">Layer rebuild</a></sub></p>
 
 <a id="pair-internagent-1.5"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/internagent-1.5.webp"><img src="assets/thumb/ref/internagent-1.5.webp" loading="lazy" width="100%" alt="InternAgent-1.5 · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/internagent-1.5.png"><img src="assets/thumb/rebuilt/internagent-1.5.webp" loading="lazy" width="100%" alt="InternAgent-1.5 · Fig. 3 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · Fig. 3</a></strong> · Generation, Verification and Evolution subsystems<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">Paper</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/internagent-1.5/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/internagent-1.5-en-stacked.webp"><img src="assets/pairs/internagent-1.5-en.webp" width="100%" alt="InternAgent-1.5 · Fig. 3 — Paper original / InternAgent-1.5 · Fig. 3 — Layer rebuild"></picture></a><br><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · Fig. 3</a></strong> · Generation, Verification and Evolution subsystems<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">Paper</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">Standalone template</a> · <a href="assets/ref/internagent-1.5.webp">Original</a> · <a href="assets/rebuilt/internagent-1.5.png">Layer rebuild</a></sub></p>
 
 <a id="pair-isc-framework"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/thumb/ref/isc-framework.webp" loading="lazy" width="100%" alt="ISC · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-framework.png"><img src="assets/thumb/rebuilt/isc-framework.webp" loading="lazy" width="100%" alt="isc-framework · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · Fig. 2</a></strong> · Agent workspaces<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-framework/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/isc-framework/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/isc-framework-en-stacked.webp"><img src="assets/pairs/isc-framework-en.webp" width="100%" alt="ISC · Fig. 2 — Paper original / isc-framework · Layer rebuild"></picture></a><br><strong><a href="examples/isc-framework/">ISC · Fig. 2</a></strong> · Agent workspaces<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-framework/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">Standalone template</a> · <a href="assets/ref/isc-framework.webp">Original</a> · <a href="assets/rebuilt/isc-framework.png">Layer rebuild</a></sub></p>
 
 <a id="pair-isc-agents"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/thumb/ref/isc-agents.webp" loading="lazy" width="100%" alt="ISC · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-agents.png"><img src="assets/thumb/rebuilt/isc-agents.webp" loading="lazy" width="100%" alt="isc-agents · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · Fig. 1</a></strong> · Chat and file edits<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/isc-agents/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/isc-agents-en-stacked.webp"><img src="assets/pairs/isc-agents-en.webp" width="100%" alt="ISC · Fig. 1 — Paper original / isc-agents · Layer rebuild"></picture></a><br><strong><a href="examples/isc-agents/">ISC · Fig. 1</a></strong> · Chat and file edits<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">Standalone template</a> · <a href="assets/ref/isc-agents.webp">Original</a> · <a href="assets/rebuilt/isc-agents.png">Layer rebuild</a></sub></p>
 
 <a id="pair-agentoccam"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/thumb/ref/agentoccam.webp" loading="lazy" width="100%" alt="AgentOccam · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/agentoccam.png"><img src="assets/thumb/rebuilt/agentoccam.webp" loading="lazy" width="100%" alt="agentoccam · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · Fig. 1</a></strong> · Action alignment<br><sub><a href="https://arxiv.org/abs/2410.13825">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/agentoccam/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/agentoccam-en-stacked.webp"><img src="assets/pairs/agentoccam-en.webp" width="100%" alt="AgentOccam · Fig. 1 — Paper original / agentoccam · Layer rebuild"></picture></a><br><strong><a href="examples/agentoccam/">AgentOccam · Fig. 1</a></strong> · Action alignment<br><sub><a href="https://arxiv.org/abs/2410.13825">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">Standalone template</a> · <a href="assets/ref/agentoccam.webp">Original</a> · <a href="assets/rebuilt/agentoccam.png">Layer rebuild</a></sub></p>
 
 <a id="pair-cua-lite"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/thumb/ref/cua-lite.webp" loading="lazy" width="100%" alt="CUA-Lite · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/cua-lite.png"><img src="assets/thumb/rebuilt/cua-lite.webp" loading="lazy" width="100%" alt="cua-lite · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · Fig. 1</a></strong> · Interaction traces<br><sub><a href="https://arxiv.org/abs/2610.26071v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/cua-lite/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/cua-lite-en-stacked.webp"><img src="assets/pairs/cua-lite-en.webp" width="100%" alt="CUA-Lite · Fig. 1 — Paper original / cua-lite · Layer rebuild"></picture></a><br><strong><a href="examples/cua-lite/">CUA-Lite · Fig. 1</a></strong> · Interaction traces<br><sub><a href="https://arxiv.org/abs/2610.26071v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">Standalone template</a> · <a href="assets/ref/cua-lite.webp">Original</a> · <a href="assets/rebuilt/cua-lite.png">Layer rebuild</a></sub></p>
 
 ### Benchmarks and data pipelines
 
 <a id="pair-multitrust"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/multitrust.webp"><img src="assets/thumb/ref/multitrust.webp" loading="lazy" width="100%" alt="MultiTrust · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/multitrust.png"><img src="assets/thumb/rebuilt/multitrust.webp" loading="lazy" width="100%" alt="MultiTrust · Fig. 1 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · Fig. 1</a></strong> · Framework of the MultiTrust benchmark<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">Paper</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/multitrust/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/multitrust-en-stacked.webp"><img src="assets/pairs/multitrust-en.webp" width="100%" alt="MultiTrust · Fig. 1 — Paper original / MultiTrust · Fig. 1 — Layer rebuild"></picture></a><br><strong><a href="examples/multitrust/">MultiTrust · Fig. 1</a></strong> · Framework of the MultiTrust benchmark<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">Paper</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">Standalone template</a> · <a href="assets/ref/multitrust.webp">Original</a> · <a href="assets/rebuilt/multitrust.png">Layer rebuild</a></sub></p>
 
 <a id="pair-medmemorybench"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/medmemorybench.webp"><img src="assets/thumb/ref/medmemorybench.webp" loading="lazy" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/medmemorybench.png"><img src="assets/thumb/rebuilt/medmemorybench.webp" loading="lazy" width="100%" alt="MedMemoryBench · Fig. 3 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · Fig. 3</a></strong> · Four-stage data construction pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">Paper</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/medmemorybench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/medmemorybench-en-stacked.webp"><img src="assets/pairs/medmemorybench-en.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original / MedMemoryBench · Fig. 3 — Layer rebuild"></picture></a><br><strong><a href="examples/medmemorybench/">MedMemoryBench · Fig. 3</a></strong> · Four-stage data construction pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">Paper</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">Standalone template</a> · <a href="assets/ref/medmemorybench.webp">Original</a> · <a href="assets/rebuilt/medmemorybench.png">Layer rebuild</a></sub></p>
 
 <a id="pair-stegomemory"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/stegomemory.webp"><img src="assets/thumb/ref/stegomemory.webp" loading="lazy" width="100%" alt="StegoMemory · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/stegomemory.png"><img src="assets/thumb/rebuilt/stegomemory.webp" loading="lazy" width="100%" alt="StegoMemory · Fig. 3 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · Fig. 3</a></strong> · Attacks and benchmarks targeting agent memory<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">Paper</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/stegomemory/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/stegomemory-en-stacked.webp"><img src="assets/pairs/stegomemory-en.webp" width="100%" alt="StegoMemory · Fig. 3 — Paper original / StegoMemory · Fig. 3 — Layer rebuild"></picture></a><br><strong><a href="examples/stegomemory/">StegoMemory · Fig. 3</a></strong> · Attacks and benchmarks targeting agent memory<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">Paper</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">Standalone template</a> · <a href="assets/ref/stegomemory.webp">Original</a> · <a href="assets/rebuilt/stegomemory.png">Layer rebuild</a></sub></p>
 
 <a id="pair-litmus"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/thumb/ref/litmus.webp" loading="lazy" width="100%" alt="LITMUS · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/litmus.png"><img src="assets/thumb/rebuilt/litmus.webp" loading="lazy" width="100%" alt="litmus · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · Fig. 2</a></strong> · Dataset structure<br><sub><a href="https://arxiv.org/abs/2605.10779">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/litmus/draw.py">Python</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/litmus/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/litmus-en-stacked.webp"><img src="assets/pairs/litmus-en.webp" width="100%" alt="LITMUS · Fig. 2 — Paper original / litmus · Layer rebuild"></picture></a><br><strong><a href="examples/litmus/">LITMUS · Fig. 2</a></strong> · Dataset structure<br><sub><a href="https://arxiv.org/abs/2605.10779">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/litmus/draw.py">Python</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">Standalone template</a> · <a href="assets/ref/litmus.webp">Original</a> · <a href="assets/rebuilt/litmus.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></p>
 
 <a id="pair-safepro-stages"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/thumb/ref/safepro-stages.webp" loading="lazy" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/safepro-stages.webp"><img src="assets/thumb/safepro-stages.webp" loading="lazy" width="100%" alt="SAFE-PRO · Fig. 2 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · Fig. 2</a></strong> · Six-stage pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/safepro-stages/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/safepro-stages-en-stacked.webp"><img src="assets/pairs/safepro-stages-en.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original / SAFE-PRO · Fig. 2 — Code output"></picture></a><br><strong><a href="examples/safepro-stages/">SAFE-PRO · Fig. 2</a></strong> · Six-stage pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a> · <a href="assets/ref/safepro-stages.webp">Original</a> · <a href="assets/safepro-stages.webp">Code output</a></sub></p>
 
 ### Tables
 
 <a id="pair-vsi-bench"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/vsi-bench.webp"><img src="assets/thumb/ref/vsi-bench.webp" loading="lazy" width="100%" alt="VSI-Bench · Table 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/vsi-bench.png"><img src="assets/thumb/rebuilt/vsi-bench.webp" loading="lazy" width="100%" alt="VSI-Bench · Table 1 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · Table 1</a></strong> · Evaluation results with radar chart<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">Paper</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/vsi-bench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/vsi-bench-en-stacked.webp"><img src="assets/pairs/vsi-bench-en.webp" width="100%" alt="VSI-Bench · Table 1 — Paper original / VSI-Bench · Table 1 — Layer rebuild"></picture></a><br><strong><a href="examples/vsi-bench/">VSI-Bench · Table 1</a></strong> · Evaluation results with radar chart<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">Paper</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">Standalone template</a> · <a href="assets/ref/vsi-bench.webp">Original</a> · <a href="assets/rebuilt/vsi-bench.png">Layer rebuild</a></sub></p>
 
 <a id="pair-supergpqa"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/supergpqa.webp"><img src="assets/thumb/ref/supergpqa.webp" loading="lazy" width="100%" alt="SuperGPQA · Table 14 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/supergpqa.png"><img src="assets/thumb/rebuilt/supergpqa.webp" loading="lazy" width="100%" alt="SuperGPQA · Table 14 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · Table 14</a></strong> · Top five models per subfield<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">Paper</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/supergpqa/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/supergpqa-en-stacked.webp"><img src="assets/pairs/supergpqa-en.webp" width="100%" alt="SuperGPQA · Table 14 — Paper original / SuperGPQA · Table 14 — Layer rebuild"></picture></a><br><strong><a href="examples/supergpqa/">SuperGPQA · Table 14</a></strong> · Top five models per subfield<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">Paper</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">Standalone template</a> · <a href="assets/ref/supergpqa.webp">Original</a> · <a href="assets/rebuilt/supergpqa.png">Layer rebuild</a></sub></p>
 
 ### Multi-panel science figures
 
 <a id="pair-scamper"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/scamper.webp"><img src="assets/thumb/ref/scamper.webp" loading="lazy" width="100%" alt="SCAMPER · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/scamper.png"><img src="assets/thumb/rebuilt/scamper.webp" loading="lazy" width="100%" alt="SCAMPER · Fig. 1 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · Fig. 1</a></strong> · Four training stages<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">Paper</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/scamper/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/scamper-en-stacked.webp"><img src="assets/pairs/scamper-en.webp" width="100%" alt="SCAMPER · Fig. 1 — Paper original / SCAMPER · Fig. 1 — Layer rebuild"></picture></a><br><strong><a href="examples/scamper/">SCAMPER · Fig. 1</a></strong> · Four training stages<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">Paper</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">Standalone template</a> · <a href="assets/ref/scamper.webp">Original</a> · <a href="assets/rebuilt/scamper.png">Layer rebuild</a></sub></p>
 
 <a id="pair-matinvent"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/matinvent.webp"><img src="assets/thumb/ref/matinvent.webp" loading="lazy" width="100%" alt="MatInvent · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/matinvent.png"><img src="assets/thumb/rebuilt/matinvent.webp" loading="lazy" width="100%" alt="MatInvent · Fig. 4 — Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · Fig. 4</a></strong> · Magnet design: target distribution, progress, examples<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">Paper</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/matinvent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/matinvent-en-stacked.webp"><img src="assets/pairs/matinvent-en.webp" width="100%" alt="MatInvent · Fig. 4 — Paper original / MatInvent · Fig. 4 — Layer rebuild"></picture></a><br><strong><a href="examples/matinvent/">MatInvent · Fig. 4</a></strong> · Magnet design: target distribution, progress, examples<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">Paper</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">Standalone template</a> · <a href="assets/ref/matinvent.webp">Original</a> · <a href="assets/rebuilt/matinvent.png">Layer rebuild</a></sub></p>
 
 <a id="pair-cell-synergy"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cell-synergy.webp"><img src="assets/thumb/ref/cell-synergy.webp" loading="lazy" width="100%" alt="Cell synergy · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/cell-synergy.png"><img src="assets/thumb/rebuilt/cell-synergy.webp" loading="lazy" width="100%" alt="cell-synergy · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cell-synergy/">Cell synergy · Fig. 1</a></strong> · Fusion in CFMs: pipeline, tasks, information decomposition<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cell-synergy/draw.py">Python</a> · <a href="assets/rebuilt/cell-synergy.png">PNG</a> · <a href="examples/cell-synergy/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/cell-synergy/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/cell-synergy-en-stacked.webp"><img src="assets/pairs/cell-synergy-en.webp" width="100%" alt="Cell synergy · Fig. 1 — Paper original / cell-synergy · Layer rebuild"></picture></a><br><strong><a href="examples/cell-synergy/">Cell synergy · Fig. 1</a></strong> · Fusion in CFMs: pipeline, tasks, information decomposition<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cell-synergy/draw.py">Python</a> · <a href="assets/rebuilt/cell-synergy.png">PNG</a> · <a href="examples/cell-synergy/#standalone-template">Standalone template</a> · <a href="assets/ref/cell-synergy.webp">Original</a> · <a href="assets/rebuilt/cell-synergy.png">Layer rebuild</a></sub></p>
 
 <a id="pair-textgrad"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/thumb/ref/textgrad.webp" loading="lazy" width="100%" alt="TextGrad · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/textgrad.webp"><img src="assets/thumb/textgrad.webp" loading="lazy" width="100%" alt="TextGrad · Fig. 1 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · Fig. 1</a></strong> · Text gradients<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s41586-025-08661-4">Paper</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/textgrad/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/textgrad-en-stacked.webp"><img src="assets/pairs/textgrad-en.webp" width="100%" alt="TextGrad · Fig. 1 — Paper original / TextGrad · Fig. 1 — Code output"></picture></a><br><strong><a href="examples/textgrad/">TextGrad · Fig. 1</a></strong> · Text gradients<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s41586-025-08661-4">Paper</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a> · <a href="assets/ref/textgrad.webp">Original</a> · <a href="assets/textgrad.webp">Code output</a></sub></p>
 
 <a id="pair-flow-grpo"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/thumb/ref/flow-grpo.webp" loading="lazy" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/flow-grpo.png"><img src="assets/thumb/rebuilt/flow-grpo.webp" loading="lazy" width="100%" alt="flow-grpo · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · Fig. 4</a></strong> · Grouped rollouts<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/flow-grpo/draw.py">Python</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/flow-grpo/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/flow-grpo-en-stacked.webp"><img src="assets/pairs/flow-grpo-en.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original / flow-grpo · Layer rebuild"></picture></a><br><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · Fig. 4</a></strong> · Grouped rollouts<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/flow-grpo/draw.py">Python</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">Standalone template</a> · <a href="assets/ref/flow-grpo.webp">Original</a> · <a href="assets/rebuilt/flow-grpo.png">Layer rebuild</a></sub></p>
 
 <a id="pair-safepro-loops"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/thumb/ref/safepro-loops.webp" loading="lazy" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/safepro-loops.webp"><img src="assets/thumb/safepro-loops.webp" loading="lazy" width="100%" alt="SAFE-PRO · Fig. 4 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · Fig. 4</a></strong> · Nested feedback<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/safepro-loops/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/safepro-loops-en-stacked.webp"><img src="assets/pairs/safepro-loops-en.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original / SAFE-PRO · Fig. 4 — Code output"></picture></a><br><strong><a href="examples/safepro-loops/">SAFE-PRO · Fig. 4</a></strong> · Nested feedback<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a> · <a href="assets/ref/safepro-loops.webp">Original</a> · <a href="assets/safepro-loops.webp">Code output</a></sub></p>
 
 <a id="gallery"></a>
 
@@ -485,30 +322,16 @@ Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/che
 
 <a id="pair-browsergym"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/browsergym.webp"><img src="assets/thumb/ref/browsergym.webp" loading="lazy" width="100%" alt="BrowserGym · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/browsergym.png"><img src="assets/thumb/rebuilt/browsergym.webp" loading="lazy" width="100%" alt="browsergym · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/browsergym/">BrowserGym · Fig. 1</a></strong> · Browser layers<br><sub><a href="https://arxiv.org/abs/2412.05467">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsergym/draw.py">Python</a> · <a href="assets/rebuilt/browsergym.png">PNG</a> · <a href="examples/browsergym/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/browsergym.svg" alt="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" title="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/browsergym/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/browsergym-en-stacked.webp"><img src="assets/pairs/browsergym-en.webp" width="100%" alt="BrowserGym · Fig. 1 — Paper original / browsergym · Layer rebuild"></picture></a><br><strong><a href="examples/browsergym/">BrowserGym · Fig. 1</a></strong> · Browser layers<br><sub><a href="https://arxiv.org/abs/2412.05467">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsergym/draw.py">Python</a> · <a href="assets/rebuilt/browsergym.png">PNG</a> · <a href="examples/browsergym/#standalone-template">Standalone template</a> · <a href="assets/ref/browsergym.webp">Original</a> · <a href="assets/rebuilt/browsergym.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/browsergym.svg" alt="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" title="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" width="134"></p>
 
 <a id="pair-pace"></a>
 
-<p align="center"><a href="assets/pace.webp"><img src="assets/thumb/pace.webp" loading="lazy" width="78%" alt="PACE · Standalone template"></a></p>
+<p align="center"><a href="assets/pace.webp"><img src="assets/thumb/pace.webp" width="78%" alt="PACE · Standalone template"></a></p>
 <p align="center"><strong><a href="examples/pace/">PACE</a></strong> · Model editing<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pace/draw.py">Python</a> · <a href="examples/pace/figure.svg">SVG</a> · <a href="examples/pace/figure.pdf">PDF</a></sub></p>
 
 <a id="pair-agentflow"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentflow.webp"><img src="assets/thumb/ref/agentflow.webp" loading="lazy" width="100%" alt="AgentFlow · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/agentflow.png"><img src="assets/thumb/rebuilt/agentflow.webp" loading="lazy" width="100%" alt="agentflow · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentflow/">AgentFlow · Fig. 2</a></strong> · Multi-turn agents<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentflow/draw.py">Python</a> · <a href="assets/rebuilt/agentflow.png">PNG</a> · <a href="examples/agentflow/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/agentflow/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/agentflow-en-stacked.webp"><img src="assets/pairs/agentflow-en.webp" width="100%" alt="AgentFlow · Fig. 2 — Paper original / agentflow · Layer rebuild"></picture></a><br><strong><a href="examples/agentflow/">AgentFlow · Fig. 2</a></strong> · Multi-turn agents<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentflow/draw.py">Python</a> · <a href="assets/rebuilt/agentflow.png">PNG</a> · <a href="examples/agentflow/#standalone-template">Standalone template</a> · <a href="assets/ref/agentflow.webp">Original</a> · <a href="assets/rebuilt/agentflow.png">Layer rebuild</a></sub></p>
 
 Also in this category · [Modality fusion](#pair-cell-synergy)
 
@@ -518,69 +341,27 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="pair-blenderworld"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/blenderworld.webp"><img src="assets/thumb/ref/blenderworld.webp" loading="lazy" width="100%" alt="BlenderWorld · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/blenderworld.png"><img src="assets/thumb/rebuilt/blenderworld.webp" loading="lazy" width="100%" alt="blenderworld · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/blenderworld/">BlenderWorld · Fig. 1</a></strong> · Radial taxonomy<br><sub><a href="https://arxiv.org/abs/2610.23986">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/blenderworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/blenderworld/draw.py">Python</a> · <a href="assets/rebuilt/blenderworld.png">PNG</a> · <a href="examples/blenderworld/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/blenderworld/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/blenderworld-en-stacked.webp"><img src="assets/pairs/blenderworld-en.webp" width="100%" alt="BlenderWorld · Fig. 1 — Paper original / blenderworld · Layer rebuild"></picture></a><br><strong><a href="examples/blenderworld/">BlenderWorld · Fig. 1</a></strong> · Radial taxonomy<br><sub><a href="https://arxiv.org/abs/2610.23986">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/blenderworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/blenderworld/draw.py">Python</a> · <a href="assets/rebuilt/blenderworld.png">PNG</a> · <a href="examples/blenderworld/#standalone-template">Standalone template</a> · <a href="assets/ref/blenderworld.webp">Original</a> · <a href="assets/rebuilt/blenderworld.png">Layer rebuild</a></sub></p>
 
 <a id="pair-airbench"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/airbench.webp"><img src="assets/thumb/ref/airbench.webp" loading="lazy" width="100%" alt="AIR-Bench · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/airbench.png"><img src="assets/thumb/rebuilt/airbench.webp" loading="lazy" width="100%" alt="airbench · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/airbench/">AIR-Bench · Fig. 1</a></strong> · Coverage map<br><sub><a href="https://arxiv.org/abs/2407.17436">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/airbench/draw.py">Python</a> · <a href="assets/rebuilt/airbench.png">PNG</a> · <a href="examples/airbench/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/airbench.svg" alt="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" title="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/airbench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/airbench-en-stacked.webp"><img src="assets/pairs/airbench-en.webp" width="100%" alt="AIR-Bench · Fig. 1 — Paper original / airbench · Layer rebuild"></picture></a><br><strong><a href="examples/airbench/">AIR-Bench · Fig. 1</a></strong> · Coverage map<br><sub><a href="https://arxiv.org/abs/2407.17436">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/airbench/draw.py">Python</a> · <a href="assets/rebuilt/airbench.png">PNG</a> · <a href="examples/airbench/#standalone-template">Standalone template</a> · <a href="assets/ref/airbench.webp">Original</a> · <a href="assets/rebuilt/airbench.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/airbench.svg" alt="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" title="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" width="134"></p>
 
 <a id="pair-epireal"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/epireal.webp"><img src="assets/thumb/ref/epireal.webp" loading="lazy" width="100%" alt="EpiRealBench · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/epireal.png"><img src="assets/thumb/rebuilt/epireal.webp" loading="lazy" width="100%" alt="epireal · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/epireal/">EpiRealBench · Fig. 1</a></strong> · Media library<br><sub><a href="https://arxiv.org/abs/2610.11112">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/epireal/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/epireal/draw.py">Python</a> · <a href="assets/rebuilt/epireal.png">PNG</a> · <a href="examples/epireal/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/epireal/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/epireal-en-stacked.webp"><img src="assets/pairs/epireal-en.webp" width="100%" alt="EpiRealBench · Fig. 1 — Paper original / epireal · Layer rebuild"></picture></a><br><strong><a href="examples/epireal/">EpiRealBench · Fig. 1</a></strong> · Media library<br><sub><a href="https://arxiv.org/abs/2610.11112">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/epireal/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/epireal/draw.py">Python</a> · <a href="assets/rebuilt/epireal.png">PNG</a> · <a href="examples/epireal/#standalone-template">Standalone template</a> · <a href="assets/ref/epireal.webp">Original</a> · <a href="assets/rebuilt/epireal.png">Layer rebuild</a></sub></p>
 
 <a id="pair-browsesafe"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/browsesafe.webp"><img src="assets/thumb/ref/browsesafe.webp" loading="lazy" width="100%" alt="BrowseSafe++ · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/browsesafe.png"><img src="assets/thumb/rebuilt/browsesafe.webp" loading="lazy" width="100%" alt="browsesafe · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/browsesafe/">BrowseSafe++ · Fig. 1</a></strong> · Site categories<br><sub><a href="https://arxiv.org/abs/2610.17457">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsesafe/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsesafe/draw.py">Python</a> · <a href="assets/rebuilt/browsesafe.png">PNG</a> · <a href="examples/browsesafe/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/browsesafe/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/browsesafe-en-stacked.webp"><img src="assets/pairs/browsesafe-en.webp" width="100%" alt="BrowseSafe++ · Fig. 1 — Paper original / browsesafe · Layer rebuild"></picture></a><br><strong><a href="examples/browsesafe/">BrowseSafe++ · Fig. 1</a></strong> · Site categories<br><sub><a href="https://arxiv.org/abs/2610.17457">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsesafe/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsesafe/draw.py">Python</a> · <a href="assets/rebuilt/browsesafe.png">PNG</a> · <a href="examples/browsesafe/#standalone-template">Standalone template</a> · <a href="assets/ref/browsesafe.webp">Original</a> · <a href="assets/rebuilt/browsesafe.png">Layer rebuild</a></sub></p>
 
 <a id="pair-site-atlas"></a>
 
-<table>
-<tr><th width="50%">Earlier version</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/site-atlas.webp"><img src="assets/thumb/ref/site-atlas.webp" loading="lazy" width="100%" alt="Website atlas — Earlier version"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/site-atlas.png"><img src="assets/thumb/rebuilt/site-atlas.webp" loading="lazy" width="100%" alt="site-atlas · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/site-atlas/">Website atlas</a></strong> · Website atlas<br><sub><a href="https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas">Previous code</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/site-atlas/draw.py">Python</a> · <a href="assets/rebuilt/site-atlas.png">PNG</a> · <a href="examples/site-atlas/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/site-atlas/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/site-atlas-en-stacked.webp"><img src="assets/pairs/site-atlas-en.webp" width="100%" alt="Website atlas — Earlier version / site-atlas · Layer rebuild"></picture></a><br><strong><a href="examples/site-atlas/">Website atlas</a></strong> · Website atlas<br><sub><a href="https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas">Previous code</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/site-atlas/draw.py">Python</a> · <a href="assets/rebuilt/site-atlas.png">PNG</a> · <a href="examples/site-atlas/#standalone-template">Standalone template</a> · <a href="assets/ref/site-atlas.webp">Original</a> · <a href="assets/rebuilt/site-atlas.png">Layer rebuild</a></sub></p>
 
 <a id="pair-dtap"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/dtap.webp"><img src="assets/thumb/ref/dtap.webp" loading="lazy" width="100%" alt="DTAP · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/dtap.png"><img src="assets/thumb/rebuilt/dtap.webp" loading="lazy" width="100%" alt="dtap · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/dtap/">DTAP · Fig. 2</a></strong> · Environment wheel<br><sub><a href="https://arxiv.org/abs/2605.04808">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/dtap/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/dtap/draw.py">Python</a> · <a href="assets/rebuilt/dtap.png">PNG</a> · <a href="examples/dtap/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/dtap/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/dtap-en-stacked.webp"><img src="assets/pairs/dtap-en.webp" width="100%" alt="DTAP · Fig. 2 — Paper original / dtap · Layer rebuild"></picture></a><br><strong><a href="examples/dtap/">DTAP · Fig. 2</a></strong> · Environment wheel<br><sub><a href="https://arxiv.org/abs/2605.04808">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/dtap/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/dtap/draw.py">Python</a> · <a href="assets/rebuilt/dtap.png">PNG</a> · <a href="examples/dtap/#standalone-template">Standalone template</a> · <a href="assets/ref/dtap.webp">Original</a> · <a href="assets/rebuilt/dtap.png">Layer rebuild</a></sub></p>
 
 <a id="interfaces"></a>
 
@@ -588,47 +369,19 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="pair-osworld"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/osworld.webp"><img src="assets/thumb/ref/osworld.webp" loading="lazy" width="100%" alt="OSWorld · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/osworld.png"><img src="assets/thumb/rebuilt/osworld.webp" loading="lazy" width="100%" alt="osworld · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/osworld/">OSWorld · Fig. 1</a></strong> · Desktop traces<br><sub><a href="https://arxiv.org/abs/2404.07972">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/osworld/draw.py">Python</a> · <a href="assets/rebuilt/osworld.png">PNG</a> · <a href="examples/osworld/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/osworld/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/osworld-en-stacked.webp"><img src="assets/pairs/osworld-en.webp" width="100%" alt="OSWorld · Fig. 1 — Paper original / osworld · Layer rebuild"></picture></a><br><strong><a href="examples/osworld/">OSWorld · Fig. 1</a></strong> · Desktop traces<br><sub><a href="https://arxiv.org/abs/2404.07972">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/osworld/draw.py">Python</a> · <a href="assets/rebuilt/osworld.png">PNG</a> · <a href="examples/osworld/#standalone-template">Standalone template</a> · <a href="assets/ref/osworld.webp">Original</a> · <a href="assets/rebuilt/osworld.png">Layer rebuild</a></sub></p>
 
 <a id="pair-gui-agents"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/gui-agents.webp"><img src="assets/thumb/ref/gui-agents.webp" loading="lazy" width="100%" alt="GUI agent survey · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/gui-agents.png"><img src="assets/thumb/rebuilt/gui-agents.webp" loading="lazy" width="100%" alt="gui-agents · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/gui-agents/">GUI agent survey · Fig. 1</a></strong> · Document workflow<br><sub><a href="https://arxiv.org/abs/2411.18279">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/gui-agents/draw.py">Python</a> · <a href="assets/rebuilt/gui-agents.png">PNG</a> · <a href="examples/gui-agents/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/gui-agents/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/gui-agents-en-stacked.webp"><img src="assets/pairs/gui-agents-en.webp" width="100%" alt="GUI agent survey · Fig. 1 — Paper original / gui-agents · Layer rebuild"></picture></a><br><strong><a href="examples/gui-agents/">GUI agent survey · Fig. 1</a></strong> · Document workflow<br><sub><a href="https://arxiv.org/abs/2411.18279">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/gui-agents/draw.py">Python</a> · <a href="assets/rebuilt/gui-agents.png">PNG</a> · <a href="examples/gui-agents/#standalone-template">Standalone template</a> · <a href="assets/ref/gui-agents.webp">Original</a> · <a href="assets/rebuilt/gui-agents.png">Layer rebuild</a></sub></p>
 
 <a id="pair-reflexion"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/reflexion.webp"><img src="assets/thumb/ref/reflexion.webp" loading="lazy" width="100%" alt="Reflexion · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/reflexion.png"><img src="assets/thumb/rebuilt/reflexion.webp" loading="lazy" width="100%" alt="reflexion · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/reflexion/">Reflexion · Fig. 1</a></strong> · Reflection traces<br><sub><a href="https://arxiv.org/abs/2303.11366">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/reflexion/draw.py">Python</a> · <a href="assets/rebuilt/reflexion.png">PNG</a> · <a href="examples/reflexion/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/reflexion/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/reflexion-en-stacked.webp"><img src="assets/pairs/reflexion-en.webp" width="100%" alt="Reflexion · Fig. 1 — Paper original / reflexion · Layer rebuild"></picture></a><br><strong><a href="examples/reflexion/">Reflexion · Fig. 1</a></strong> · Reflection traces<br><sub><a href="https://arxiv.org/abs/2303.11366">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/reflexion/draw.py">Python</a> · <a href="assets/rebuilt/reflexion.png">PNG</a> · <a href="examples/reflexion/#standalone-template">Standalone template</a> · <a href="assets/ref/reflexion.webp">Original</a> · <a href="assets/rebuilt/reflexion.png">Layer rebuild</a></sub></p>
 
 <a id="pair-swebench"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/swebench.webp"><img src="assets/thumb/ref/swebench.webp" loading="lazy" width="100%" alt="SWE-bench · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/swebench.png"><img src="assets/thumb/rebuilt/swebench.webp" loading="lazy" width="100%" alt="swebench · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swebench/">SWE-bench · Fig. 1</a></strong> · Patch and tests<br><sub><a href="https://arxiv.org/abs/2310.06770">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/swebench/draw.py">Python</a> · <a href="assets/rebuilt/swebench.png">PNG</a> · <a href="examples/swebench/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/swebench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/swebench-en-stacked.webp"><img src="assets/pairs/swebench-en.webp" width="100%" alt="SWE-bench · Fig. 1 — Paper original / swebench · Layer rebuild"></picture></a><br><strong><a href="examples/swebench/">SWE-bench · Fig. 1</a></strong> · Patch and tests<br><sub><a href="https://arxiv.org/abs/2310.06770">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/swebench/draw.py">Python</a> · <a href="assets/rebuilt/swebench.png">PNG</a> · <a href="examples/swebench/#standalone-template">Standalone template</a> · <a href="assets/ref/swebench.webp">Original</a> · <a href="assets/rebuilt/swebench.png">Layer rebuild</a></sub></p>
 
 <a id="training"></a>
 
@@ -636,58 +389,23 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="pair-pearl-tokens"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/pearl-tokens.webp"><img src="assets/thumb/ref/pearl-tokens.webp" loading="lazy" width="100%" alt="PEARL · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/pearl-tokens.png"><img src="assets/thumb/rebuilt/pearl-tokens.webp" loading="lazy" width="100%" alt="pearl-tokens · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/pearl-tokens/">PEARL · Fig. 2</a></strong> · Token sampling<br><sub><a href="https://arxiv.org/abs/2611.05358v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-tokens/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-tokens/draw.py">Python</a> · <a href="assets/rebuilt/pearl-tokens.png">PNG</a> · <a href="examples/pearl-tokens/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/pearl-tokens.svg" alt="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" title="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/pearl-tokens/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/pearl-tokens-en-stacked.webp"><img src="assets/pairs/pearl-tokens-en.webp" width="100%" alt="PEARL · Fig. 2 — Paper original / pearl-tokens · Layer rebuild"></picture></a><br><strong><a href="examples/pearl-tokens/">PEARL · Fig. 2</a></strong> · Token sampling<br><sub><a href="https://arxiv.org/abs/2611.05358v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-tokens/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-tokens/draw.py">Python</a> · <a href="assets/rebuilt/pearl-tokens.png">PNG</a> · <a href="examples/pearl-tokens/#standalone-template">Standalone template</a> · <a href="assets/ref/pearl-tokens.webp">Original</a> · <a href="assets/rebuilt/pearl-tokens.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/pearl-tokens.svg" alt="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" title="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" width="134"></p>
 
 <a id="pair-pearl-overview"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/pearl-overview.webp"><img src="assets/thumb/ref/pearl-overview.webp" loading="lazy" width="100%" alt="PEARL · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/pearl-overview.png"><img src="assets/thumb/rebuilt/pearl-overview.webp" loading="lazy" width="100%" alt="pearl-overview · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/pearl-overview/">PEARL · Fig. 1</a></strong> · Intervention study<br><sub><a href="https://arxiv.org/abs/2611.05358v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-overview/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-overview/draw.py">Python</a> · <a href="assets/rebuilt/pearl-overview.png">PNG</a> · <a href="examples/pearl-overview/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/pearl-overview/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/pearl-overview-en-stacked.webp"><img src="assets/pairs/pearl-overview-en.webp" width="100%" alt="PEARL · Fig. 1 — Paper original / pearl-overview · Layer rebuild"></picture></a><br><strong><a href="examples/pearl-overview/">PEARL · Fig. 1</a></strong> · Intervention study<br><sub><a href="https://arxiv.org/abs/2611.05358v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-overview/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-overview/draw.py">Python</a> · <a href="assets/rebuilt/pearl-overview.png">PNG</a> · <a href="examples/pearl-overview/#standalone-template">Standalone template</a> · <a href="assets/ref/pearl-overview.webp">Original</a> · <a href="assets/rebuilt/pearl-overview.png">Layer rebuild</a></sub></p>
 
 <a id="pair-energy"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/energy.webp"><img src="assets/thumb/ref/energy.webp" loading="lazy" width="100%" alt="Shaping Useful Noise · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/energy.png"><img src="assets/thumb/rebuilt/energy.webp" loading="lazy" width="100%" alt="energy · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/energy/">Shaping Useful Noise · Fig. 1</a></strong> · Noise distributions<br><sub><a href="https://arxiv.org/abs/2611.11962v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/energy/draw.py">Python</a> · <a href="assets/rebuilt/energy.png">PNG</a> · <a href="examples/energy/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/energy/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/energy-en-stacked.webp"><img src="assets/pairs/energy-en.webp" width="100%" alt="Shaping Useful Noise · Fig. 1 — Paper original / energy · Layer rebuild"></picture></a><br><strong><a href="examples/energy/">Shaping Useful Noise · Fig. 1</a></strong> · Noise distributions<br><sub><a href="https://arxiv.org/abs/2611.11962v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/energy/draw.py">Python</a> · <a href="assets/rebuilt/energy.png">PNG</a> · <a href="examples/energy/#standalone-template">Standalone template</a> · <a href="assets/ref/energy.webp">Original</a> · <a href="assets/rebuilt/energy.png">Layer rebuild</a></sub></p>
 
 <a id="pair-refuse"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/refuse.webp"><img src="assets/thumb/ref/refuse.webp" loading="lazy" width="100%" alt="ReFuse · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/refuse.png"><img src="assets/thumb/rebuilt/refuse.webp" loading="lazy" width="100%" alt="refuse · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/refuse/">ReFuse · Fig. 1</a></strong> · Decision boundary<br><sub><a href="https://arxiv.org/abs/2611.10258v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/refuse/draw.py">Python</a> · <a href="assets/rebuilt/refuse.png">PNG</a> · <a href="examples/refuse/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/refuse/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/refuse-en-stacked.webp"><img src="assets/pairs/refuse-en.webp" width="100%" alt="ReFuse · Fig. 1 — Paper original / refuse · Layer rebuild"></picture></a><br><strong><a href="examples/refuse/">ReFuse · Fig. 1</a></strong> · Decision boundary<br><sub><a href="https://arxiv.org/abs/2611.10258v1">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/refuse/draw.py">Python</a> · <a href="assets/rebuilt/refuse.png">PNG</a> · <a href="examples/refuse/#standalone-template">Standalone template</a> · <a href="assets/ref/refuse.webp">Original</a> · <a href="assets/rebuilt/refuse.png">Layer rebuild</a></sub></p>
 
 <a id="pair-deception"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/deception.webp"><img src="assets/thumb/ref/deception.webp" loading="lazy" width="100%" alt="DeceptionBench · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/deception.png"><img src="assets/thumb/rebuilt/deception.webp" loading="lazy" width="100%" alt="deception · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deception/">DeceptionBench · Fig. 1</a></strong> · Two-axis pyramid<br><sub><a href="https://arxiv.org/abs/2510.15501v2">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/deception/draw.py">Python</a> · <a href="assets/rebuilt/deception.png">PNG</a> · <a href="examples/deception/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/deception/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/deception-en-stacked.webp"><img src="assets/pairs/deception-en.webp" width="100%" alt="DeceptionBench · Fig. 1 — Paper original / deception · Layer rebuild"></picture></a><br><strong><a href="examples/deception/">DeceptionBench · Fig. 1</a></strong> · Two-axis pyramid<br><sub><a href="https://arxiv.org/abs/2510.15501v2">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/deception/draw.py">Python</a> · <a href="assets/rebuilt/deception.png">PNG</a> · <a href="examples/deception/#standalone-template">Standalone template</a> · <a href="assets/ref/deception.webp">Original</a> · <a href="assets/rebuilt/deception.png">Layer rebuild</a></sub></p>
 
 <a id="datasets"></a>
 
@@ -695,47 +413,19 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="pair-mmjailbench"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/mmjailbench.webp"><img src="assets/thumb/ref/mmjailbench.webp" loading="lazy" width="100%" alt="MMJailBench · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/mmjailbench.webp"><img src="assets/thumb/mmjailbench.webp" loading="lazy" width="100%" alt="MMJailBench · Fig. 2 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/mmjailbench/">MMJailBench · Fig. 2</a></strong> · Benchmark design<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2608.25490">Paper</a> · <a href="examples/mmjailbench/draw.py">Python</a> · <a href="examples/mmjailbench/figure.svg">SVG</a> · <a href="examples/mmjailbench/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/mmjailbench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/mmjailbench-en-stacked.webp"><img src="assets/pairs/mmjailbench-en.webp" width="100%" alt="MMJailBench · Fig. 2 — Paper original / MMJailBench · Fig. 2 — Code output"></picture></a><br><strong><a href="examples/mmjailbench/">MMJailBench · Fig. 2</a></strong> · Benchmark design<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2608.25490">Paper</a> · <a href="examples/mmjailbench/draw.py">Python</a> · <a href="examples/mmjailbench/figure.svg">SVG</a> · <a href="examples/mmjailbench/figure.pdf">PDF</a> · <a href="assets/ref/mmjailbench.webp">Original</a> · <a href="assets/mmjailbench.webp">Code output</a></sub></p>
 
 <a id="pair-obligation"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/obligation.webp"><img src="assets/thumb/ref/obligation.webp" loading="lazy" width="100%" alt="ObligationBench · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/obligation.png"><img src="assets/thumb/rebuilt/obligation.webp" loading="lazy" width="100%" alt="obligation · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/obligation/">ObligationBench · Fig. 4</a></strong> · Human review<br><sub><a href="https://arxiv.org/abs/2610.11773">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/obligation/draw.py">Python</a> · <a href="assets/rebuilt/obligation.png">PNG</a> · <a href="examples/obligation/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/obligation/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/obligation-en-stacked.webp"><img src="assets/pairs/obligation-en.webp" width="100%" alt="ObligationBench · Fig. 4 — Paper original / obligation · Layer rebuild"></picture></a><br><strong><a href="examples/obligation/">ObligationBench · Fig. 4</a></strong> · Human review<br><sub><a href="https://arxiv.org/abs/2610.11773">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/obligation/draw.py">Python</a> · <a href="assets/rebuilt/obligation.png">PNG</a> · <a href="examples/obligation/#standalone-template">Standalone template</a> · <a href="assets/ref/obligation.webp">Original</a> · <a href="assets/rebuilt/obligation.png">Layer rebuild</a></sub></p>
 
 <a id="pair-wildteaming"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/wildteaming.webp"><img src="assets/thumb/ref/wildteaming.webp" loading="lazy" width="100%" alt="WildTeaming · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/wildteaming.png"><img src="assets/thumb/rebuilt/wildteaming.webp" loading="lazy" width="100%" alt="wildteaming · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/wildteaming/">WildTeaming · Fig. 1</a></strong> · Paired workflows<br><sub><a href="https://arxiv.org/abs/2406.18510">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/wildteaming/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/wildteaming/draw.py">Python</a> · <a href="assets/rebuilt/wildteaming.png">PNG</a> · <a href="examples/wildteaming/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/wildteaming/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/wildteaming-en-stacked.webp"><img src="assets/pairs/wildteaming-en.webp" width="100%" alt="WildTeaming · Fig. 1 — Paper original / wildteaming · Layer rebuild"></picture></a><br><strong><a href="examples/wildteaming/">WildTeaming · Fig. 1</a></strong> · Paired workflows<br><sub><a href="https://arxiv.org/abs/2406.18510">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/wildteaming/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/wildteaming/draw.py">Python</a> · <a href="assets/rebuilt/wildteaming.png">PNG</a> · <a href="examples/wildteaming/#standalone-template">Standalone template</a> · <a href="assets/ref/wildteaming.webp">Original</a> · <a href="assets/rebuilt/wildteaming.png">Layer rebuild</a></sub></p>
 
 <a id="pair-asb"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/asb.webp"><img src="assets/thumb/ref/asb.webp" loading="lazy" width="100%" alt="ASB · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/asb.png"><img src="assets/thumb/rebuilt/asb.webp" loading="lazy" width="100%" alt="asb · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/asb/">ASB · Fig. 3</a></strong> · Agent configurations<br><sub><a href="https://arxiv.org/abs/2410.02644">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/asb/draw.py">Python</a> · <a href="assets/rebuilt/asb.png">PNG</a> · <a href="examples/asb/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/asb/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/asb-en-stacked.webp"><img src="assets/pairs/asb-en.webp" width="100%" alt="ASB · Fig. 3 — Paper original / asb · Layer rebuild"></picture></a><br><strong><a href="examples/asb/">ASB · Fig. 3</a></strong> · Agent configurations<br><sub><a href="https://arxiv.org/abs/2410.02644">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/asb/draw.py">Python</a> · <a href="assets/rebuilt/asb.png">PNG</a> · <a href="examples/asb/#standalone-template">Standalone template</a> · <a href="assets/ref/asb.webp">Original</a> · <a href="assets/rebuilt/asb.png">Layer rebuild</a></sub></p>
 
 <a id="feedback"></a>
 
@@ -743,47 +433,19 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 
 <a id="pair-gmai"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/gmai.webp"><img src="assets/thumb/ref/gmai.webp" loading="lazy" width="100%" alt="GMAI-MMBench · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/gmai.webp"><img src="assets/thumb/gmai.webp" loading="lazy" width="100%" alt="GMAI-MMBench · Fig. 2 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/gmai/">GMAI-MMBench · Fig. 2</a></strong> · Anatomy callouts<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2408.03361">Paper</a> · <a href="examples/gmai/draw.py">Python</a> · <a href="examples/gmai/figure.svg">SVG</a> · <a href="examples/gmai/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/gmai/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/gmai-en-stacked.webp"><img src="assets/pairs/gmai-en.webp" width="100%" alt="GMAI-MMBench · Fig. 2 — Paper original / GMAI-MMBench · Fig. 2 — Code output"></picture></a><br><strong><a href="examples/gmai/">GMAI-MMBench · Fig. 2</a></strong> · Anatomy callouts<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2408.03361">Paper</a> · <a href="examples/gmai/draw.py">Python</a> · <a href="examples/gmai/figure.svg">SVG</a> · <a href="examples/gmai/figure.pdf">PDF</a> · <a href="assets/ref/gmai.webp">Original</a> · <a href="assets/gmai.webp">Code output</a></sub></p>
 
 <a id="pair-saver"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/saver.webp"><img src="assets/thumb/ref/saver.webp" loading="lazy" width="100%" alt="SAVER · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/saver.png"><img src="assets/thumb/rebuilt/saver.webp" loading="lazy" width="100%" alt="saver · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/saver/">SAVER · Fig. 2</a></strong> · Governance map<br><sub><a href="https://arxiv.org/abs/2610.00093">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/saver/draw.py">Python</a> · <a href="assets/rebuilt/saver.png">PNG</a> · <a href="examples/saver/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/saver.svg" alt="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" title="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/saver/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/saver-en-stacked.webp"><img src="assets/pairs/saver-en.webp" width="100%" alt="SAVER · Fig. 2 — Paper original / saver · Layer rebuild"></picture></a><br><strong><a href="examples/saver/">SAVER · Fig. 2</a></strong> · Governance map<br><sub><a href="https://arxiv.org/abs/2610.00093">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/saver/draw.py">Python</a> · <a href="assets/rebuilt/saver.png">PNG</a> · <a href="examples/saver/#standalone-template">Standalone template</a> · <a href="assets/ref/saver.webp">Original</a> · <a href="assets/rebuilt/saver.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/saver.svg" alt="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" title="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" width="134"></p>
 
 <a id="pair-webthinker"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/webthinker.webp"><img src="assets/thumb/ref/webthinker.webp" loading="lazy" width="100%" alt="WebThinker · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/webthinker.png"><img src="assets/thumb/rebuilt/webthinker.webp" loading="lazy" width="100%" alt="webthinker · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/webthinker/">WebThinker · Fig. 3</a></strong> · Search and writing<br><sub><a href="https://arxiv.org/abs/2504.21776">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/webthinker/draw.py">Python</a> · <a href="assets/rebuilt/webthinker.png">PNG</a> · <a href="examples/webthinker/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/webthinker/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/webthinker-en-stacked.webp"><img src="assets/pairs/webthinker-en.webp" width="100%" alt="WebThinker · Fig. 3 — Paper original / webthinker · Layer rebuild"></picture></a><br><strong><a href="examples/webthinker/">WebThinker · Fig. 3</a></strong> · Search and writing<br><sub><a href="https://arxiv.org/abs/2504.21776">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/webthinker/draw.py">Python</a> · <a href="assets/rebuilt/webthinker.png">PNG</a> · <a href="examples/webthinker/#standalone-template">Standalone template</a> · <a href="assets/ref/webthinker.webp">Original</a> · <a href="assets/rebuilt/webthinker.png">Layer rebuild</a></sub></p>
 
 <a id="pair-trustvau"></a>
 
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/trustvau.webp"><img src="assets/thumb/ref/trustvau.webp" loading="lazy" width="100%" alt="TrustVAU · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/trustvau.png"><img src="assets/thumb/rebuilt/trustvau.webp" loading="lazy" width="100%" alt="trustvau · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/trustvau/">TrustVAU · Fig. 1</a></strong> · Event matching<br><sub><a href="https://openreview.net/forum?id=7waVdY1WmW">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/trustvau/draw.py">Python</a> · <a href="assets/rebuilt/trustvau.png">PNG</a> · <a href="examples/trustvau/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/trustvau.svg" alt="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" title="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/trustvau/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/trustvau-en-stacked.webp"><img src="assets/pairs/trustvau-en.webp" width="100%" alt="TrustVAU · Fig. 1 — Paper original / trustvau · Layer rebuild"></picture></a><br><strong><a href="examples/trustvau/">TrustVAU · Fig. 1</a></strong> · Event matching<br><sub><a href="https://openreview.net/forum?id=7waVdY1WmW">Paper</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/trustvau/draw.py">Python</a> · <a href="assets/rebuilt/trustvau.png">PNG</a> · <a href="examples/trustvau/#standalone-template">Standalone template</a> · <a href="assets/ref/trustvau.webp">Original</a> · <a href="assets/rebuilt/trustvau.png">Layer rebuild</a></sub><br><img src="assets/rebuilt/trustvau.svg" alt="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" title="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" width="134"></p>
 
 <a id="cite"></a>
 

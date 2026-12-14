@@ -18,7 +18,7 @@
   从论文 PDF 复刻可编辑的图，或把你的研究想法画成方法框架图。
 </p>
 
-[![左为论文原图，右为代码生成图。点击打开完整对照 PDF。](assets/thumb/overview.webp)](assets/overview.webp)
+[![左为论文原图，右为代码生成图。完整对照 PDF 见下方链接。](assets/thumb/overview.webp)](assets/overview.webp)
 
 <p align="center">
   <a href="assets/overview.pdf"><strong>完整对照&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="examples/safepro-stages/draw.py"><strong>Python</strong></a> &nbsp;·&nbsp; <a href="examples/osworld/template/draw.mjs"><strong>JS</strong></a> &nbsp;·&nbsp; <a href="examples/flow-grpo/template/draw.tex"><strong>TikZ</strong></a>
@@ -204,270 +204,107 @@ uv run draw.py
 
 ## 论文图复刻
 
-**左侧 · 论文原图**　/　**右侧 · 代码生成**
-
-点击图片放大。标为「分层复刻」的右图来自原始 PDF 图层，下载 ZIP 即可在本地生成 PDF。独立模板另列，可能简化细节。
+每组图左为论文原图、右为复刻结果，手机上改为上下排列。点图进入示例目录，图下链接可单独打开原图和复刻图。标为「分层复刻」的右图来自原始 PDF 图层，下载 ZIP 即可在本地生成 PDF。独立模板另列，可能简化细节。
 
 ### 智能体框架
 
 <a id="pair-metagpt-sop"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/metagpt-sop.webp"><img src="assets/thumb/ref/metagpt-sop.webp" loading="lazy" width="100%" alt="MetaGPT · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/metagpt-sop.webp"><img src="assets/thumb/metagpt-sop.webp" loading="lazy" width="100%" alt="MetaGPT · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/metagpt-sop/">MetaGPT · 图 1</a></strong> · 智能体沿开发 SOP 协作<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">论文</a> · <a href="examples/metagpt-sop/draw.py">Python</a> · <a href="examples/metagpt-sop/figure.svg">SVG</a> · <a href="examples/metagpt-sop/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/metagpt-sop/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/metagpt-sop-zh-stacked.webp"><img src="assets/pairs/metagpt-sop-zh.webp" width="100%" alt="MetaGPT · 图 1 — 论文原图 / MetaGPT · 图 1 — 代码生成"></picture></a><br><strong><a href="examples/metagpt-sop/">MetaGPT · 图 1</a></strong> · 智能体沿开发 SOP 协作<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-sop/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">论文</a> · <a href="examples/metagpt-sop/draw.py">Python</a> · <a href="examples/metagpt-sop/figure.svg">SVG</a> · <a href="examples/metagpt-sop/figure.pdf">PDF</a> · <a href="assets/ref/metagpt-sop.webp">原图</a> · <a href="assets/metagpt-sop.webp">代码生成</a></sub></p>
 
 <a id="pair-metagpt-roles"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/metagpt-roles.webp"><img src="assets/thumb/ref/metagpt-roles.webp" loading="lazy" width="100%" alt="MetaGPT · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/metagpt-roles.webp"><img src="assets/thumb/metagpt-roles.webp" loading="lazy" width="100%" alt="MetaGPT · 图 3 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/metagpt-roles/">MetaGPT · 图 3</a></strong> · 2048 游戏运行中各角色的输出<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-roles/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">论文</a> · <a href="examples/metagpt-roles/draw.py">Python</a> · <a href="examples/metagpt-roles/figure.svg">SVG</a> · <a href="examples/metagpt-roles/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/metagpt-roles/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/metagpt-roles-zh-stacked.webp"><img src="assets/pairs/metagpt-roles-zh.webp" width="100%" alt="MetaGPT · 图 3 — 论文原图 / MetaGPT · 图 3 — 代码生成"></picture></a><br><strong><a href="examples/metagpt-roles/">MetaGPT · 图 3</a></strong> · 2048 游戏运行中各角色的输出<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/metagpt-roles/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2308.00352">论文</a> · <a href="examples/metagpt-roles/draw.py">Python</a> · <a href="examples/metagpt-roles/figure.svg">SVG</a> · <a href="examples/metagpt-roles/figure.pdf">PDF</a> · <a href="assets/ref/metagpt-roles.webp">原图</a> · <a href="assets/metagpt-roles.webp">代码生成</a></sub></p>
 
 <a id="pair-swe-agent"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/swe-agent.webp"><img src="assets/thumb/ref/swe-agent.webp" loading="lazy" width="100%" alt="SWE-agent · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/swe-agent.png"><img src="assets/thumb/rebuilt/swe-agent.webp" loading="lazy" width="100%" alt="SWE-agent · 图 1 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · 图 1</a></strong> · LM 智能体与计算机之间的智能体-计算机接口<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">论文</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/swe-agent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/swe-agent-zh-stacked.webp"><img src="assets/pairs/swe-agent-zh.webp" width="100%" alt="SWE-agent · 图 1 — 论文原图 / SWE-agent · 图 1 — 分层复刻"></picture></a><br><strong><a href="examples/swe-agent/">SWE-agent · 图 1</a></strong> · LM 智能体与计算机之间的智能体-计算机接口<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">论文</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">独立模板</a> · <a href="assets/ref/swe-agent.webp">原图</a> · <a href="assets/rebuilt/swe-agent.png">分层复刻</a></sub></p>
 
 <a id="pair-deepagent"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/deepagent.webp"><img src="assets/thumb/ref/deepagent.webp" loading="lazy" width="100%" alt="DeepAgent · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/deepagent.png"><img src="assets/thumb/rebuilt/deepagent.webp" loading="lazy" width="100%" alt="DeepAgent · 图 3 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · 图 3</a></strong> · 含记忆折叠与 ToolPO 训练的框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">论文</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/deepagent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/deepagent-zh-stacked.webp"><img src="assets/pairs/deepagent-zh.webp" width="100%" alt="DeepAgent · 图 3 — 论文原图 / DeepAgent · 图 3 — 分层复刻"></picture></a><br><strong><a href="examples/deepagent/">DeepAgent · 图 3</a></strong> · 含记忆折叠与 ToolPO 训练的框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">论文</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">独立模板</a> · <a href="assets/ref/deepagent.webp">原图</a> · <a href="assets/rebuilt/deepagent.png">分层复刻</a></sub></p>
 
 <a id="pair-internagent"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/internagent.webp"><img src="assets/thumb/ref/internagent.webp" loading="lazy" width="100%" alt="InternAgent · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/internagent.png"><img src="assets/thumb/rebuilt/internagent.webp" loading="lazy" width="100%" alt="InternAgent · 图 2 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · 图 2</a></strong> · 闭环科学家智能体的三项能力<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">论文</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/internagent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/internagent-zh-stacked.webp"><img src="assets/pairs/internagent-zh.webp" width="100%" alt="InternAgent · 图 2 — 论文原图 / InternAgent · 图 2 — 分层复刻"></picture></a><br><strong><a href="examples/internagent/">InternAgent · 图 2</a></strong> · 闭环科学家智能体的三项能力<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">论文</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">独立模板</a> · <a href="assets/ref/internagent.webp">原图</a> · <a href="assets/rebuilt/internagent.png">分层复刻</a></sub></p>
 
 <a id="pair-internagent-1.5"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/internagent-1.5.webp"><img src="assets/thumb/ref/internagent-1.5.webp" loading="lazy" width="100%" alt="InternAgent-1.5 · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/internagent-1.5.png"><img src="assets/thumb/rebuilt/internagent-1.5.webp" loading="lazy" width="100%" alt="InternAgent-1.5 · 图 3 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · 图 3</a></strong> · 生成、验证与演化三个子系统<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">论文</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/internagent-1.5/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/internagent-1.5-zh-stacked.webp"><img src="assets/pairs/internagent-1.5-zh.webp" width="100%" alt="InternAgent-1.5 · 图 3 — 论文原图 / InternAgent-1.5 · 图 3 — 分层复刻"></picture></a><br><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · 图 3</a></strong> · 生成、验证与演化三个子系统<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">论文</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">独立模板</a> · <a href="assets/ref/internagent-1.5.webp">原图</a> · <a href="assets/rebuilt/internagent-1.5.png">分层复刻</a></sub></p>
 
 <a id="pair-isc-framework"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/thumb/ref/isc-framework.webp" loading="lazy" width="100%" alt="ISC · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-framework.png"><img src="assets/thumb/rebuilt/isc-framework.webp" loading="lazy" width="100%" alt="isc-framework · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · 图 2</a></strong> · 智能体工作区<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-framework/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/isc-framework/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/isc-framework-zh-stacked.webp"><img src="assets/pairs/isc-framework-zh.webp" width="100%" alt="ISC · 图 2 — 论文原图 / isc-framework · 分层复刻"></picture></a><br><strong><a href="examples/isc-framework/">ISC · 图 2</a></strong> · 智能体工作区<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-framework/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">独立模板</a> · <a href="assets/ref/isc-framework.webp">原图</a> · <a href="assets/rebuilt/isc-framework.png">分层复刻</a></sub></p>
 
 <a id="pair-isc-agents"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/thumb/ref/isc-agents.webp" loading="lazy" width="100%" alt="ISC · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-agents.png"><img src="assets/thumb/rebuilt/isc-agents.webp" loading="lazy" width="100%" alt="isc-agents · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · 图 1</a></strong> · 对话与自主编辑<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/isc-agents/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/isc-agents-zh-stacked.webp"><img src="assets/pairs/isc-agents-zh.webp" width="100%" alt="ISC · 图 1 — 论文原图 / isc-agents · 分层复刻"></picture></a><br><strong><a href="examples/isc-agents/">ISC · 图 1</a></strong> · 对话与自主编辑<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">独立模板</a> · <a href="assets/ref/isc-agents.webp">原图</a> · <a href="assets/rebuilt/isc-agents.png">分层复刻</a></sub></p>
 
 <a id="pair-agentoccam"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/thumb/ref/agentoccam.webp" loading="lazy" width="100%" alt="AgentOccam · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/agentoccam.png"><img src="assets/thumb/rebuilt/agentoccam.webp" loading="lazy" width="100%" alt="agentoccam · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · 图 1</a></strong> · 动作与观察空间对齐<br><sub><a href="https://arxiv.org/abs/2410.13825">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/agentoccam/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/agentoccam-zh-stacked.webp"><img src="assets/pairs/agentoccam-zh.webp" width="100%" alt="AgentOccam · 图 1 — 论文原图 / agentoccam · 分层复刻"></picture></a><br><strong><a href="examples/agentoccam/">AgentOccam · 图 1</a></strong> · 动作与观察空间对齐<br><sub><a href="https://arxiv.org/abs/2410.13825">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">独立模板</a> · <a href="assets/ref/agentoccam.webp">原图</a> · <a href="assets/rebuilt/agentoccam.png">分层复刻</a></sub></p>
 
 <a id="pair-cua-lite"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/thumb/ref/cua-lite.webp" loading="lazy" width="100%" alt="CUA-Lite · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/cua-lite.png"><img src="assets/thumb/rebuilt/cua-lite.webp" loading="lazy" width="100%" alt="cua-lite · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · 图 1</a></strong> · 环境交互轨迹<br><sub><a href="https://arxiv.org/abs/2610.26071v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/cua-lite/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/cua-lite-zh-stacked.webp"><img src="assets/pairs/cua-lite-zh.webp" width="100%" alt="CUA-Lite · 图 1 — 论文原图 / cua-lite · 分层复刻"></picture></a><br><strong><a href="examples/cua-lite/">CUA-Lite · 图 1</a></strong> · 环境交互轨迹<br><sub><a href="https://arxiv.org/abs/2610.26071v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cua-lite/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">独立模板</a> · <a href="assets/ref/cua-lite.webp">原图</a> · <a href="assets/rebuilt/cua-lite.png">分层复刻</a></sub></p>
 
 ### 基准与数据流程
 
 <a id="pair-multitrust"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/multitrust.webp"><img src="assets/thumb/ref/multitrust.webp" loading="lazy" width="100%" alt="MultiTrust · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/multitrust.png"><img src="assets/thumb/rebuilt/multitrust.webp" loading="lazy" width="100%" alt="MultiTrust · 图 1 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · 图 1</a></strong> · MultiTrust 基准的整体框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">论文</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/multitrust/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/multitrust-zh-stacked.webp"><img src="assets/pairs/multitrust-zh.webp" width="100%" alt="MultiTrust · 图 1 — 论文原图 / MultiTrust · 图 1 — 分层复刻"></picture></a><br><strong><a href="examples/multitrust/">MultiTrust · 图 1</a></strong> · MultiTrust 基准的整体框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">论文</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">独立模板</a> · <a href="assets/ref/multitrust.webp">原图</a> · <a href="assets/rebuilt/multitrust.png">分层复刻</a></sub></p>
 
 <a id="pair-medmemorybench"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/medmemorybench.webp"><img src="assets/thumb/ref/medmemorybench.webp" loading="lazy" width="100%" alt="MedMemoryBench · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/medmemorybench.png"><img src="assets/thumb/rebuilt/medmemorybench.webp" loading="lazy" width="100%" alt="MedMemoryBench · 图 3 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · 图 3</a></strong> · 四阶段数据构建流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">论文</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/medmemorybench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/medmemorybench-zh-stacked.webp"><img src="assets/pairs/medmemorybench-zh.webp" width="100%" alt="MedMemoryBench · 图 3 — 论文原图 / MedMemoryBench · 图 3 — 分层复刻"></picture></a><br><strong><a href="examples/medmemorybench/">MedMemoryBench · 图 3</a></strong> · 四阶段数据构建流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">论文</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">独立模板</a> · <a href="assets/ref/medmemorybench.webp">原图</a> · <a href="assets/rebuilt/medmemorybench.png">分层复刻</a></sub></p>
 
 <a id="pair-stegomemory"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/stegomemory.webp"><img src="assets/thumb/ref/stegomemory.webp" loading="lazy" width="100%" alt="StegoMemory · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/stegomemory.png"><img src="assets/thumb/rebuilt/stegomemory.webp" loading="lazy" width="100%" alt="StegoMemory · 图 3 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · 图 3</a></strong> · 针对智能体记忆的攻击与基准<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">论文</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/stegomemory/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/stegomemory-zh-stacked.webp"><img src="assets/pairs/stegomemory-zh.webp" width="100%" alt="StegoMemory · 图 3 — 论文原图 / StegoMemory · 图 3 — 分层复刻"></picture></a><br><strong><a href="examples/stegomemory/">StegoMemory · 图 3</a></strong> · 针对智能体记忆的攻击与基准<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">论文</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">独立模板</a> · <a href="assets/ref/stegomemory.webp">原图</a> · <a href="assets/rebuilt/stegomemory.png">分层复刻</a></sub></p>
 
 <a id="pair-litmus"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/thumb/ref/litmus.webp" loading="lazy" width="100%" alt="LITMUS · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/litmus.png"><img src="assets/thumb/rebuilt/litmus.webp" loading="lazy" width="100%" alt="litmus · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · 图 2</a></strong> · 数据集结构<br><sub><a href="https://arxiv.org/abs/2605.10779">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/litmus/draw.py">Python</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/litmus/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/litmus-zh-stacked.webp"><img src="assets/pairs/litmus-zh.webp" width="100%" alt="LITMUS · 图 2 — 论文原图 / litmus · 分层复刻"></picture></a><br><strong><a href="examples/litmus/">LITMUS · 图 2</a></strong> · 数据集结构<br><sub><a href="https://arxiv.org/abs/2605.10779">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/litmus/draw.py">Python</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">独立模板</a> · <a href="assets/ref/litmus.webp">原图</a> · <a href="assets/rebuilt/litmus.png">分层复刻</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></p>
 
 <a id="pair-safepro-stages"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/thumb/ref/safepro-stages.webp" loading="lazy" width="100%" alt="SAFE-PRO · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/safepro-stages.webp"><img src="assets/thumb/safepro-stages.webp" loading="lazy" width="100%" alt="SAFE-PRO · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · 图 2</a></strong> · 六阶段流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/safepro-stages/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/safepro-stages-zh-stacked.webp"><img src="assets/pairs/safepro-stages-zh.webp" width="100%" alt="SAFE-PRO · 图 2 — 论文原图 / SAFE-PRO · 图 2 — 代码生成"></picture></a><br><strong><a href="examples/safepro-stages/">SAFE-PRO · 图 2</a></strong> · 六阶段流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a> · <a href="assets/ref/safepro-stages.webp">原图</a> · <a href="assets/safepro-stages.webp">代码生成</a></sub></p>
 
 ### 表格
 
 <a id="pair-vsi-bench"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/vsi-bench.webp"><img src="assets/thumb/ref/vsi-bench.webp" loading="lazy" width="100%" alt="VSI-Bench · 表 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/vsi-bench.png"><img src="assets/thumb/rebuilt/vsi-bench.webp" loading="lazy" width="100%" alt="VSI-Bench · 表 1 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · 表 1</a></strong> · 评测结果与雷达图<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">论文</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/vsi-bench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/vsi-bench-zh-stacked.webp"><img src="assets/pairs/vsi-bench-zh.webp" width="100%" alt="VSI-Bench · 表 1 — 论文原图 / VSI-Bench · 表 1 — 分层复刻"></picture></a><br><strong><a href="examples/vsi-bench/">VSI-Bench · 表 1</a></strong> · 评测结果与雷达图<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">论文</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">独立模板</a> · <a href="assets/ref/vsi-bench.webp">原图</a> · <a href="assets/rebuilt/vsi-bench.png">分层复刻</a></sub></p>
 
 <a id="pair-supergpqa"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/supergpqa.webp"><img src="assets/thumb/ref/supergpqa.webp" loading="lazy" width="100%" alt="SuperGPQA · 表 14 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/supergpqa.png"><img src="assets/thumb/rebuilt/supergpqa.webp" loading="lazy" width="100%" alt="SuperGPQA · 表 14 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · 表 14</a></strong> · 各子领域前五名模型<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">论文</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/supergpqa/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/supergpqa-zh-stacked.webp"><img src="assets/pairs/supergpqa-zh.webp" width="100%" alt="SuperGPQA · 表 14 — 论文原图 / SuperGPQA · 表 14 — 分层复刻"></picture></a><br><strong><a href="examples/supergpqa/">SuperGPQA · 表 14</a></strong> · 各子领域前五名模型<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">论文</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">独立模板</a> · <a href="assets/ref/supergpqa.webp">原图</a> · <a href="assets/rebuilt/supergpqa.png">分层复刻</a></sub></p>
 
 ### 多面板科学图
 
 <a id="pair-scamper"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/scamper.webp"><img src="assets/thumb/ref/scamper.webp" loading="lazy" width="100%" alt="SCAMPER · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/scamper.png"><img src="assets/thumb/rebuilt/scamper.webp" loading="lazy" width="100%" alt="SCAMPER · 图 1 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · 图 1</a></strong> · 四个训练阶段<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">论文</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/scamper/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/scamper-zh-stacked.webp"><img src="assets/pairs/scamper-zh.webp" width="100%" alt="SCAMPER · 图 1 — 论文原图 / SCAMPER · 图 1 — 分层复刻"></picture></a><br><strong><a href="examples/scamper/">SCAMPER · 图 1</a></strong> · 四个训练阶段<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">论文</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">独立模板</a> · <a href="assets/ref/scamper.webp">原图</a> · <a href="assets/rebuilt/scamper.png">分层复刻</a></sub></p>
 
 <a id="pair-matinvent"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/matinvent.webp"><img src="assets/thumb/ref/matinvent.webp" loading="lazy" width="100%" alt="MatInvent · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/matinvent.png"><img src="assets/thumb/rebuilt/matinvent.webp" loading="lazy" width="100%" alt="MatInvent · 图 4 — 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · 图 4</a></strong> · 磁体设计：目标分布、优化进程与示例结构<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">论文</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/matinvent/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/matinvent-zh-stacked.webp"><img src="assets/pairs/matinvent-zh.webp" width="100%" alt="MatInvent · 图 4 — 论文原图 / MatInvent · 图 4 — 分层复刻"></picture></a><br><strong><a href="examples/matinvent/">MatInvent · 图 4</a></strong> · 磁体设计：目标分布、优化进程与示例结构<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">论文</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">独立模板</a> · <a href="assets/ref/matinvent.webp">原图</a> · <a href="assets/rebuilt/matinvent.png">分层复刻</a></sub></p>
 
 <a id="pair-cell-synergy"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cell-synergy.webp"><img src="assets/thumb/ref/cell-synergy.webp" loading="lazy" width="100%" alt="Cell synergy · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/cell-synergy.png"><img src="assets/thumb/rebuilt/cell-synergy.webp" loading="lazy" width="100%" alt="cell-synergy · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cell-synergy/">Cell synergy · 图 1</a></strong> · CFM 中的融合：流程、下游任务与信息分解<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cell-synergy/draw.py">Python</a> · <a href="assets/rebuilt/cell-synergy.png">PNG</a> · <a href="examples/cell-synergy/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/cell-synergy/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/cell-synergy-zh-stacked.webp"><img src="assets/pairs/cell-synergy-zh.webp" width="100%" alt="Cell synergy · 图 1 — 论文原图 / cell-synergy · 分层复刻"></picture></a><br><strong><a href="examples/cell-synergy/">Cell synergy · 图 1</a></strong> · CFM 中的融合：流程、下游任务与信息分解<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/cell-synergy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/cell-synergy/draw.py">Python</a> · <a href="assets/rebuilt/cell-synergy.png">PNG</a> · <a href="examples/cell-synergy/#standalone-template">独立模板</a> · <a href="assets/ref/cell-synergy.webp">原图</a> · <a href="assets/rebuilt/cell-synergy.png">分层复刻</a></sub></p>
 
 <a id="pair-textgrad"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/thumb/ref/textgrad.webp" loading="lazy" width="100%" alt="TextGrad · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/textgrad.webp"><img src="assets/thumb/textgrad.webp" loading="lazy" width="100%" alt="TextGrad · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · 图 1</a></strong> · 语言梯度<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s41586-025-08661-4">论文</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/textgrad/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/textgrad-zh-stacked.webp"><img src="assets/pairs/textgrad-zh.webp" width="100%" alt="TextGrad · 图 1 — 论文原图 / TextGrad · 图 1 — 代码生成"></picture></a><br><strong><a href="examples/textgrad/">TextGrad · 图 1</a></strong> · 语言梯度<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s41586-025-08661-4">论文</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a> · <a href="assets/ref/textgrad.webp">原图</a> · <a href="assets/textgrad.webp">代码生成</a></sub></p>
 
 <a id="pair-flow-grpo"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/thumb/ref/flow-grpo.webp" loading="lazy" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/flow-grpo.png"><img src="assets/thumb/rebuilt/flow-grpo.webp" loading="lazy" width="100%" alt="flow-grpo · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · 图 4</a></strong> · 分组轨迹与反馈<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/flow-grpo/draw.py">Python</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/flow-grpo/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/flow-grpo-zh-stacked.webp"><img src="assets/pairs/flow-grpo-zh.webp" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 论文原图 / flow-grpo · 分层复刻"></picture></a><br><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · 图 4</a></strong> · 分组轨迹与反馈<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/flow-grpo/draw.py">Python</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">独立模板</a> · <a href="assets/ref/flow-grpo.webp">原图</a> · <a href="assets/rebuilt/flow-grpo.png">分层复刻</a></sub></p>
 
 <a id="pair-safepro-loops"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/thumb/ref/safepro-loops.webp" loading="lazy" width="100%" alt="SAFE-PRO · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/safepro-loops.webp"><img src="assets/thumb/safepro-loops.webp" loading="lazy" width="100%" alt="SAFE-PRO · 图 4 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · 图 4</a></strong> · 双层反馈<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/safepro-loops/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/safepro-loops-zh-stacked.webp"><img src="assets/pairs/safepro-loops-zh.webp" width="100%" alt="SAFE-PRO · 图 4 — 论文原图 / SAFE-PRO · 图 4 — 代码生成"></picture></a><br><strong><a href="examples/safepro-loops/">SAFE-PRO · 图 4</a></strong> · 双层反馈<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a> · <a href="assets/ref/safepro-loops.webp">原图</a> · <a href="assets/safepro-loops.webp">代码生成</a></sub></p>
 
 <a id="gallery"></a>
 
@@ -485,30 +322,16 @@ uv run draw.py
 
 <a id="pair-browsergym"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/browsergym.webp"><img src="assets/thumb/ref/browsergym.webp" loading="lazy" width="100%" alt="BrowserGym · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/browsergym.png"><img src="assets/thumb/rebuilt/browsergym.webp" loading="lazy" width="100%" alt="browsergym · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/browsergym/">BrowserGym · 图 1</a></strong> · 浏览器嵌套架构<br><sub><a href="https://arxiv.org/abs/2412.05467">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsergym/draw.py">Python</a> · <a href="assets/rebuilt/browsergym.png">PNG</a> · <a href="examples/browsergym/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/browsergym.svg" alt="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" title="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/browsergym/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/browsergym-zh-stacked.webp"><img src="assets/pairs/browsergym-zh.webp" width="100%" alt="BrowserGym · 图 1 — 论文原图 / browsergym · 分层复刻"></picture></a><br><strong><a href="examples/browsergym/">BrowserGym · 图 1</a></strong> · 浏览器嵌套架构<br><sub><a href="https://arxiv.org/abs/2412.05467">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsergym/draw.py">Python</a> · <a href="assets/rebuilt/browsergym.png">PNG</a> · <a href="examples/browsergym/#standalone-template">独立模板</a> · <a href="assets/ref/browsergym.webp">原图</a> · <a href="assets/rebuilt/browsergym.png">分层复刻</a></sub><br><img src="assets/rebuilt/browsergym.svg" alt="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" title="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" width="134"></p>
 
 <a id="pair-pace"></a>
 
-<p align="center"><a href="assets/pace.webp"><img src="assets/thumb/pace.webp" loading="lazy" width="78%" alt="PACE · 独立模板"></a></p>
+<p align="center"><a href="assets/pace.webp"><img src="assets/thumb/pace.webp" width="78%" alt="PACE · 独立模板"></a></p>
 <p align="center"><strong><a href="examples/pace/">PACE</a></strong> · 三段式模型编辑流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pace/draw.py">Python</a> · <a href="examples/pace/figure.svg">SVG</a> · <a href="examples/pace/figure.pdf">PDF</a></sub></p>
 
 <a id="pair-agentflow"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentflow.webp"><img src="assets/thumb/ref/agentflow.webp" loading="lazy" width="100%" alt="AgentFlow · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/agentflow.png"><img src="assets/thumb/rebuilt/agentflow.webp" loading="lazy" width="100%" alt="agentflow · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentflow/">AgentFlow · 图 2</a></strong> · 多轮交互<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentflow/draw.py">Python</a> · <a href="assets/rebuilt/agentflow.png">PNG</a> · <a href="examples/agentflow/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/agentflow/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/agentflow-zh-stacked.webp"><img src="assets/pairs/agentflow-zh.webp" width="100%" alt="AgentFlow · 图 2 — 论文原图 / agentflow · 分层复刻"></picture></a><br><strong><a href="examples/agentflow/">AgentFlow · 图 2</a></strong> · 多轮交互<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentflow/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/agentflow/draw.py">Python</a> · <a href="assets/rebuilt/agentflow.png">PNG</a> · <a href="examples/agentflow/#standalone-template">独立模板</a> · <a href="assets/ref/agentflow.webp">原图</a> · <a href="assets/rebuilt/agentflow.png">分层复刻</a></sub></p>
 
 同类模板 · [模态融合与信息分解](#pair-cell-synergy)
 
@@ -518,69 +341,27 @@ uv run draw.py
 
 <a id="pair-blenderworld"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/blenderworld.webp"><img src="assets/thumb/ref/blenderworld.webp" loading="lazy" width="100%" alt="BlenderWorld · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/blenderworld.png"><img src="assets/thumb/rebuilt/blenderworld.webp" loading="lazy" width="100%" alt="blenderworld · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/blenderworld/">BlenderWorld · 图 1</a></strong> · 设计任务旭日图<br><sub><a href="https://arxiv.org/abs/2610.23986">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/blenderworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/blenderworld/draw.py">Python</a> · <a href="assets/rebuilt/blenderworld.png">PNG</a> · <a href="examples/blenderworld/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/blenderworld/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/blenderworld-zh-stacked.webp"><img src="assets/pairs/blenderworld-zh.webp" width="100%" alt="BlenderWorld · 图 1 — 论文原图 / blenderworld · 分层复刻"></picture></a><br><strong><a href="examples/blenderworld/">BlenderWorld · 图 1</a></strong> · 设计任务旭日图<br><sub><a href="https://arxiv.org/abs/2610.23986">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/blenderworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/blenderworld/draw.py">Python</a> · <a href="assets/rebuilt/blenderworld.png">PNG</a> · <a href="examples/blenderworld/#standalone-template">独立模板</a> · <a href="assets/ref/blenderworld.webp">原图</a> · <a href="assets/rebuilt/blenderworld.png">分层复刻</a></sub></p>
 
 <a id="pair-airbench"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/airbench.webp"><img src="assets/thumb/ref/airbench.webp" loading="lazy" width="100%" alt="AIR-Bench · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/airbench.png"><img src="assets/thumb/rebuilt/airbench.webp" loading="lazy" width="100%" alt="airbench · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/airbench/">AIR-Bench · 图 1</a></strong> · 分层分类与覆盖对照<br><sub><a href="https://arxiv.org/abs/2407.17436">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/airbench/draw.py">Python</a> · <a href="assets/rebuilt/airbench.png">PNG</a> · <a href="examples/airbench/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/airbench.svg" alt="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" title="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/airbench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/airbench-zh-stacked.webp"><img src="assets/pairs/airbench-zh.webp" width="100%" alt="AIR-Bench · 图 1 — 论文原图 / airbench · 分层复刻"></picture></a><br><strong><a href="examples/airbench/">AIR-Bench · 图 1</a></strong> · 分层分类与覆盖对照<br><sub><a href="https://arxiv.org/abs/2407.17436">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/airbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/airbench/draw.py">Python</a> · <a href="assets/rebuilt/airbench.png">PNG</a> · <a href="examples/airbench/#standalone-template">独立模板</a> · <a href="assets/ref/airbench.webp">原图</a> · <a href="assets/rebuilt/airbench.png">分层复刻</a></sub><br><img src="assets/rebuilt/airbench.svg" alt="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" title="#6a6f82 #95a3b8 #f2aa84 #bbcce6 #f8d0bb" width="134"></p>
 
 <a id="pair-epireal"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/epireal.webp"><img src="assets/thumb/ref/epireal.webp" loading="lazy" width="100%" alt="EpiRealBench · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/epireal.png"><img src="assets/thumb/rebuilt/epireal.webp" loading="lazy" width="100%" alt="epireal · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/epireal/">EpiRealBench · 图 1</a></strong> · 媒介样例墙<br><sub><a href="https://arxiv.org/abs/2610.11112">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/epireal/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/epireal/draw.py">Python</a> · <a href="assets/rebuilt/epireal.png">PNG</a> · <a href="examples/epireal/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/epireal/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/epireal-zh-stacked.webp"><img src="assets/pairs/epireal-zh.webp" width="100%" alt="EpiRealBench · 图 1 — 论文原图 / epireal · 分层复刻"></picture></a><br><strong><a href="examples/epireal/">EpiRealBench · 图 1</a></strong> · 媒介样例墙<br><sub><a href="https://arxiv.org/abs/2610.11112">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/epireal/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/epireal/draw.py">Python</a> · <a href="assets/rebuilt/epireal.png">PNG</a> · <a href="examples/epireal/#standalone-template">独立模板</a> · <a href="assets/ref/epireal.webp">原图</a> · <a href="assets/rebuilt/epireal.png">分层复刻</a></sub></p>
 
 <a id="pair-browsesafe"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/browsesafe.webp"><img src="assets/thumb/ref/browsesafe.webp" loading="lazy" width="100%" alt="BrowseSafe++ · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/browsesafe.png"><img src="assets/thumb/rebuilt/browsesafe.webp" loading="lazy" width="100%" alt="browsesafe · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/browsesafe/">BrowseSafe++ · 图 1</a></strong> · 站点分区与四种页面视图<br><sub><a href="https://arxiv.org/abs/2610.17457">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsesafe/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsesafe/draw.py">Python</a> · <a href="assets/rebuilt/browsesafe.png">PNG</a> · <a href="examples/browsesafe/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/browsesafe/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/browsesafe-zh-stacked.webp"><img src="assets/pairs/browsesafe-zh.webp" width="100%" alt="BrowseSafe++ · 图 1 — 论文原图 / browsesafe · 分层复刻"></picture></a><br><strong><a href="examples/browsesafe/">BrowseSafe++ · 图 1</a></strong> · 站点分区与四种页面视图<br><sub><a href="https://arxiv.org/abs/2610.17457">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsesafe/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/browsesafe/draw.py">Python</a> · <a href="assets/rebuilt/browsesafe.png">PNG</a> · <a href="examples/browsesafe/#standalone-template">独立模板</a> · <a href="assets/ref/browsesafe.webp">原图</a> · <a href="assets/rebuilt/browsesafe.png">分层复刻</a></sub></p>
 
 <a id="pair-site-atlas"></a>
 
-<table>
-<tr><th width="50%">早期版本</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/site-atlas.webp"><img src="assets/thumb/ref/site-atlas.webp" loading="lazy" width="100%" alt="Website atlas — 早期版本"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/site-atlas.png"><img src="assets/thumb/rebuilt/site-atlas.webp" loading="lazy" width="100%" alt="site-atlas · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/site-atlas/">Website atlas</a></strong> · 网站图谱<br><sub><a href="https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas">早期源码</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/site-atlas/draw.py">Python</a> · <a href="assets/rebuilt/site-atlas.png">PNG</a> · <a href="examples/site-atlas/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/site-atlas/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/site-atlas-zh-stacked.webp"><img src="assets/pairs/site-atlas-zh.webp" width="100%" alt="Website atlas — 早期版本 / site-atlas · 分层复刻"></picture></a><br><strong><a href="examples/site-atlas/">Website atlas</a></strong> · 网站图谱<br><sub><a href="https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas">早期源码</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/site-atlas/draw.py">Python</a> · <a href="assets/rebuilt/site-atlas.png">PNG</a> · <a href="examples/site-atlas/#standalone-template">独立模板</a> · <a href="assets/ref/site-atlas.webp">原图</a> · <a href="assets/rebuilt/site-atlas.png">分层复刻</a></sub></p>
 
 <a id="pair-dtap"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/dtap.webp"><img src="assets/thumb/ref/dtap.webp" loading="lazy" width="100%" alt="DTAP · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/dtap.png"><img src="assets/thumb/rebuilt/dtap.webp" loading="lazy" width="100%" alt="dtap · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/dtap/">DTAP · 图 2</a></strong> · 环境与工具栏<br><sub><a href="https://arxiv.org/abs/2605.04808">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/dtap/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/dtap/draw.py">Python</a> · <a href="assets/rebuilt/dtap.png">PNG</a> · <a href="examples/dtap/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/dtap/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/dtap-zh-stacked.webp"><img src="assets/pairs/dtap-zh.webp" width="100%" alt="DTAP · 图 2 — 论文原图 / dtap · 分层复刻"></picture></a><br><strong><a href="examples/dtap/">DTAP · 图 2</a></strong> · 环境与工具栏<br><sub><a href="https://arxiv.org/abs/2605.04808">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/dtap/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/dtap/draw.py">Python</a> · <a href="assets/rebuilt/dtap.png">PNG</a> · <a href="examples/dtap/#standalone-template">独立模板</a> · <a href="assets/ref/dtap.webp">原图</a> · <a href="assets/rebuilt/dtap.png">分层复刻</a></sub></p>
 
 <a id="interfaces"></a>
 
@@ -588,47 +369,19 @@ uv run draw.py
 
 <a id="pair-osworld"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/osworld.webp"><img src="assets/thumb/ref/osworld.webp" loading="lazy" width="100%" alt="OSWorld · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/osworld.png"><img src="assets/thumb/rebuilt/osworld.webp" loading="lazy" width="100%" alt="osworld · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/osworld/">OSWorld · 图 1</a></strong> · 桌面操作轨迹<br><sub><a href="https://arxiv.org/abs/2404.07972">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/osworld/draw.py">Python</a> · <a href="assets/rebuilt/osworld.png">PNG</a> · <a href="examples/osworld/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/osworld/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/osworld-zh-stacked.webp"><img src="assets/pairs/osworld-zh.webp" width="100%" alt="OSWorld · 图 1 — 论文原图 / osworld · 分层复刻"></picture></a><br><strong><a href="examples/osworld/">OSWorld · 图 1</a></strong> · 桌面操作轨迹<br><sub><a href="https://arxiv.org/abs/2404.07972">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/osworld/draw.py">Python</a> · <a href="assets/rebuilt/osworld.png">PNG</a> · <a href="examples/osworld/#standalone-template">独立模板</a> · <a href="assets/ref/osworld.webp">原图</a> · <a href="assets/rebuilt/osworld.png">分层复刻</a></sub></p>
 
 <a id="pair-gui-agents"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/gui-agents.webp"><img src="assets/thumb/ref/gui-agents.webp" loading="lazy" width="100%" alt="GUI agent survey · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/gui-agents.png"><img src="assets/thumb/rebuilt/gui-agents.webp" loading="lazy" width="100%" alt="gui-agents · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/gui-agents/">GUI agent survey · 图 1</a></strong> · 跨应用文档工作流<br><sub><a href="https://arxiv.org/abs/2411.18279">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/gui-agents/draw.py">Python</a> · <a href="assets/rebuilt/gui-agents.png">PNG</a> · <a href="examples/gui-agents/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/gui-agents/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/gui-agents-zh-stacked.webp"><img src="assets/pairs/gui-agents-zh.webp" width="100%" alt="GUI agent survey · 图 1 — 论文原图 / gui-agents · 分层复刻"></picture></a><br><strong><a href="examples/gui-agents/">GUI agent survey · 图 1</a></strong> · 跨应用文档工作流<br><sub><a href="https://arxiv.org/abs/2411.18279">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/gui-agents/draw.py">Python</a> · <a href="assets/rebuilt/gui-agents.png">PNG</a> · <a href="examples/gui-agents/#standalone-template">独立模板</a> · <a href="assets/ref/gui-agents.webp">原图</a> · <a href="assets/rebuilt/gui-agents.png">分层复刻</a></sub></p>
 
 <a id="pair-reflexion"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/reflexion.webp"><img src="assets/thumb/ref/reflexion.webp" loading="lazy" width="100%" alt="Reflexion · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/reflexion.png"><img src="assets/thumb/rebuilt/reflexion.webp" loading="lazy" width="100%" alt="reflexion · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/reflexion/">Reflexion · 图 1</a></strong> · 三类任务的反思轨迹<br><sub><a href="https://arxiv.org/abs/2303.11366">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/reflexion/draw.py">Python</a> · <a href="assets/rebuilt/reflexion.png">PNG</a> · <a href="examples/reflexion/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/reflexion/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/reflexion-zh-stacked.webp"><img src="assets/pairs/reflexion-zh.webp" width="100%" alt="Reflexion · 图 1 — 论文原图 / reflexion · 分层复刻"></picture></a><br><strong><a href="examples/reflexion/">Reflexion · 图 1</a></strong> · 三类任务的反思轨迹<br><sub><a href="https://arxiv.org/abs/2303.11366">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/reflexion/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/reflexion/draw.py">Python</a> · <a href="assets/rebuilt/reflexion.png">PNG</a> · <a href="examples/reflexion/#standalone-template">独立模板</a> · <a href="assets/ref/reflexion.webp">原图</a> · <a href="assets/rebuilt/reflexion.png">分层复刻</a></sub></p>
 
 <a id="pair-swebench"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/swebench.webp"><img src="assets/thumb/ref/swebench.webp" loading="lazy" width="100%" alt="SWE-bench · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/swebench.png"><img src="assets/thumb/rebuilt/swebench.webp" loading="lazy" width="100%" alt="swebench · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swebench/">SWE-bench · 图 1</a></strong> · 问题、补丁与测试<br><sub><a href="https://arxiv.org/abs/2310.06770">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/swebench/draw.py">Python</a> · <a href="assets/rebuilt/swebench.png">PNG</a> · <a href="examples/swebench/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/swebench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/swebench-zh-stacked.webp"><img src="assets/pairs/swebench-zh.webp" width="100%" alt="SWE-bench · 图 1 — 论文原图 / swebench · 分层复刻"></picture></a><br><strong><a href="examples/swebench/">SWE-bench · 图 1</a></strong> · 问题、补丁与测试<br><sub><a href="https://arxiv.org/abs/2310.06770">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/swebench/draw.py">Python</a> · <a href="assets/rebuilt/swebench.png">PNG</a> · <a href="examples/swebench/#standalone-template">独立模板</a> · <a href="assets/ref/swebench.webp">原图</a> · <a href="assets/rebuilt/swebench.png">分层复刻</a></sub></p>
 
 <a id="training"></a>
 
@@ -636,58 +389,23 @@ uv run draw.py
 
 <a id="pair-pearl-tokens"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/pearl-tokens.webp"><img src="assets/thumb/ref/pearl-tokens.webp" loading="lazy" width="100%" alt="PEARL · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/pearl-tokens.png"><img src="assets/thumb/rebuilt/pearl-tokens.webp" loading="lazy" width="100%" alt="pearl-tokens · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/pearl-tokens/">PEARL · 图 2</a></strong> · 缓存前缀与采样序列<br><sub><a href="https://arxiv.org/abs/2611.05358v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-tokens/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-tokens/draw.py">Python</a> · <a href="assets/rebuilt/pearl-tokens.png">PNG</a> · <a href="examples/pearl-tokens/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/pearl-tokens.svg" alt="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" title="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/pearl-tokens/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/pearl-tokens-zh-stacked.webp"><img src="assets/pairs/pearl-tokens-zh.webp" width="100%" alt="PEARL · 图 2 — 论文原图 / pearl-tokens · 分层复刻"></picture></a><br><strong><a href="examples/pearl-tokens/">PEARL · 图 2</a></strong> · 缓存前缀与采样序列<br><sub><a href="https://arxiv.org/abs/2611.05358v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-tokens/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-tokens/draw.py">Python</a> · <a href="assets/rebuilt/pearl-tokens.png">PNG</a> · <a href="examples/pearl-tokens/#standalone-template">独立模板</a> · <a href="assets/ref/pearl-tokens.webp">原图</a> · <a href="assets/rebuilt/pearl-tokens.png">分层复刻</a></sub><br><img src="assets/rebuilt/pearl-tokens.svg" alt="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" title="#b4523f #6b727f #4c7ad8 #e4816d #9fb7ea" width="134"></p>
 
 <a id="pair-pearl-overview"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/pearl-overview.webp"><img src="assets/thumb/ref/pearl-overview.webp" loading="lazy" width="100%" alt="PEARL · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/pearl-overview.png"><img src="assets/thumb/rebuilt/pearl-overview.webp" loading="lazy" width="100%" alt="pearl-overview · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/pearl-overview/">PEARL · 图 1</a></strong> · 行为、干预与评测<br><sub><a href="https://arxiv.org/abs/2611.05358v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-overview/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-overview/draw.py">Python</a> · <a href="assets/rebuilt/pearl-overview.png">PNG</a> · <a href="examples/pearl-overview/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/pearl-overview/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/pearl-overview-zh-stacked.webp"><img src="assets/pairs/pearl-overview-zh.webp" width="100%" alt="PEARL · 图 1 — 论文原图 / pearl-overview · 分层复刻"></picture></a><br><strong><a href="examples/pearl-overview/">PEARL · 图 1</a></strong> · 行为、干预与评测<br><sub><a href="https://arxiv.org/abs/2611.05358v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-overview/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/pearl-overview/draw.py">Python</a> · <a href="assets/rebuilt/pearl-overview.png">PNG</a> · <a href="examples/pearl-overview/#standalone-template">独立模板</a> · <a href="assets/ref/pearl-overview.webp">原图</a> · <a href="assets/rebuilt/pearl-overview.png">分层复刻</a></sub></p>
 
 <a id="pair-energy"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/energy.webp"><img src="assets/thumb/ref/energy.webp" loading="lazy" width="100%" alt="Shaping Useful Noise · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/energy.png"><img src="assets/thumb/rebuilt/energy.webp" loading="lazy" width="100%" alt="energy · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/energy/">Shaping Useful Noise · 图 1</a></strong> · 分布与等高线对照<br><sub><a href="https://arxiv.org/abs/2611.11962v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/energy/draw.py">Python</a> · <a href="assets/rebuilt/energy.png">PNG</a> · <a href="examples/energy/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/energy/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/energy-zh-stacked.webp"><img src="assets/pairs/energy-zh.webp" width="100%" alt="Shaping Useful Noise · 图 1 — 论文原图 / energy · 分层复刻"></picture></a><br><strong><a href="examples/energy/">Shaping Useful Noise · 图 1</a></strong> · 分布与等高线对照<br><sub><a href="https://arxiv.org/abs/2611.11962v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/energy/draw.py">Python</a> · <a href="assets/rebuilt/energy.png">PNG</a> · <a href="examples/energy/#standalone-template">独立模板</a> · <a href="assets/ref/energy.webp">原图</a> · <a href="assets/rebuilt/energy.png">分层复刻</a></sub></p>
 
 <a id="pair-refuse"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/refuse.webp"><img src="assets/thumb/ref/refuse.webp" loading="lazy" width="100%" alt="ReFuse · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/refuse.png"><img src="assets/thumb/rebuilt/refuse.webp" loading="lazy" width="100%" alt="refuse · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/refuse/">ReFuse · 图 1</a></strong> · 双路特征与决策阈值<br><sub><a href="https://arxiv.org/abs/2611.10258v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/refuse/draw.py">Python</a> · <a href="assets/rebuilt/refuse.png">PNG</a> · <a href="examples/refuse/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/refuse/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/refuse-zh-stacked.webp"><img src="assets/pairs/refuse-zh.webp" width="100%" alt="ReFuse · 图 1 — 论文原图 / refuse · 分层复刻"></picture></a><br><strong><a href="examples/refuse/">ReFuse · 图 1</a></strong> · 双路特征与决策阈值<br><sub><a href="https://arxiv.org/abs/2611.10258v1">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/refuse/draw.py">Python</a> · <a href="assets/rebuilt/refuse.png">PNG</a> · <a href="examples/refuse/#standalone-template">独立模板</a> · <a href="assets/ref/refuse.webp">原图</a> · <a href="assets/rebuilt/refuse.png">分层复刻</a></sub></p>
 
 <a id="pair-deception"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/deception.webp"><img src="assets/thumb/ref/deception.webp" loading="lazy" width="100%" alt="DeceptionBench · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/deception.png"><img src="assets/thumb/rebuilt/deception.webp" loading="lazy" width="100%" alt="deception · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deception/">DeceptionBench · 图 1</a></strong> · 双轴分级金字塔<br><sub><a href="https://arxiv.org/abs/2510.15501v2">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/deception/draw.py">Python</a> · <a href="assets/rebuilt/deception.png">PNG</a> · <a href="examples/deception/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/deception/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/deception-zh-stacked.webp"><img src="assets/pairs/deception-zh.webp" width="100%" alt="DeceptionBench · 图 1 — 论文原图 / deception · 分层复刻"></picture></a><br><strong><a href="examples/deception/">DeceptionBench · 图 1</a></strong> · 双轴分级金字塔<br><sub><a href="https://arxiv.org/abs/2510.15501v2">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/deception/draw.py">Python</a> · <a href="assets/rebuilt/deception.png">PNG</a> · <a href="examples/deception/#standalone-template">独立模板</a> · <a href="assets/ref/deception.webp">原图</a> · <a href="assets/rebuilt/deception.png">分层复刻</a></sub></p>
 
 <a id="datasets"></a>
 
@@ -695,47 +413,19 @@ uv run draw.py
 
 <a id="pair-mmjailbench"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/mmjailbench.webp"><img src="assets/thumb/ref/mmjailbench.webp" loading="lazy" width="100%" alt="MMJailBench · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/mmjailbench.webp"><img src="assets/thumb/mmjailbench.webp" loading="lazy" width="100%" alt="MMJailBench · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/mmjailbench/">MMJailBench · 图 2</a></strong> · 基准构建与评测<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2608.25490">论文</a> · <a href="examples/mmjailbench/draw.py">Python</a> · <a href="examples/mmjailbench/figure.svg">SVG</a> · <a href="examples/mmjailbench/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/mmjailbench/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/mmjailbench-zh-stacked.webp"><img src="assets/pairs/mmjailbench-zh.webp" width="100%" alt="MMJailBench · 图 2 — 论文原图 / MMJailBench · 图 2 — 代码生成"></picture></a><br><strong><a href="examples/mmjailbench/">MMJailBench · 图 2</a></strong> · 基准构建与评测<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2608.25490">论文</a> · <a href="examples/mmjailbench/draw.py">Python</a> · <a href="examples/mmjailbench/figure.svg">SVG</a> · <a href="examples/mmjailbench/figure.pdf">PDF</a> · <a href="assets/ref/mmjailbench.webp">原图</a> · <a href="assets/mmjailbench.webp">代码生成</a></sub></p>
 
 <a id="pair-obligation"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/obligation.webp"><img src="assets/thumb/ref/obligation.webp" loading="lazy" width="100%" alt="ObligationBench · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/obligation.png"><img src="assets/thumb/rebuilt/obligation.webp" loading="lazy" width="100%" alt="obligation · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/obligation/">ObligationBench · 图 4</a></strong> · 并行人工复核<br><sub><a href="https://arxiv.org/abs/2610.11773">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/obligation/draw.py">Python</a> · <a href="assets/rebuilt/obligation.png">PNG</a> · <a href="examples/obligation/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/obligation/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/obligation-zh-stacked.webp"><img src="assets/pairs/obligation-zh.webp" width="100%" alt="ObligationBench · 图 4 — 论文原图 / obligation · 分层复刻"></picture></a><br><strong><a href="examples/obligation/">ObligationBench · 图 4</a></strong> · 并行人工复核<br><sub><a href="https://arxiv.org/abs/2610.11773">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/obligation/draw.py">Python</a> · <a href="assets/rebuilt/obligation.png">PNG</a> · <a href="examples/obligation/#standalone-template">独立模板</a> · <a href="assets/ref/obligation.webp">原图</a> · <a href="assets/rebuilt/obligation.png">分层复刻</a></sub></p>
 
 <a id="pair-wildteaming"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/wildteaming.webp"><img src="assets/thumb/ref/wildteaming.webp" loading="lazy" width="100%" alt="WildTeaming · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/wildteaming.png"><img src="assets/thumb/rebuilt/wildteaming.webp" loading="lazy" width="100%" alt="wildteaming · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/wildteaming/">WildTeaming · 图 1</a></strong> · 挖掘与组合的双栏布局<br><sub><a href="https://arxiv.org/abs/2406.18510">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/wildteaming/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/wildteaming/draw.py">Python</a> · <a href="assets/rebuilt/wildteaming.png">PNG</a> · <a href="examples/wildteaming/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/wildteaming/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/wildteaming-zh-stacked.webp"><img src="assets/pairs/wildteaming-zh.webp" width="100%" alt="WildTeaming · 图 1 — 论文原图 / wildteaming · 分层复刻"></picture></a><br><strong><a href="examples/wildteaming/">WildTeaming · 图 1</a></strong> · 挖掘与组合的双栏布局<br><sub><a href="https://arxiv.org/abs/2406.18510">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/wildteaming/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/wildteaming/draw.py">Python</a> · <a href="assets/rebuilt/wildteaming.png">PNG</a> · <a href="examples/wildteaming/#standalone-template">独立模板</a> · <a href="assets/ref/wildteaming.webp">原图</a> · <a href="assets/rebuilt/wildteaming.png">分层复刻</a></sub></p>
 
 <a id="pair-asb"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/asb.webp"><img src="assets/thumb/ref/asb.webp" loading="lazy" width="100%" alt="ASB · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/asb.png"><img src="assets/thumb/rebuilt/asb.webp" loading="lazy" width="100%" alt="asb · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/asb/">ASB · 图 3</a></strong> · 四种智能体配置对照<br><sub><a href="https://arxiv.org/abs/2410.02644">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/asb/draw.py">Python</a> · <a href="assets/rebuilt/asb.png">PNG</a> · <a href="examples/asb/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/asb/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/asb-zh-stacked.webp"><img src="assets/pairs/asb-zh.webp" width="100%" alt="ASB · 图 3 — 论文原图 / asb · 分层复刻"></picture></a><br><strong><a href="examples/asb/">ASB · 图 3</a></strong> · 四种智能体配置对照<br><sub><a href="https://arxiv.org/abs/2410.02644">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/asb/draw.py">Python</a> · <a href="assets/rebuilt/asb.png">PNG</a> · <a href="examples/asb/#standalone-template">独立模板</a> · <a href="assets/ref/asb.webp">原图</a> · <a href="assets/rebuilt/asb.png">分层复刻</a></sub></p>
 
 <a id="feedback"></a>
 
@@ -743,47 +433,19 @@ uv run draw.py
 
 <a id="pair-gmai"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/gmai.webp"><img src="assets/thumb/ref/gmai.webp" loading="lazy" width="100%" alt="GMAI-MMBench · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/gmai.webp"><img src="assets/thumb/gmai.webp" loading="lazy" width="100%" alt="GMAI-MMBench · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/gmai/">GMAI-MMBench · 图 2</a></strong> · 人体轮廓标注<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2408.03361">论文</a> · <a href="examples/gmai/draw.py">Python</a> · <a href="examples/gmai/figure.svg">SVG</a> · <a href="examples/gmai/figure.pdf">PDF</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/gmai/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/gmai-zh-stacked.webp"><img src="assets/pairs/gmai-zh.webp" width="100%" alt="GMAI-MMBench · 图 2 — 论文原图 / GMAI-MMBench · 图 2 — 代码生成"></picture></a><br><strong><a href="examples/gmai/">GMAI-MMBench · 图 2</a></strong> · 人体轮廓标注<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2408.03361">论文</a> · <a href="examples/gmai/draw.py">Python</a> · <a href="examples/gmai/figure.svg">SVG</a> · <a href="examples/gmai/figure.pdf">PDF</a> · <a href="assets/ref/gmai.webp">原图</a> · <a href="assets/gmai.webp">代码生成</a></sub></p>
 
 <a id="pair-saver"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/saver.webp"><img src="assets/thumb/ref/saver.webp" loading="lazy" width="100%" alt="SAVER · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/saver.png"><img src="assets/thumb/rebuilt/saver.webp" loading="lazy" width="100%" alt="saver · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/saver/">SAVER · 图 2</a></strong> · 治理框架<br><sub><a href="https://arxiv.org/abs/2610.00093">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/saver/draw.py">Python</a> · <a href="assets/rebuilt/saver.png">PNG</a> · <a href="examples/saver/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/saver.svg" alt="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" title="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/saver/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/saver-zh-stacked.webp"><img src="assets/pairs/saver-zh.webp" width="100%" alt="SAVER · 图 2 — 论文原图 / saver · 分层复刻"></picture></a><br><strong><a href="examples/saver/">SAVER · 图 2</a></strong> · 治理框架<br><sub><a href="https://arxiv.org/abs/2610.00093">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/saver/draw.py">Python</a> · <a href="assets/rebuilt/saver.png">PNG</a> · <a href="examples/saver/#standalone-template">独立模板</a> · <a href="assets/ref/saver.webp">原图</a> · <a href="assets/rebuilt/saver.png">分层复刻</a></sub><br><img src="assets/rebuilt/saver.svg" alt="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" title="#156082 #e47a93 #baa7e0 #edabba #f5e9d5" width="134"></p>
 
 <a id="pair-webthinker"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/webthinker.webp"><img src="assets/thumb/ref/webthinker.webp" loading="lazy" width="100%" alt="WebThinker · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/webthinker.png"><img src="assets/thumb/rebuilt/webthinker.webp" loading="lazy" width="100%" alt="webthinker · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/webthinker/">WebThinker · 图 3</a></strong> · 推理、检索与写作嵌套流程<br><sub><a href="https://arxiv.org/abs/2504.21776">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/webthinker/draw.py">Python</a> · <a href="assets/rebuilt/webthinker.png">PNG</a> · <a href="examples/webthinker/#standalone-template">独立模板</a></sub></td></tr>
-</table>
+<p align="center"><a href="examples/webthinker/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/webthinker-zh-stacked.webp"><img src="assets/pairs/webthinker-zh.webp" width="100%" alt="WebThinker · 图 3 — 论文原图 / webthinker · 分层复刻"></picture></a><br><strong><a href="examples/webthinker/">WebThinker · 图 3</a></strong> · 推理、检索与写作嵌套流程<br><sub><a href="https://arxiv.org/abs/2504.21776">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/webthinker/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/webthinker/draw.py">Python</a> · <a href="assets/rebuilt/webthinker.png">PNG</a> · <a href="examples/webthinker/#standalone-template">独立模板</a> · <a href="assets/ref/webthinker.webp">原图</a> · <a href="assets/rebuilt/webthinker.png">分层复刻</a></sub></p>
 
 <a id="pair-trustvau"></a>
 
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/trustvau.webp"><img src="assets/thumb/ref/trustvau.webp" loading="lazy" width="100%" alt="TrustVAU · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/trustvau.png"><img src="assets/thumb/rebuilt/trustvau.webp" loading="lazy" width="100%" alt="trustvau · 分层复刻"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/trustvau/">TrustVAU · 图 1</a></strong> · 从描述到匹配<br><sub><a href="https://openreview.net/forum?id=7waVdY1WmW">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/trustvau/draw.py">Python</a> · <a href="assets/rebuilt/trustvau.png">PNG</a> · <a href="examples/trustvau/#standalone-template">独立模板</a></sub><br><img src="assets/rebuilt/trustvau.svg" alt="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" title="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" width="134"></td></tr>
-</table>
+<p align="center"><a href="examples/trustvau/"><picture><source media="(max-width: 700px)" srcset="assets/pairs/trustvau-zh-stacked.webp"><img src="assets/pairs/trustvau-zh.webp" width="100%" alt="TrustVAU · 图 1 — 论文原图 / trustvau · 分层复刻"></picture></a><br><strong><a href="examples/trustvau/">TrustVAU · 图 1</a></strong> · 从描述到匹配<br><sub><a href="https://openreview.net/forum?id=7waVdY1WmW">论文</a> · <a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/trustvau/rebuild.zip"><strong>ZIP</strong></a> · <a href="examples/trustvau/draw.py">Python</a> · <a href="assets/rebuilt/trustvau.png">PNG</a> · <a href="examples/trustvau/#standalone-template">独立模板</a> · <a href="assets/ref/trustvau.webp">原图</a> · <a href="assets/rebuilt/trustvau.png">分层复刻</a></sub><br><img src="assets/rebuilt/trustvau.svg" alt="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" title="#2fc0b4 #ee939e #7cdfd6 #fde694 #d3f4f1" width="134"></p>
 
 <a id="cite"></a>
 
