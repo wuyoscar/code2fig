@@ -14,7 +14,7 @@ The reference workflow reconstructs drawing operations from a supplied PDF. This
 
 ## Which output was checked?
 
-The [gallery](../README.md#gallery) contains independent drawings. Judge them by running the linked script. A comparison for a separate native PDF rebuild does not measure the gallery template.
+The [gallery](../README.md#gallery) labels source-dependent previews as **Layer rebuild**. These PNGs show the output from PDF drawing commands with the original resources. The [checks](../assets/rebuilt/checks.json) record matching RGB hashes at two scales. The differences below refer to the standalone templates linked separately.
 
 | Template | Detail to inspect | Remaining difference |
 |---|---|---|
@@ -73,11 +73,11 @@ The 25 inputs below passed the automatic figure-number lookup on the editions us
 | [obligation](../examples/obligation/) | 7 | `Im6` |
 | [webthinker](../examples/webthinker/) | 4 | `Im3` |
 
-The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The left column shows a reduced preview from the cited paper where available. The right column shows the default script output. The standalone scripts do not depend on the left-hand previews. The website atlas pairs two code versions. The unverified PACE screenshot, full papers and private review files are excluded.
+The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The left column shows a reduced preview from the cited paper where available. For these raster inputs the right column shows the default script output. PACE shows only that output. The standalone scripts do not depend on the left-hand previews. The website atlas uses an earlier public PDF as its reference. The unverified PACE screenshot, full papers and private review files are excluded.
 
 ## Measured redraws
 
-The [paper reproductions](../README.md#reproductions) in the README are independent scripts, not replays of decoded PDF commands. Each one reads positions, sizes, colours and text from the source PDF with PyMuPDF, then draws them again in SVG and prints a vector PDF. No paper bitmap is embedded: photos and screenshots stay as labelled frames, and each example README lists what differs from the original. Compare a rebuild with `skills/code2fig-reproduce/scripts/pair.py`; pass `--force` when a comparison file already exists, or it will show the previous render. The method and its pitfalls are in [the reproduce workflow](../skills/code2fig-reproduce/references/workflow.md).
+The [paper reproductions](../README.md#reproductions) labeled Code output are independent scripts. Each one reads positions, sizes, colours and text from the source PDF with PyMuPDF, then draws them again in SVG and prints a vector PDF. No paper bitmap is embedded: photos and screenshots stay as labelled frames, and each example README lists what differs from the original. Compare a rebuild with `skills/code2fig-reproduce/scripts/pair.py`; pass `--force` when a comparison file already exists, or it will show the previous render. The method and its pitfalls are in [the reproduce workflow](../skills/code2fig-reproduce/references/workflow.md).
 
 ## Rerun a check
 

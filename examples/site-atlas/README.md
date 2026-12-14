@@ -3,12 +3,29 @@
 半圆分层与六组站点卡片
 
 <table>
-<tr><th width="50%">Earlier version · 早期版本</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Earlier version · 早期版本</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="../../assets/ref/site-atlas.webp"><img src="../../assets/ref/site-atlas.webp" width="100%" alt="Website atlas — Earlier version · 早期版本"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/site-atlas.webp" width="100%" alt="Website atlas — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/site-atlas.png"><img src="../../assets/rebuilt/site-atlas.png" width="100%" alt="site-atlas · Layer rebuild · 分层复刻"></a></td>
 </tr>
 </table>
+
+<a id="reproduce-from-the-original-pdf"></a>
+
+## Layer rebuild
+
+Save the [public earlier PDF](https://github.com/wuyoscar/code2fig/blob/718ab04/examples/site-atlas/figure.pdf) as `source.pdf`. Run from the repository root.
+
+```sh
+uv run skills/code2fig-reproduce/scripts/layers.py source.pdf --out work/site-atlas
+```
+
+The [PNG above](../../assets/rebuilt/site-atlas.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/site-atlas/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+
+## Standalone template
+
+[Preview this separate drawing](../../assets/site-atlas.webp). The files below run without the original and may simplify details.
+
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -24,7 +41,7 @@ The script contains the drawing inputs. It writes or replaces the SVG and PDF in
 
 ## Source
 
-The left image is the [earlier code2fig design](https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas). Both are original illustrations.
+The left image is the [earlier code2fig design](https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas). The right panel rebuilds that version. The standalone template is a later design.
 
 ## Notes
 
