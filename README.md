@@ -1,9 +1,17 @@
 <a id="top"></a>
 
-<p align="center"><img src="assets/code2fig.svg" width="100%" alt="code2fig · Editable research figures from code"></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/code2fig.svg"><img src="assets/code2fig.gif" width="100%" alt="code2fig · Editable research figures from code"></picture></p>
 
 <p align="center">
-  <a href="#reproductions"><strong>Reproductions</strong></a> · <a href="#gallery"><strong>Templates</strong></a> · <a href="#icons"><strong>Icons</strong></a> · <a href="#install"><strong>Setup</strong></a> · <a href="README.zh.md"><strong>中文</strong></a>
+  <a href="#install"><img src="assets/badges/codex.svg" height="30" alt="Codex"></a>
+  <a href="#install"><img src="assets/badges/claude.svg" height="30" alt="Claude Code"></a>
+  <a href="#run"><img src="assets/badges/svg.svg" height="30" alt="SVG + PDF"></a>
+  <a href="#icons"><img src="assets/badges/icons.svg" height="30" alt="Icon library"></a>
+  <a href="#run"><img src="assets/badges/edit.svg" height="30" alt="Editable PPTX"></a>
+</p>
+
+<p align="center">
+  <a href="#reproductions"><strong>Reproductions</strong></a> · <a href="#gallery"><strong>Templates</strong></a> · <a href="#palettes"><strong>Palettes</strong></a> · <a href="#icons"><strong>Icons</strong></a> · <a href="#install"><strong>Setup</strong></a> · <a href="README.zh.md"><strong>中文</strong></a>
 </p>
 
 <p align="center">
@@ -45,7 +53,7 @@ In Codex, type `$code2fig-reproduce` and `$code2fig-create`.
 <details>
 <summary>How the two skills choose tools and check the result</summary>
 
-**Reproduce** inspects the whole figure and zooms in on each region before coding. The agent records colors, type, icon details, dashes, arrowheads and shadows, preserves original paths and fonts where available, then checks the delivered render against those notes. Screenshots can leave gaps. Photos remain pictures in PowerPoint.
+**Reproduce** measures the canvas and layout first, then checks text, fonts, line breaks, spacing, layer order, masks, screenshots, shadows and connectors. It runs the delivered code and compares each region with the original. [Exact comparison](skills/code2fig-reproduce/references/workflow.md#exact-comparison) checks page bounds and two render scales.
 
 **Create** plans the reading order and visual hierarchy around your research. The agent can study a style reference, borrow details from the gallery or start from scratch. It can combine tools to suit the design. It checks the PDF at print size and high zoom.
 
@@ -78,6 +86,18 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 The second command is optional. Automated slide printing requires LibreOffice. See [workflow and limitations](skills/code2fig-reproduce/references/workflow.md).
 
 </details>
+
+<a id="palettes"></a>
+
+## Figure palettes
+
+These colors come from the gallery SVGs. Click the sheet for a vector PDF, or ask the create skill to “draw a three-stage pipeline with the BrowserGym palette.” Reproductions keep their original colors.
+
+[![Six figure palettes with illustrated examples and five hex values each](assets/palettes.svg)](assets/palettes.pdf)
+
+[**PDF**](assets/palettes.pdf) · [**SVG**](assets/palettes.svg) · [**JSON**](skills/code2fig-create/assets/palettes.json) · [**Python**](docs/palettes.py)
+
+[BrowserGym](examples/browsergym/figure.svg) · [SAVER](examples/saver/figure.svg) · [PEARL](examples/pearl-tokens/figure.svg) · [AIR-Bench](examples/airbench/figure.svg) · [LITMUS](examples/litmus/figure.svg) · [InternAgent](examples/internagent/figure.svg)
 
 <a id="icons"></a>
 
@@ -266,6 +286,8 @@ Select the left preview to enlarge the reference or the right to open the genera
 ## Figure templates
 
 These scripts adapt the layout of a reference. Compare the panels before reusing a template. Labels, icons and examples may differ. The website atlas compares two design versions. PACE has no verified public reference.
+
+To preserve the original windows, fonts and layers, start with the paper PDF. See the [GUI Agent Survey reconstruction command](examples/gui-agents/#reproduce-from-the-original-pdf). The right column shows what the standalone templates produce.
 
 <p align="center">
   <a href="#systems"><strong>Systems</strong></a> &nbsp;·&nbsp; <a href="#maps"><strong>Maps</strong></a> &nbsp;·&nbsp; <a href="#interfaces"><strong>Interfaces</strong></a> &nbsp;·&nbsp; <a href="#training"><strong>Training</strong></a> &nbsp;·&nbsp; <a href="#datasets"><strong>Datasets</strong></a> &nbsp;·&nbsp; <a href="#feedback"><strong>Feedback</strong></a>

@@ -1,9 +1,17 @@
 <a id="top"></a>
 
-<p align="center"><img src="assets/code2fig.svg" width="100%" alt="code2fig · 用代码绘制可编辑的科研图"></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/code2fig.svg"><img src="assets/code2fig.gif" width="100%" alt="code2fig · 用代码绘制可编辑的科研图"></picture></p>
 
 <p align="center">
-  <a href="#reproductions"><strong>论文复刻</strong></a> · <a href="#gallery"><strong>创作模板</strong></a> · <a href="#icons"><strong>图标</strong></a> · <a href="#install"><strong>安装与更新</strong></a> · <a href="README.md"><strong>English</strong></a>
+  <a href="#install"><img src="assets/badges/codex.svg" height="30" alt="Codex"></a>
+  <a href="#install"><img src="assets/badges/claude.svg" height="30" alt="Claude Code"></a>
+  <a href="#run"><img src="assets/badges/svg.svg" height="30" alt="SVG + PDF"></a>
+  <a href="#icons"><img src="assets/badges/icons.svg" height="30" alt="Icon library"></a>
+  <a href="#run"><img src="assets/badges/edit.svg" height="30" alt="Editable PPTX"></a>
+</p>
+
+<p align="center">
+  <a href="#reproductions"><strong>论文复刻</strong></a> · <a href="#gallery"><strong>创作模板</strong></a> · <a href="#palettes"><strong>配色</strong></a> · <a href="#icons"><strong>图标</strong></a> · <a href="#install"><strong>安装与更新</strong></a> · <a href="README.md"><strong>English</strong></a>
 </p>
 
 <p align="center">
@@ -45,7 +53,7 @@ npx skills update code2fig-reproduce code2fig-create
 <details>
 <summary>两个技能如何选工具、检查成图</summary>
 
-**复刻原图**　先看全图，再放大每个区域，记下配色、字体、图标内部细节、虚线、箭头和阴影。Agent 据此选择工具，尽量保留原始路径和字体。最后运行交付的源码，逐项对照原图，标明替代和缺失。只有截图时无法恢复全部原始信息，PPT 中的照片仍是图片。
+**复刻原图**　先量画布和各区块，核对文字、字体、字号、换行、间距，再检查图层顺序、蒙版、截图、阴影和连线。运行交付的代码，把生成的 PDF 与原图逐区对照。用 [精确检查](skills/code2fig-reproduce/references/workflow.md#exact-comparison) 验证页面尺寸和两档渲染。
 
 **创作新图**　先梳理研究内容和阅读顺序。有风格参考时，提取可借鉴的视觉细节。也可以从零设计，自由组合工具，在印刷尺寸和放大视图下检查导出的 PDF。
 
@@ -78,6 +86,18 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 第二条可选，自动导出印刷校样需要 LibreOffice。详见[操作说明](skills/code2fig-reproduce/references/workflow.md)。
 
 </details>
+
+<a id="palettes"></a>
+
+## 科研图配色
+
+从图库的 SVG 中选取颜色，点击总览打开矢量 PDF。用色板名就能指定配色，例如「用 BrowserGym 配色画一个三阶段流程图」。复刻原图时保留原色。
+
+[![六组配色与示例图，每组五个十六进制色值](assets/palettes.svg)](assets/palettes.pdf)
+
+[**PDF**](assets/palettes.pdf) · [**SVG**](assets/palettes.svg) · [**JSON**](skills/code2fig-create/assets/palettes.json) · [**Python**](docs/palettes.py)
+
+[BrowserGym](examples/browsergym/figure.svg) · [SAVER](examples/saver/figure.svg) · [PEARL](examples/pearl-tokens/figure.svg) · [AIR-Bench](examples/airbench/figure.svg) · [LITMUS](examples/litmus/figure.svg) · [InternAgent](examples/internagent/figure.svg)
 
 <a id="icons"></a>
 
@@ -266,6 +286,8 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 ## 论文图模板
 
 这些模板借鉴参考图的布局，文字、图标和示例内容可能有改写。左侧展示参考图，右侧是实际代码输出。网站图谱展示两个设计版本，PACE 暂无可核实的公开原图。
+
+需要保留原图中的窗口、字体和图层时，使用原论文 PDF。例如 [GUI Agent Survey](examples/gui-agents/#reproduce-from-the-original-pdf) 的分层复刻命令。右侧仍展示独立模板的实际输出。
 
 <p align="center">
   <a href="#systems"><strong>框架</strong></a> &nbsp;·&nbsp; <a href="#maps"><strong>图谱</strong></a> &nbsp;·&nbsp; <a href="#interfaces"><strong>交互</strong></a> &nbsp;·&nbsp; <a href="#training"><strong>训练</strong></a> &nbsp;·&nbsp; <a href="#datasets"><strong>数据集</strong></a> &nbsp;·&nbsp; <a href="#feedback"><strong>反馈</strong></a>

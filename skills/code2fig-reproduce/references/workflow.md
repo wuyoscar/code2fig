@@ -87,3 +87,17 @@ uv run scripts/pair.py reference-image.jpg drawing/figure.pdf --out drawing/comp
 ## Short report
 
 Record the source edition and figure, route, which objects were reused, discrepancies, fixes and the final evidence. In the native route, `REPORT.md` and `report.json` contain the measured results. Add the visual findings separately. A passing check alone does not establish a correct figure selection.
+
+## Exact comparison
+
+Run the actual delivery command in a clean folder. Keep the reference outside the drawing inputs unless the workflow explicitly requires source assets. Compare isolated figures with identical visible bounds.
+
+```sh
+uv run scripts/pair.py reference.pdf drawing/figure.pdf --exact --grid 3 2 --out drawing/check.pdf
+```
+
+The comparison PDF is saved even on mismatch. Exit status 1 means the page dimensions or rendered RGB samples differ. The check uses PyMuPDF with the longer edge at 900 and 2200 pixels. Use a fresh output name or add `--force` to refresh your own check.
+
+Inspect the changed regions. If text drifts, compare the embedded font, baseline and line breaks. If an interface looks different, inspect screenshot crops, stacking, clipping and shadows. If a line vanishes, check hairlines, dash phase and foreground masks. Rebuild and repeat.
+
+Report the inputs, renderer, scales and result separately for each format. A pixel match cannot establish editability. Change a label or a path and render again. A source-dependent reconstruction only verifies that route.

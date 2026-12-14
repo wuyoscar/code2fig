@@ -50,6 +50,22 @@ def add_pair(out, docs, cols=1, rows=1, col=0, row=0):
             view.show_pdf_page(target, doc, 0, clip=clip)
 
 
+def exact_match(left, right):
+    """Compare visible page geometry and pixels before fitting either page to a grid."""
+    if left.rect != right.rect:
+        print(f"Page bounds differ: {left.rect} vs {right.rect}")
+        return False
+    matched = True
+    for edge in (900, 2200):
+        scale = edge / max(left.rect.width, left.rect.height)
+        matrix = pdf.Matrix(scale, scale)
+        a, b = (page.get_pixmap(matrix=matrix, alpha=False) for page in (left, right))
+        same = a.samples_mv == b.samples_mv
+        print(f"PyMuPDF {pdf.VersionBind} {a.width} x {a.height} RGB equal: {same}")
+        matched = matched and same
+    return matched
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("reference", type=Path)
@@ -57,6 +73,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--grid", type=int, nargs=2, metavar=("COLUMNS", "ROWS"), default=(1, 1))
     ap.add_argument("--force", action="store_true", help="Refresh an existing comparison")
+    ap.add_argument("--exact", action="store_true", help="Fail on different bounds or pixels")
     args = ap.parse_args()
     cols, rows = args.grid
     if min(cols, rows) < 1 or cols * rows > 100:
@@ -75,6 +92,8 @@ def main():
                 for col in range(cols):
                     add_pair(out, (a, b), cols, rows, col, row)
         out.save(args.out, garbage=4, deflate=True)
+        if args.exact and not exact_match(a[0], b[0]):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":
