@@ -3,7 +3,7 @@
 <p align="center"><img src="assets/code2fig.svg" width="100%" alt="code2fig · Editable research figures from code"></p>
 
 <p align="center">
-  <a href="#reproductions"><strong>14&nbsp;reproductions</strong></a> &nbsp;·&nbsp; <a href="#gallery"><strong>36&nbsp;templates</strong></a> &nbsp;·&nbsp; <a href="#icons"><strong>Icons</strong></a> &nbsp;·&nbsp; <a href="#install"><strong>Install &amp; update</strong></a> &nbsp;·&nbsp; <a href="README.zh.md"><strong>中文</strong></a>
+  <a href="#reproductions"><strong>14&nbsp;rebuilds</strong></a> · <a href="#gallery"><strong>36&nbsp;templates</strong></a> · <a href="#icons"><strong>Icons</strong></a> · <a href="#install"><strong>Setup</strong></a> · <a href="README.zh.md"><strong>中文</strong></a>
 </p>
 
 <p align="center">
