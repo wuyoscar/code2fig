@@ -10,6 +10,34 @@ MatInvent · 图 4 · 磁体设计：目标分布、优化进程与示例结构
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/matinvent)
+
+Unzip, open the `matinvent/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+3 drawing groups · 331 paths · 1 image placements
+
+- Embedded fonts or glyphs · Arial-BoldMT, Arial-ItalicMT, ArialMT
+- Measured sizes in PDF points · 3.5, 4.5, 5.5, 6.5, 9.3
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run

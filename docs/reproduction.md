@@ -2,6 +2,16 @@
 
 The reference workflow reconstructs drawing operations from a supplied PDF. This differs from creating a new diagram with the gallery code. Comparisons use the selected vector group as the reference. Check the figure boundary against the paper before accepting a result.
 
+## Run one package
+
+Download the ZIP under a figure, extract it and run `uv run draw.py` inside the named folder. It needs Python packages once. Drawing commands, embedded glyphs, graphics states and any images travel with the package. The PDF resource container renders blank on its own.
+
+**Layer rebuild** packages target the original source layers. In a checkout, run `draw.py` beside `rebuild.zip` to unpack missing resources without overwriting edits. The alternative design scripts live in `template/`.
+
+**Code output** packages target the gallery PDF, including any documented substitutions. The original high-level drawing scripts stay in their example folders.
+
+Run `uv run tests/check_packages.py` from a trusted checkout to unpack every ZIP into a fresh directory and compare each result at two scales. The pixel hashes use the recorded renderer. Check edits separately.
+
 ## What failed and what fixed it
 
 | Observed failure | Correction | Check |
@@ -19,7 +29,7 @@ The [gallery](../README.md#gallery) labels source-dependent previews as **Layer 
 | Template | Detail to inspect | Remaining difference |
 |---|---|---|
 | [OSWorld](../examples/osworld/) | JavaScript, layered SVG desktops, dashed pointer paths | Illustrated screens and shortened text |
-| [Flow-GRPO](../examples/flow-grpo/tikz.pdf) | Native TeX indices, return arc, vector flame and ice | TeX substitutes for the original font |
+| [Flow-GRPO](../examples/flow-grpo/template/tikz.pdf) | Native TeX indices, return arc, vector flame and ice | TeX substitutes for the original font |
 | [AgentOccam](../examples/agentoccam/) | Dual observation paths and action chips | Redrawn robot, browsers and shortened text |
 | [Website atlas](../examples/site-atlas/) | Nested sectors and six linked site examples | Fictional pages and category labels |
 | [SAFE-PRO 2](../examples/safepro-stages/) | Six cards, alternating direction and paired replies | Condensed labels and redrawn icons |

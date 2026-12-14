@@ -10,6 +10,34 @@ SWE-agent · 图 1 · LM 智能体与计算机之间的智能体-计算机接口
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/swe-agent)
+
+Unzip, open the `swe-agent/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 69 paths · 0 image placements
+
+- Embedded fonts or glyphs · HelveticaNeue, HelveticaNeue-Bold, HelveticaNeue-Medium
+- Measured sizes in PDF points · 5.31, 5.37, 5.97, 6.02, 6.05, 6.28, 6.29, 7.22, 7.31, 8.16 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run

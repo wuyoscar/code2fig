@@ -1,6 +1,6 @@
 ---
 name: code2fig-reproduce
-description: Reproduce a paper figure or table from a PDF, editable file or screenshot. Measure text, typography, layout, dimensions and rendering layers before coding. Rebuild the figure, run the delivered code and compare the PDF at two scales. Use for 复刻原图、按图号还原、拆图、转可编辑 PPT. For new designs use code2fig-create.
+description: Reproduce a paper figure or table from a PDF, editable file or screenshot. Measure type hierarchy, spacing, layout, dimensions and rendering layers before coding. Rebuild the figure, run the delivered code and compare the PDF at two scales. Use for 复刻原图、按图号还原、拆图、转可编辑 PPT. For new designs use code2fig-create.
 ---
 
 # Reproduce a figure
@@ -26,6 +26,8 @@ Use any language, library, renderer or image generation the figure needs, and co
 
 Run the measurement tool on the figure region and save its output. Look at the whole figure, then enlarge every region in turn. Record in a working note: panel bounds and gutters; every text run verbatim with size, weight and baseline; fills and strokes by role; every connector from tail to tip with width, dash and head; icons, badges, shadows, masks and stacking order. Count repeated parts and note each exception. Check [what extraction misses](references/workflow.md#lessons-from-failed-redraws): zero-area lines, outlined text, faint hairlines, masks.
 
+Map typography by role before coding. Compare titles, module labels, body text, legends and notes against the same body size. Record size ratios, family, weight, tracking, line height, baseline shifts and inter-block gaps. Preserve exceptions such as subscripts and mixed scripts. Check glyph widths, wrapping and alignment after export at the same figure width. Report font substitutions.
+
 **Done** when every visible object maps to a line in the note or the measurement file, and the counts match what you see.
 
 ## 3. Build from the measurements
@@ -45,6 +47,8 @@ A pass that shows no change usually means a stale render: rebuild and pair again
 ## 5. Verify the delivery
 
 Run the delivered command in a clean copy. Check the PDF at print size and zoomed. Edit one label or path in a copy and render again. For an [exact match](references/workflow.md#exact-comparison), require identical bounds and zero differing pixels at two stated scales. Verify [editable slides](references/workflow.md#editable-powerpoint) separately when asked.
+
+For a portable figure, keep one runnable folder per figure. Include the commands, permitted font subsets, images, masks and an inventory of groups and type styles. Test the unpacked folder without the paper or any prebuilt output. State missing assets and limits on new glyphs. Verify the actual download against the displayed figure.
 
 **Done** when every claim in the report has a check behind it.
 

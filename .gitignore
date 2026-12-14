@@ -10,3 +10,8 @@ __pycache__/
 *.aux
 *.out
 .ruff_cache/
+
+# Generated when running a layer package in place
+/examples/*/inventory.json
+/examples/*/resources.pdf
+/examples/*/scene.json

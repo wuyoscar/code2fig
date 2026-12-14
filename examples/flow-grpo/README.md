@@ -14,24 +14,40 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/flow-grpo)
+
+Unzip, open the `flow-grpo/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out work/flow-grpo
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/flow-grpo.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/flow-grpo/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 212 paths · 0 image placements
+
+- Embedded fonts or glyphs · TimesNewRomanPS-BoldMT, TimesNewRomanPSMT
+- Measured sizes in PDF points · 16.63, 19.4, 27.72
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/flow-grpo.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/flow-grpo.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[LaTeX / TikZ](draw.tex) · [Raw TeX](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.tex) · [PDF](tikz.pdf)
+[LaTeX / TikZ](template/draw.tex) · [Raw TeX](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/template/draw.tex) · [PDF](template/tikz.pdf)
 
 ## Typeset the equations
 
-Run the following in the example folder with pdfLaTeX, `standalone`, `newtxtext`, `newtxmath` and TikZ. The result is `tikz.pdf`. Edit the trajectory macros to change the subscripts, superscripts or row lengths.
+Run the following in the template folder with pdfLaTeX, `standalone`, `newtxtext`, `newtxmath` and TikZ. The result is `tikz.pdf`. Edit the trajectory macros to change the subscripts, superscripts or row lengths.
 
 ```sh
 pdflatex -no-shell-escape -jobname=tikz draw.tex
@@ -41,7 +57,7 @@ For an optional outlined SVG, use Poppler’s `pdftocairo -svg tikz.pdf tikz.svg
 
 ## Python alternative
 
-The earlier simplified layout remains available as a separate [Python script](draw.py), [SVG](figure.svg) and [PDF](figure.pdf).
+The earlier simplified layout remains available as a separate [Python script](template/draw.py), [SVG](template/figure.svg) and [PDF](template/figure.pdf).
 
 ```sh
 uv run draw.py

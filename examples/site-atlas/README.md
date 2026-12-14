@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the [public earlier PDF](https://github.com/wuyoscar/code2fig/blob/718ab04/examples/site-atlas/figure.pdf) as `source.pdf`. Run from the repository root.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/site-atlas)
+
+Unzip, open the `site-atlas/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py source.pdf --out work/site-atlas
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/site-atlas.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/site-atlas/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 673 paths · 0 image placements
+
+- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold
+- Measured sizes in PDF points · 6.35, 6.53, 6.96, 7.49, 8.01, 11.32
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/site-atlas.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/site-atlas.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

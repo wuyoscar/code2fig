@@ -1,201 +1,149 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pikepdf>=10,<11", "pymupdf>=1.25,<2"]
 # ///
-"""One contour envelope, two distributions.
-
-Shaping Useful Noise · Fig. 1
-https://arxiv.org/abs/2611.11962v1
-Ellipses are a conceptual illustration. Axis-free contours do not represent fitted observations.
-
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
-"""
-
+"""Draw this figure with uv run draw.py. No source paper or installed fonts required."""
 from pathlib import Path
+from decimal import Decimal
+import json
+import zipfile
+import pikepdf as pdf
 
-import matplotlib as mpl
-
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
-
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#5c869f", "#338675", "#a6732f", "#bc796d"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
-
-
-DEPTH = 0
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
+# Names instead of terse PDF operator codes in the editable representation.
+OPS = {
+    "q": "save",
+    "Q": "restore",
+    "cm": "matrix",
+    "m": "move",
+    "l": "line",
+    "c": "cubic",
+    "h": "close",
+    "re": "rectangle",
+    "S": "stroke",
+    "f": "fill",
+    "w": "line_width",
+    "j": "join",
+    "J": "cap",
+    "M": "miter_limit",
+    "d": "dash",
+    "rg": "fill_rgb",
+    "RG": "stroke_rgb",
+    "k": "fill_cmyk",
+    "K": "stroke_cmyk",
+    "g": "fill_gray",
+    "G": "stroke_gray",
+    "BT": "begin_text",
+    "ET": "end_text",
+    "Tm": "text_matrix",
+    "Td": "text_shift",
+    "Tf": "font",
+    "Tj": "text",
+    "TJ": "spaced_text",
+    "Tc": "tracking",
+    "Tw": "word_space",
+    "TL": "leading",
+    "Tz": "text_scale",
+    "Ts": "rise",
+    "Tr": "text_mode",
+    "W": "clip",
+    "n": "end_path",
+    "gs": "graphics_state",
+    "Do": "paint_asset",
+    "cs": "fill_space",
+    "CS": "stroke_space",
+    "scn": "fill_components",
+    "SCN": "stroke_components",
+    "sh": "shade",
+    "B": "fill_stroke",
+}
+OPS.update({"f*": "fill_even_odd", "B*": "fill_stroke_even_odd", "W*": "clip_even_odd"})
+CODE = {v: k for k, v in OPS.items()}
 
 
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
+def encode(arg):
+    """Serialize numeric tokens without losing sub-millionth transform components."""
+    if isinstance(arg, list):
+        return b"[" + b" ".join(encode(v) for v in arg) + b"]"
+    if isinstance(arg, dict):
+        kind, value = next(iter(arg.items()))
+        if kind == "name":
+            return pdf.Name(value).unparse()
+        if kind == "text":
+            return pdf.String(value.encode("ascii")).unparse()
+        if kind == "glyphs":
+            return pdf.String(bytes.fromhex(value)).unparse()
+        if kind == "decimal":
+            num = Decimal(value)
+            if not num.is_finite() or abs(num.adjusted()) > 100:
+                raise ValueError("Invalid coordinate")
+            return format(num, "f").encode("ascii")
+        if kind == "object":
+            return pdf.Object.parse(bytes.fromhex(value)).unparse()
+        raise ValueError(kind)
+    if arg is None:
+        return b"null"
+    if isinstance(arg, bool):
+        return b"true" if arg else b"false"
+    if isinstance(arg, int):
+        return str(arg).encode("ascii")
+    if isinstance(arg, float):
+        return encode({"decimal": str(arg)})
+    raise ValueError("Invalid operand")
 
 
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
+def layers(sheet):
+    """Walk vector groups in paint order. Do not treat a form as an opaque image."""
+    seen = set()
+
+    def visit(obj, key):
+        if obj.objgen in seen:
+            return
+        seen.add(obj.objgen)
+        yield key, obj
+        refs = obj.Resources.get("/XObject", {}) if "/Resources" in obj else {}
+        for name in sorted(refs.keys()):
+            other = refs[name]
+            if other.get("/Subtype") == pdf.Name.Form:
+                yield from visit(other, key + str(name))
+
+    yield from visit(sheet, "page")
 
 
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
-        x,
-        y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
-    )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
+def rebuild(folder):
+    """Execute scene instructions. The reference PDF is never read here."""
+    scene = json.loads((folder / "scene.json").read_text())
+    with pdf.open(folder / "resources.pdf") as doc:
+        for name, obj in layers(doc.pages[0]):
+            data = []
+            for op, *args in scene.pop(name):
+                operator = CODE.get(op, op)
+                if not operator or any(ch.isspace() for ch in operator):
+                    raise ValueError("Invalid operator")
+                data.append(b" ".join([*(encode(v) for v in args), operator.encode("ascii")]))
+            stream = b"\n".join(data)
+            if name == "page":
+                obj.Contents = doc.make_stream(stream)
+            else:
+                obj.write(stream)
+        if scene:
+            raise ValueError(f"Unmatched groups: {list(scene)}")
+        doc.save(folder / "figure.pdf", deterministic_id=True)
 
 
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    plt.close(fig)
-
-
-# Figure layout
-canvas(223)
-text(252, 15, "ELD distinguishes distributions with identical FID", 13.4, True)
-text(
-    252,
-    34,
-    "Matching first and second moments can hide differences in the energy distribution.",
-    8.6,
-    c=grey,
-)
-
-
-def ellipse(x, y, w, h, angle, c, outline=False):
-    ax.add_patch(
-        p.Ellipse(
-            (x, y),
-            w,
-            h,
-            angle=angle,
-            facecolor="none" if outline else c,
-            edgecolor=grey if outline else "none",
-            lw=0.8,
-            ls=(0, (4, 3)) if outline else "-",
-        )
-    )
-
-
-for x, name in [(121, "A"), (383, "B")]:
-    ellipse(x, 122, 172, 92, -24, white, True)
-    text(x - 3, 57, "Q", 11.5, True, font=serif)
-    text(x + 6, 61, name, 7.5, True, font=serif)
-for x, y, a, col, scale in [
-    (121, 122, -24, blue, 1),
-    (350, 138, 64, red, 0.56),
-    (416, 106, 64, blue, 0.56),
-]:
-    for j in range(7):
-        k = (1 - j * 0.115) * scale
-        ellipse(x, y, 151 * k, 79 * k, a, light(col, 0.065 + j * 0.066))
-        if j % 2:
-            ax.add_patch(
-                p.Ellipse((x, y), 151 * k, 79 * k, angle=a, fc="none", ec=light(col, 0.57), lw=0.42)
-            )
-for j, s in enumerate(["FID(P, Q_A) = FID(P, Q_B)", "ELD(P, Q_A) ≠ ELD(P, Q_B)"]):
-    box(194, 100 + j * 27, 116, 20, white, light(grey, 0.56), 3)
-    text(252, 110 + j * 27, s, 8.3, True, font=serif)
-for x, s in [(121, "One low-energy mode"), (383, "Two modes at different energies")]:
-    dot(x, 122, 2.5, white, ink, 0.8)
-    text(x, 190, s, 8.6, True)
-for x, c, s in [(25, blue, "Low-energy mass"), (377, red, "High-energy mass")]:
-    box(x, 205, 13, 6, light(c, 0.46), c, 0.7)
-    text(x + 19, 208, s, 7.6, align="left")
-text(252, 208, "Dashed line · shared FID summary", 7.5, c=grey)
-text(26, 67, "Shared\nellipse", 7.3, c=grey)
-line([(39, 78), (52, 92), (62, 96)], grey, 0.6)
-text(184, 63, "Energy\ncontours", 7.25, c=grey)
-line([(175, 72), (165, 85), (146, 100)], grey, 0.6)
-export()
+if __name__ == "__main__":
+    folder = Path(__file__).resolve().parent
+    # A checkout stores the same editable files inside the download package.
+    package = folder / "rebuild.zip"
+    required = ("scene.json", "resources.pdf", "inventory.json")
+    if package.is_file():
+        with zipfile.ZipFile(package) as archive:
+            for name in required:
+                dest = folder / name
+                if not dest.exists():
+                    data = archive.read("energy/" + name)
+                    with dest.open("xb") as out:
+                        out.write(data)
+    if not all((folder / f).is_file() for f in required[:2]):
+        raise SystemExit("Download and unpack the complete figure ZIP beside draw.py.")
+    rebuild(folder)
+    print(folder / "figure.pdf")

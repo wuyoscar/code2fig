@@ -1,6 +1,6 @@
 ---
 name: code2fig-create
-description: Draw a new editable paper figure from an idea, method or draft, with or without a style reference. Use for 画论文框架图、根据想法作图、参考风格画新图. To preserve the same figure and content use code2fig-reproduce.
+description: Draw a new editable paper figure from an idea, method or draft, planning type hierarchy and spacing at print size, with or without a style reference. Use for 画论文框架图、根据想法作图、参考风格画新图. To preserve the same figure and content use code2fig-reproduce.
 ---
 
 # Create a figure
@@ -25,6 +25,8 @@ Choose the medium per element and combine freely: SVG from Python printed by Chr
 
 Write three lines: skeleton from which reference, palette, emphasis. Sample colours from the reference artwork and reinforce each role with labels or shapes. Set the canvas to the placement width (for example 7 in for a two-column paper) and write type sizes in print points, 6.2 pt or larger.
 
+Design a type hierarchy at the final column width. Set body labels first, then relate panel titles, module names, annotations and legends to that size. Reuse styles for peers. Group related text with closer spacing, align baselines across panels and reserve stronger weight for emphasis. Choose compatible math, code and multilingual faces. Check real strings and line breaks before fixing box sizes.
+
 **Done** when the plan fixes width, grid, palette and the reading order.
 
 ## 4. Build
@@ -35,7 +37,7 @@ Draw from the plan with labels and connectors editable. Keep data and text as va
 
 ## 5. Compare and correct (loop)
 
-1. Measure the export at its width: `uv run scripts/proof.py <folder> --width 7`.
+1. Measure at the actual publication width with `uv run scripts/proof.py <folder> --width <inches>`. Check the visual reading order, fallback glyphs, line spacing and clipping at that size.
 2. Put the PDF beside the reference at equal width and read both at print size, then zoomed. Check the content list from step 1 and every row of the [review table](references/detail.md): silhouette, reading order, repetition, icons, type, palette, depth, evidence, print.
 3. List each problem, fix from large to small (canvas and panels, shapes, connectors, text, decoration), rebuild from the delivered script and return to 1.
 

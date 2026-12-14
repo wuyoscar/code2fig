@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/osworld)
+
+Unzip, open the `osworld/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out work/osworld
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/osworld.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/osworld/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 117 paths · 58 image placements
+
+- Embedded fonts or glyphs · ArialMT, Consolas, Consolas-Bold, GillSans, GoogleSans18pt-Bold, GoogleSans18pt-Regular, Montserrat-Bold, Montserrat-Regular
+- Measured sizes in PDF points · 7.0, 8.0, 9.0, 10.0, 11.0, 12.0
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/osworld.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/osworld.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[JavaScript](draw.mjs) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/draw.mjs) · [SVG](figure.svg) · [PDF](figure.pdf)
+[JavaScript](template/draw.mjs) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/template/draw.mjs) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 Download just `draw.mjs`. Use Node.js 18+ and Chrome or Chromium. The script needs no npm packages.
 
