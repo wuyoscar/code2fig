@@ -10,6 +10,34 @@ MultiTrust · 图 1 · MultiTrust 基准的整体框架
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/multitrust)
+
+Unzip, open the `multitrust/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 232 paths · 33 image placements
+
+- Embedded fonts or glyphs · ComicSansMS, ComicSansMS-Bold, DINAlternate-Bold, HelveticaNeue, HelveticaNeue-Bold, STKaitiSC-Regular
+- Measured sizes in PDF points · 2.0, 2.39, 2.5, 2.6, 3.1, 3.13, 3.14, 3.2, 3.63, 3.64 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run

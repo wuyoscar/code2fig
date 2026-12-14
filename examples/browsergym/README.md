@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/browsergym)
+
+Unzip, open the `browsergym/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out work/browsergym
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/browsergym.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/browsergym/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+23 drawing groups · 76 paths · 27 image placements
+
+- Embedded fonts or glyphs · Helvetica, Verdana
+- Measured sizes in PDF points · 4.2, 4.36, 5.02, 5.21, 5.78, 5.86, 6.38, 6.54, 8.28, 9.72
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/browsergym.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/browsergym.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

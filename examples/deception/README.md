@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/deception)
+
+Unzip, open the `deception/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out work/deception
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/deception.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/deception/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 53 paths · 37 image placements
+
+- Embedded fonts or glyphs · Calibri, Calibri-Bold, Calibri-BoldItalic, Consolas-Bold, DengXian-Bold, SegoePrint-Bold
+- Measured sizes in PDF points · 5.0, 5.94, 6.0, 6.93, 7.0, 8.0, 9.0, 10.89, 11.0, 13.0
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/deception.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/deception.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

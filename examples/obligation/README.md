@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/obligation)
+
+Unzip, open the `obligation/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out work/obligation
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/obligation.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/obligation/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 466 paths · 0 image placements
+
+- Embedded fonts or glyphs · CambriaMath, TimesNewRomanPS-BoldItalicMT, TimesNewRomanPS-BoldMT, TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
+- Measured sizes in PDF points · 5.64, 6.12, 6.72, 6.96, 7.08, 7.44, 7.56, 7.92, 8.04, 8.16 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/obligation.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/obligation.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

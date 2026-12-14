@@ -10,6 +10,34 @@
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/textgrad)
+
+Unzip, open the `textgrad/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 882 paths · 0 image placements
+
+- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold, DejaVuSansMono, DejaVuSansMono-Bold, DejaVuSerif
+- Measured sizes in PDF points · 6.25, 6.45, 6.95, 7.8
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run

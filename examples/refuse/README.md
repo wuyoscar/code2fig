@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/refuse)
+
+Unzip, open the `refuse/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out work/refuse
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/refuse.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/refuse/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+130 drawing groups · 209 paths · 0 image placements
+
+- Embedded fonts or glyphs · TeXGyrePagella-Italic, TeXGyrePagella-Regular
+- Measured sizes in PDF points · 5.21, 5.86, 8.02, 9.02
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/refuse.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/refuse.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

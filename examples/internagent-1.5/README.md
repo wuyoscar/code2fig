@@ -10,6 +10,34 @@ InternAgent-1.5 · 图 3 · 生成、验证与演化三个子系统
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/internagent-1.5)
+
+Unzip, open the `internagent-1.5/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+10 drawing groups · 320 paths · 13 image placements
+
+- Embedded fonts or glyphs · Arial-BoldMT, ArialMT, ComicSansMS, F49, F75, F82, F84
+- Measured sizes in PDF points · 3.27, 3.6, 3.61, 5.15, 6.41, 6.62, 6.69, 6.97, 7.66, 7.94 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run

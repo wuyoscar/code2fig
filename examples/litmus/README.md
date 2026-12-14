@@ -14,22 +14,38 @@
 
 ## Layer rebuild
 
-Save the isolated one-page figure as `source.pdf`. Run from the repository root.
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/litmus)
+
+Unzip, open the `litmus/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
 
 ```sh
-uv run skills/code2fig-reproduce/scripts/layers.py source.pdf --out work/litmus
+uv run draw.py
 ```
 
-The [PNG above](../../assets/rebuilt/litmus.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/litmus/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+6 drawing groups · 4047 paths · 1 image placements
+
+- Embedded fonts or glyphs · Arial-BoldMT, TimesNewRomanPS-BoldMT, TimesNewRomanPSMT
+- Measured sizes in PDF points · 30.75, 34.5, 37.5, 39.0, 41.25, 46.5, 48.0, 48.75, 51.75, 54.0 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+[Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
 ## Standalone template
 
-[Preview this separate drawing](../../assets/litmus.webp). The files below run without the original and may simplify details.
+[Preview this separate drawing](../../assets/litmus.webp). Run the following commands inside `template/`. This alternative may simplify details.
 
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/litmus/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-## Run
+### Run the template
 
 ```sh
 uv run draw.py

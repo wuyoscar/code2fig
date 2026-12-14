@@ -10,6 +10,34 @@ MedMemoryBench · 图 3 · 四阶段数据构建流程
 </tr>
 </table>
 
+## Portable PDF
+
+[**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/medmemorybench)
+
+Unzip, open the `medmemorybench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
+
+```sh
+uv run draw.py
+```
+
+Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+
+<details>
+<summary>Layers, typography and assets · 图层、字体与素材</summary>
+
+1 drawing groups · 313 paths · 17 image placements
+
+- Embedded fonts or glyphs · F88, HelveticaNeue, HelveticaNeue-Bold, LucidaGrande-Bold, Times-Bold, Times-Roman, TimesNewRomanPS-BoldMT, TimesNewRomanPSMT
+- Measured sizes in PDF points · 2.33, 2.34, 2.38, 2.39, 2.4, 2.41, 2.6, 2.75, 2.98, 3.32 …
+- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
+- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
+
+</details>
+
+## Editable drawing source
+
+The original design script below is a separate way to edit the layout. Its requirements are listed below.
+
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
