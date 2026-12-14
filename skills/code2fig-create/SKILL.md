@@ -23,7 +23,7 @@ Choose the medium per element and combine freely: SVG from Python printed by Chr
 
 ## 3. Plan the layout
 
-Write three lines: skeleton from which reference, palette, emphasis. When colours are open, try a [gallery palette](assets/palettes.json); one colour per role, backed by labels or shapes. Set the canvas to the placement width (for example 7 in for a two-column paper) and write type sizes in print points, 6.2 pt or larger.
+Write three lines: skeleton from which reference, palette, emphasis. Sample colours from the reference artwork and reinforce each role with labels or shapes. Set the canvas to the placement width (for example 7 in for a two-column paper) and write type sizes in print points, 6.2 pt or larger.
 
 **Done** when the plan fixes width, grid, palette and the reading order.
 

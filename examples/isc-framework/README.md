@@ -3,12 +3,29 @@
 从对话到智能体工作区
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="../../assets/ref/isc-framework.webp"><img src="../../assets/ref/isc-framework.webp" width="100%" alt="ISC · Fig. 2 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/isc-framework.webp" width="100%" alt="ISC · Fig. 2 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/isc-framework.png"><img src="../../assets/rebuilt/isc-framework.png" width="100%" alt="isc-framework · Layer rebuild · 分层复刻"></a></td>
 </tr>
 </table>
+
+<a id="reproduce-from-the-original-pdf"></a>
+
+## Layer rebuild
+
+Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+
+```sh
+uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --page 3 --form Im2 --out work/isc-framework
+```
+
+The [PNG above](../../assets/rebuilt/isc-framework.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/isc-framework/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+
+## Standalone template
+
+[Preview this separate drawing](../../assets/isc-framework.webp). The files below run without the original and may simplify details.
+
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-framework/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

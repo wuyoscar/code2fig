@@ -3,12 +3,29 @@
 分组轨迹与反馈弧线
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="../../assets/ref/flow-grpo.webp"><img src="../../assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="tikz.pdf"><img src="../../assets/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/flow-grpo.png"><img src="../../assets/rebuilt/flow-grpo.png" width="100%" alt="flow-grpo · Layer rebuild · 分层复刻"></a></td>
 </tr>
 </table>
+
+<a id="reproduce-from-the-original-pdf"></a>
+
+## Layer rebuild
+
+Save the cited edition as `paper.pdf`. Run from the repository root and check the selected figure against its caption. Page and object numbers can change between editions.
+
+```sh
+uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out work/flow-grpo
+```
+
+The [PNG above](../../assets/rebuilt/flow-grpo.png) comes from the rebuilt PDF using original fonts and images. Find `figure.pdf`, drawing commands and the comparison in `work/flow-grpo/`. [Pixel checks](../../assets/rebuilt/checks.json) cover the source and rebuilt PDFs before preview compression.
+
+## Standalone template
+
+[Preview this separate drawing](../../assets/flow-grpo.webp). The files below run without the original and may simplify details.
+
 
 [LaTeX / TikZ](draw.tex) · [Raw TeX](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.tex) · [PDF](tikz.pdf)
 
@@ -33,16 +50,6 @@ uv run draw.py
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
-
-## Reproduce from the original PDF
-
-With the matching paper saved as `paper.pdf`, run this from the repository root. Check that the detected figure belongs to the correct edition.
-
-```sh
-uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out work/flow-grpo
-```
-
-This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
 ## Source
 
