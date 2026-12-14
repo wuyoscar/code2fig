@@ -37,24 +37,19 @@ def ink(hexcode):
 
 
 def card(name, use, colors):
-    w, h, pad, gap = 420, 196, 18, 8
+    w, h, pad, gap = 272, 168, 14, 4
     sw = (w - 2 * pad - gap * (len(colors) - 1)) / len(colors)
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name} palette: {" ".join(colors)}">',
-        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="#FFFFFF" stroke="#D0D7DE"/>',
-        f'<text x="{pad}" y="34" font-family="{FONT}" font-size="17" font-weight="700" fill="#1F2328">{name}</text>',
-        f'<text x="{w - pad}" y="34" text-anchor="end" font-family="{FONT}" font-size="13" fill="#59636E">{use}</text>',
+        f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>',
+        f'<text x="{pad}" y="29" font-family="{FONT}" font-size="15" font-weight="700" fill="#1F2328">{name}</text>',
+        f'<text x="{w - pad}" y="29" text-anchor="end" font-family="{FONT}" font-size="11.5" fill="#59636E">{use}</text>',
     ]
-    # gradient strip
-    x = pad
-    for c in colors:
-        out.append(f'<rect x="{x:.1f}" y="48" width="{(w - 2 * pad) / len(colors) + 0.5:.1f}" height="10" fill="{c}"/>')
-        x += (w - 2 * pad) / len(colors)
     for i, c in enumerate(colors):
         x = pad + i * (sw + gap)
-        out.append(f'<rect x="{x:.1f}" y="68" width="{sw:.1f}" height="86" rx="8" fill="{c}" stroke="#00000014"/>')
-        out.append(f'<text x="{x + sw / 2:.1f}" y="146" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="600" fill="{ink(c)}">{i + 1}</text>')
-        out.append(f'<text x="{x + sw / 2:.1f}" y="178" text-anchor="middle" font-family="{MONO}" font-size="12.5" fill="#1F2328">{c}</text>')
+        out.append(f'<rect x="{x:.1f}" y="44" width="{sw:.1f}" height="84" rx="7" fill="{c}" stroke="#00000014"/>')
+        out.append(f'<text x="{x + sw / 2:.1f}" y="120" text-anchor="middle" font-family="{FONT}" font-size="10" font-weight="600" fill="{ink(c)}">{i + 1}</text>')
+        out.append(f'<text x="{x + sw / 2:.1f}" y="149" text-anchor="middle" font-family="{MONO}" font-size="9.6" fill="#1F2328">{c}</text>')
     out.append("</svg>")
     return "\n".join(out)
 

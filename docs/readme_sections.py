@@ -98,7 +98,7 @@ def icon_section(zh):
 
 
 def color_section(zh):
-    cards = "\n".join(f'<a href="examples/{s}/"><img src="assets/colors/{s}.svg" width="420" alt="{n} palette: {" ".join(c)}"></a>' for s, n, u, c in ra.PALETTES)
+    cards = "\n".join(f'<a href="examples/{s}/"><img src="assets/colors/{s}.svg" width="272" alt="{n} palette: {" ".join(c)}"></a>' for s, n, u, c in ra.PALETTES)
     if zh:
         head = "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。画图时把色值贴进请求即可，例如“用 #52759B #83AC67 #F3BE40 画一个三段流程图”。"
     else:

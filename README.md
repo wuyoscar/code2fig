@@ -186,18 +186,18 @@ uv run draw.py
 Palettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Paste the hex values into a request, for example “draw a three-stage pipeline with #52759B #83AC67 #F3BE40.”
 
 <p align="center">
-<a href="examples/browsergym/"><img src="assets/colors/browsergym.svg" width="420" alt="BrowserGym palette: #337E78 #66A7C1 #CBE1EA #FAF1D2 #F0D67C"></a>
-<a href="examples/saver/"><img src="assets/colors/saver.svg" width="420" alt="SAVER palette: #247AAB #198672 #C08927 #B55080 #7554A0"></a>
-<a href="examples/pearl-tokens/"><img src="assets/colors/pearl-tokens.svg" width="420" alt="PEARL palette: #3D69C2 #839FD8 #D4DEF2 #DFA499 #C55D48"></a>
-<a href="examples/airbench/"><img src="assets/colors/airbench.svg" width="420" alt="AIR-Bench palette: #7297CA #A8BFDE #C8D6EA #F9D6C1 #EF9761"></a>
-<a href="examples/litmus/"><img src="assets/colors/litmus.svg" width="420" alt="LITMUS palette: #52759B #83AC67 #F3BE40 #C05A56 #B598C3"></a>
-<a href="examples/internagent/"><img src="assets/colors/internagent.svg" width="420" alt="InternAgent palette: #2F6DB5 #9FD2E8 #CFCFEF #F0A8B8 #F7D07A"></a>
-<a href="examples/cell-synergy/"><img src="assets/colors/cell-synergy.svg" width="420" alt="Cell synergy palette: #4C72B0 #7FC6C3 #B8C6A3 #E1B955 #C97A7A"></a>
-<a href="examples/deepagent/"><img src="assets/colors/deepagent.svg" width="420" alt="DeepAgent palette: #0B3D91 #794B9B #C1A9D5 #A9D18E #548235"></a>
-<a href="examples/energy/"><img src="assets/colors/energy.svg" width="420" alt="Energy palette: #5C869F #A2BAC8 #EAEFF2 #D9B3AC #BC796D"></a>
-<a href="examples/textgrad/"><img src="assets/colors/textgrad.svg" width="420" alt="TextGrad palette: #374E9D #B5D3EA #006D39 #E62472 #900F1D"></a>
-<a href="examples/safepro-stages/"><img src="assets/colors/safepro-stages.svg" width="420" alt="SAFE-PRO palette: #3A9555 #A2CB7B #F8E39E #E6B074 #CA4541"></a>
-<a href="examples/matinvent/"><img src="assets/colors/matinvent.svg" width="420" alt="MatInvent palette: #0D0887 #7E03A8 #CC4778 #F89540 #F0F921"></a>
+<a href="examples/browsergym/"><img src="assets/colors/browsergym.svg" width="272" alt="BrowserGym palette: #337E78 #66A7C1 #CBE1EA #FAF1D2 #F0D67C"></a>
+<a href="examples/saver/"><img src="assets/colors/saver.svg" width="272" alt="SAVER palette: #247AAB #198672 #C08927 #B55080 #7554A0"></a>
+<a href="examples/pearl-tokens/"><img src="assets/colors/pearl-tokens.svg" width="272" alt="PEARL palette: #3D69C2 #839FD8 #D4DEF2 #DFA499 #C55D48"></a>
+<a href="examples/airbench/"><img src="assets/colors/airbench.svg" width="272" alt="AIR-Bench palette: #7297CA #A8BFDE #C8D6EA #F9D6C1 #EF9761"></a>
+<a href="examples/litmus/"><img src="assets/colors/litmus.svg" width="272" alt="LITMUS palette: #52759B #83AC67 #F3BE40 #C05A56 #B598C3"></a>
+<a href="examples/internagent/"><img src="assets/colors/internagent.svg" width="272" alt="InternAgent palette: #2F6DB5 #9FD2E8 #CFCFEF #F0A8B8 #F7D07A"></a>
+<a href="examples/cell-synergy/"><img src="assets/colors/cell-synergy.svg" width="272" alt="Cell synergy palette: #4C72B0 #7FC6C3 #B8C6A3 #E1B955 #C97A7A"></a>
+<a href="examples/deepagent/"><img src="assets/colors/deepagent.svg" width="272" alt="DeepAgent palette: #0B3D91 #794B9B #C1A9D5 #A9D18E #548235"></a>
+<a href="examples/energy/"><img src="assets/colors/energy.svg" width="272" alt="Energy palette: #5C869F #A2BAC8 #EAEFF2 #D9B3AC #BC796D"></a>
+<a href="examples/textgrad/"><img src="assets/colors/textgrad.svg" width="272" alt="TextGrad palette: #374E9D #B5D3EA #006D39 #E62472 #900F1D"></a>
+<a href="examples/safepro-stages/"><img src="assets/colors/safepro-stages.svg" width="272" alt="SAFE-PRO palette: #3A9555 #A2CB7B #F8E39E #E6B074 #CA4541"></a>
+<a href="examples/matinvent/"><img src="assets/colors/matinvent.svg" width="272" alt="MatInvent palette: #0D0887 #7E03A8 #CC4778 #F89540 #F0F921"></a>
 </p>
 
 <a id="reproductions"></a>
