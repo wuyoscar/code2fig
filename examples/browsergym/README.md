@@ -2,7 +2,13 @@
 
 浏览器实验的嵌套架构
 
-[![Nested browser experiment layers](../../assets/browsergym.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/browsergym.webp"><img src="../../assets/ref/browsergym.webp" width="100%" alt="BrowserGym · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/browsergym.webp" width="100%" alt="BrowserGym · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsergym/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

@@ -2,7 +2,13 @@
 
 扇形分类与媒介样例墙
 
-[![A fan of claims and a format gallery](../../assets/epireal.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/epireal.webp"><img src="../../assets/ref/epireal.webp" width="100%" alt="EpiRealBench · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/epireal.webp" width="100%" alt="EpiRealBench · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/epireal/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

@@ -2,7 +2,13 @@
 
 三段式模型编辑流程
 
-[![A three-part model editing pipeline](../../assets/pace.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Reference · 参考图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle">Screenshot withheld<br><sub>Paper source unconfirmed</sub></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/pace.webp" width="100%" alt="PACE — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

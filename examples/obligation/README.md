@@ -2,7 +2,13 @@
 
 三段式流程与人工复核
 
-[![Three parallel panels and a review lane](../../assets/obligation.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/obligation.webp"><img src="../../assets/ref/obligation.webp" width="100%" alt="ObligationBench · Fig. 4 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/obligation.webp" width="100%" alt="ObligationBench · Fig. 4 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/obligation/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

@@ -2,7 +2,13 @@
 
 半圆分层与六组站点卡片
 
-[![A semicircle with six site callouts](../../assets/site-atlas.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Earlier version · 早期版本</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/site-atlas.webp"><img src="../../assets/ref/site-atlas.webp" width="100%" alt="Website atlas — Earlier version · 早期版本"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/site-atlas.webp" width="100%" alt="Website atlas — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/site-atlas/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -18,7 +24,7 @@ The script contains the drawing inputs. It writes or replaces the SVG and PDF in
 
 ## Source
 
-An original layout. It is not taken from a paper.
+The left image is the [earlier code2fig design](https://github.com/wuyoscar/code2fig/tree/718ab04/examples/site-atlas). Both are original illustrations.
 
 ## Notes
 

@@ -2,7 +2,13 @@
 
 SCAMPER · 图 1 · 四个训练阶段
 
-[![Training stages of SCAMPER](../../assets/scamper.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/scamper.webp"><img src="../../assets/ref/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

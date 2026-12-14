@@ -73,7 +73,7 @@ These 26 inputs passed the automatic figure-number lookup on the editions used i
 | [obligation](../examples/obligation/) | 7 | `Im6` |
 | [webthinker](../examples/webthinker/) | 4 | `Im3` |
 
-The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The original scientific images, screenshots, full PDFs and private comparison material are excluded.
+The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The left column shows a reduced preview from the cited paper where available. The right column shows the default script output. The standalone scripts do not depend on the left-hand previews. The website atlas pairs two code versions. The unverified PACE screenshot, full papers and private review files are excluded.
 
 ## Rerun a check
 

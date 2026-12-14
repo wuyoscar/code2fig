@@ -2,7 +2,13 @@
 
 站点分区与四种页面视图
 
-[![One domain wheel and four page views](../../assets/browsesafe.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/browsesafe.webp"><img src="../../assets/ref/browsesafe.webp" width="100%" alt="BrowseSafe++ · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/browsesafe.webp" width="100%" alt="BrowseSafe++ · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/browsesafe/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

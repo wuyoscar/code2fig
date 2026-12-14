@@ -2,7 +2,13 @@
 
 分布与等高线对照
 
-[![One contour envelope, two distributions](../../assets/energy.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/energy.webp"><img src="../../assets/ref/energy.webp" width="100%" alt="Shaping Useful Noise · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/energy.webp" width="100%" alt="Shaping Useful Noise · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

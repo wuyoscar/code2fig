@@ -2,7 +2,13 @@
 
 五面环图与治理框架
 
-[![Five linked facets and a governance map](../../assets/saver.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/saver.webp"><img src="../../assets/ref/saver.webp" width="100%" alt="SAVER · Fig. 2 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/saver.webp" width="100%" alt="SAVER · Fig. 2 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/saver/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

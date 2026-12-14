@@ -2,7 +2,13 @@
 
 InternAgent · 图 2 · 闭环科学家智能体的三项能力
 
-[![InternAgent Fig. 2](../../assets/internagent.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/internagent.webp"><img src="../../assets/ref/internagent.webp" width="100%" alt="InternAgent · Fig. 2 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/internagent.webp" width="100%" alt="InternAgent · Fig. 2 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

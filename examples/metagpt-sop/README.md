@@ -2,7 +2,13 @@
 
 MetaGPT · 图 1 · 智能体沿开发 SOP 协作
 
-[![MetaGPT Fig. 1 redrawn](../../assets/metagpt-sop.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/metagpt-sop.webp"><img src="../../assets/ref/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/metagpt-sop.webp" width="100%" alt="MetaGPT · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
