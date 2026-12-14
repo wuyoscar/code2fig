@@ -53,18 +53,23 @@ def icon_names():
 
 
 def icon_section(zh):
-    names, items = icon_names(), []
+    names = icon_names()
+    brands = {}
     for f, name in names.items():
-        kind = ("字标" if zh else "wordmark") if f.endswith("-text") else ("彩色" if zh else "color") if f.endswith("-color") else ("单色" if zh else "mono")
-        items.append((name, kind, f))
-    cols, out = 6, ["<table>"]
-    for i in range(0, len(items), cols):
-        out.append("<tr>")
-        for name, kind, f in items[i:i + cols]:
-            out.append(f'<td align="center" width="16%"><a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="64" alt="{name} {kind}"></a><br><sub><b>{name}</b> · {kind}<br><a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a></sub></td>')
-        out.append("</tr>")
+        brands.setdefault(name, []).append(f)
+    label = lambda f: ("字标" if zh else "wordmark") if f.endswith("-text") else ("彩色" if zh else "color") if f.endswith("-color") else ("单色" if zh else "mono")
+    order = lambda f: (0 if f.endswith("-color") else 1 if not f.endswith("-text") else 2)
+    cells = []
+    for name, files in brands.items():
+        files = sorted(set(files), key=order)
+        tiles = " ".join(f'<a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="44" alt="{name} {label(f)}"></a>' for f in files)
+        links = "<br>".join(f'{label(f)} <a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a>' for f in files)
+        cells.append(f'<td align="center" width="25%">{tiles}<br><b>{name}</b><br><sub>{links}</sub></td>')
+    cols, out = 4, ["<table>"]
+    for i in range(0, len(cells), cols):
+        out += ["<tr>"] + cells[i:i + cols] + ["</tr>"]
     out.append("</table>")
-    return "\n".join(out), len(items), len(set(names.values()))
+    return "\n".join(out), len(names), len(brands)
 
 
 def color_section(zh):
