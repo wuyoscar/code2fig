@@ -52,24 +52,47 @@ def icon_names():
     return names
 
 
+def brand_card(name, files):
+    """One SVG card per brand: its variants on checker tiles, then the name."""
+    w, h, t, gap = 150, 112, 44, 8
+    n = len(files)
+    x0 = (w - (n * t + (n - 1) * gap)) / 2
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{name}">',
+             f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>']
+    for i, f in enumerate(files):
+        tile = ra.tile((ROOT / f"icons/svg/{f}.svg").read_text(), size=t, icon=28)
+        tile = tile.replace('id="chk"', f'id="chk{i}"').replace("url(#chk)", f"url(#chk{i})").replace('id="r"', f'id="r{i}"').replace("url(#r)", f"url(#r{i})")
+        parts.append(tile.replace("<svg ", f'<svg x="{x0 + i * (t + gap):.1f}" y="14" ', 1))
+    parts.append(f'<text x="{w / 2}" y="84" text-anchor="middle" font-family="{ra.FONT}" font-size="13.5" font-weight="700" fill="#1F2328">{name}</text>')
+    kinds = " · ".join("text" if f.endswith("-text") else "color" if f.endswith("-color") else "mono" for f in files)
+    parts.append(f'<text x="{w / 2}" y="101" text-anchor="middle" font-family="{ra.FONT}" font-size="11" fill="#59636E">{kinds}</text>')
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
 def icon_section(zh):
     names = icon_names()
     brands = {}
     for f, name in names.items():
         brands.setdefault(name, []).append(f)
-    label = lambda f: ("字标" if zh else "text") if f.endswith("-text") else ("彩色" if zh else "color") if f.endswith("-color") else ("单色" if zh else "mono")
     order = lambda f: (0 if f.endswith("-color") else 1 if not f.endswith("-text") else 2)
-    cells = []
+    cdir = ROOT / "icons/cards"
+    cdir.mkdir(exist_ok=True)
+    cards, rows = [], []
     for name, files in brands.items():
         files = sorted(set(files), key=order)
-        tiles = " ".join(f'<a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="30" alt="{name} {label(f)}"></a>' for f in files)
-        links = "<br>".join(f'{label(f)} <a href="icons/svg/{f}.svg">SVG</a>·<a href="icons/pdf/{f}.pdf">PDF</a>' for f in files)
-        cells.append(f'<td align="center">{tiles}<br><sub><b>{name}</b><br>{links}</sub></td>')
-    cols, out = 3, ["<table>"]
-    for i in range(0, len(cells), cols):
-        out += ["<tr>"] + cells[i:i + cols] + ["</tr>"]
-    out.append("</table>")
-    return "\n".join(out), len(names), len(brands)
+        slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+        (cdir / f"{slug}.svg").write_text(brand_card(name, files))
+        cards.append(f'<a href="icons/svg/{files[0]}.svg"><img src="icons/cards/{slug}.svg" width="150" alt="{name}"></a>')
+        cell = lambda f: f'<a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a>'
+        pick = lambda suf: next((f for f in files if (f.endswith(suf) if suf else not f.endswith(("-color", "-text")))), None)
+        c, m, x = pick("-color"), pick(""), pick("-text")
+        rows.append(f"| **{name}** | {cell(c) if c else '—'} | {cell(m) if m else '—'} | {cell(x) if x else '—'} |")
+    head = "| 品牌 | 彩色 | 单色 | 字标 |" if zh else "| Brand | Color | Mono | Wordmark |"
+    summary = "全部图标的 SVG 与 PDF" if zh else "SVG and PDF for every icon"
+    grid = ('<p align="center">\n' + "\n".join(cards) + "\n</p>\n\n"
+            f"<details>\n<summary><b>{summary}</b></summary>\n\n{head}\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n</details>")
+    return grid, len(names), len(brands)
 
 
 def color_section(zh):
@@ -86,10 +109,10 @@ for p, zh in (("README.md", False), ("README.zh.md", True)):
     grid, n, b = icon_section(zh)
     head = "## 模型与厂商图标" if zh else "## Model and provider icons"
     if zh:
-        intro = f"[Lobe Icons](icons/NOTICE.md) 的 **{n} 款透明底矢量图标**，覆盖 {b} 个品牌。格子底纹表示透明。点图标打开 SVG，每格下方有同名 PDF，可直接插入 LaTeX。创作技能自带整套图标，可离线使用。"
+        intro = f"[Lobe Icons](icons/NOTICE.md) 的 **{n} 款透明底矢量图标**，覆盖 {b} 个品牌。格子底纹表示透明。点卡片打开 SVG；下方展开可看到每个图标的 SVG 和 PDF，PDF 可直接插入 LaTeX。创作技能自带整套图标，可离线使用。"
         links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>整包下载</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>来源与许可</strong></a>\n</p>'
     else:
-        intro = f"**{n} transparent vector icons for {b} brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select an icon for its SVG; each cell links the matching PDF for LaTeX. The create skill includes the full set offline."
+        intro = f"**{n} transparent vector icons for {b} brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select a card for its SVG; open the list below for every SVG and the matching PDF for LaTeX. The create skill includes the full set offline."
         links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>Credits</strong></a>\n</p>'
     body = f"{head}\n\n{intro}\n\n{grid}\n\n{links}\n\n"
     s = re.sub(re.escape(head) + r"\n.*?(?=(?:<a id=\"colors\"></a>\n\n)?<a id=\"reproductions\"></a>)", lambda m: body + color_section(zh), s, count=1, flags=re.S)

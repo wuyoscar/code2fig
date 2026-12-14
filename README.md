@@ -79,78 +79,98 @@ uv run draw.py
 
 ## Model and provider icons
 
-**76 transparent vector icons for 40 brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select an icon for its SVG; each cell links the matching PDF for LaTeX. The create skill includes the full set offline.
+**76 transparent vector icons for 40 brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select a card for its SVG; open the list below for every SVG and the matching PDF for LaTeX. The create skill includes the full set offline.
 
-<table>
-<tr>
-<td align="center"><a href="icons/svg/openai.svg"><img src="icons/tiles/openai.svg" width="30" alt="OpenAI mono"></a> <a href="icons/svg/openai-text.svg"><img src="icons/tiles/openai-text.svg" width="30" alt="OpenAI text"></a><br><sub><b>OpenAI</b><br>mono <a href="icons/svg/openai.svg">SVG</a>·<a href="icons/pdf/openai.pdf">PDF</a><br>text <a href="icons/svg/openai-text.svg">SVG</a>·<a href="icons/pdf/openai-text.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/claude-color.svg"><img src="icons/tiles/claude-color.svg" width="30" alt="Claude color"></a> <a href="icons/svg/claude.svg"><img src="icons/tiles/claude.svg" width="30" alt="Claude mono"></a><br><sub><b>Claude</b><br>color <a href="icons/svg/claude-color.svg">SVG</a>·<a href="icons/pdf/claude-color.pdf">PDF</a><br>mono <a href="icons/svg/claude.svg">SVG</a>·<a href="icons/pdf/claude.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/gemini-color.svg"><img src="icons/tiles/gemini-color.svg" width="30" alt="Gemini color"></a> <a href="icons/svg/gemini.svg"><img src="icons/tiles/gemini.svg" width="30" alt="Gemini mono"></a><br><sub><b>Gemini</b><br>color <a href="icons/svg/gemini-color.svg">SVG</a>·<a href="icons/pdf/gemini-color.pdf">PDF</a><br>mono <a href="icons/svg/gemini.svg">SVG</a>·<a href="icons/pdf/gemini.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/deepseek-color.svg"><img src="icons/tiles/deepseek-color.svg" width="30" alt="DeepSeek color"></a> <a href="icons/svg/deepseek.svg"><img src="icons/tiles/deepseek.svg" width="30" alt="DeepSeek mono"></a><br><sub><b>DeepSeek</b><br>color <a href="icons/svg/deepseek-color.svg">SVG</a>·<a href="icons/pdf/deepseek-color.pdf">PDF</a><br>mono <a href="icons/svg/deepseek.svg">SVG</a>·<a href="icons/pdf/deepseek.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/anthropic.svg"><img src="icons/tiles/anthropic.svg" width="30" alt="Anthropic mono"></a> <a href="icons/svg/anthropic-text.svg"><img src="icons/tiles/anthropic-text.svg" width="30" alt="Anthropic text"></a><br><sub><b>Anthropic</b><br>mono <a href="icons/svg/anthropic.svg">SVG</a>·<a href="icons/pdf/anthropic.pdf">PDF</a><br>text <a href="icons/svg/anthropic-text.svg">SVG</a>·<a href="icons/pdf/anthropic-text.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/qwen-color.svg"><img src="icons/tiles/qwen-color.svg" width="30" alt="Qwen color"></a> <a href="icons/svg/qwen.svg"><img src="icons/tiles/qwen.svg" width="30" alt="Qwen mono"></a><br><sub><b>Qwen</b><br>color <a href="icons/svg/qwen-color.svg">SVG</a>·<a href="icons/pdf/qwen-color.pdf">PDF</a><br>mono <a href="icons/svg/qwen.svg">SVG</a>·<a href="icons/pdf/qwen.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/kimi-color.svg"><img src="icons/tiles/kimi-color.svg" width="30" alt="Kimi color"></a> <a href="icons/svg/kimi.svg"><img src="icons/tiles/kimi.svg" width="30" alt="Kimi mono"></a><br><sub><b>Kimi</b><br>color <a href="icons/svg/kimi-color.svg">SVG</a>·<a href="icons/pdf/kimi-color.pdf">PDF</a><br>mono <a href="icons/svg/kimi.svg">SVG</a>·<a href="icons/pdf/kimi.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/grok.svg"><img src="icons/tiles/grok.svg" width="30" alt="Grok mono"></a><br><sub><b>Grok</b><br>mono <a href="icons/svg/grok.svg">SVG</a>·<a href="icons/pdf/grok.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/google-color.svg"><img src="icons/tiles/google-color.svg" width="30" alt="Google color"></a> <a href="icons/svg/google.svg"><img src="icons/tiles/google.svg" width="30" alt="Google mono"></a><br><sub><b>Google</b><br>color <a href="icons/svg/google-color.svg">SVG</a>·<a href="icons/pdf/google-color.pdf">PDF</a><br>mono <a href="icons/svg/google.svg">SVG</a>·<a href="icons/pdf/google.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/meta-color.svg"><img src="icons/tiles/meta-color.svg" width="30" alt="Meta color"></a> <a href="icons/svg/meta.svg"><img src="icons/tiles/meta.svg" width="30" alt="Meta mono"></a><br><sub><b>Meta</b><br>color <a href="icons/svg/meta-color.svg">SVG</a>·<a href="icons/pdf/meta-color.pdf">PDF</a><br>mono <a href="icons/svg/meta.svg">SVG</a>·<a href="icons/pdf/meta.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/mistral-color.svg"><img src="icons/tiles/mistral-color.svg" width="30" alt="Mistral color"></a> <a href="icons/svg/mistral.svg"><img src="icons/tiles/mistral.svg" width="30" alt="Mistral mono"></a><br><sub><b>Mistral</b><br>color <a href="icons/svg/mistral-color.svg">SVG</a>·<a href="icons/pdf/mistral-color.pdf">PDF</a><br>mono <a href="icons/svg/mistral.svg">SVG</a>·<a href="icons/pdf/mistral.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/xai.svg"><img src="icons/tiles/xai.svg" width="30" alt="xAI mono"></a> <a href="icons/svg/xai-text.svg"><img src="icons/tiles/xai-text.svg" width="30" alt="xAI text"></a><br><sub><b>xAI</b><br>mono <a href="icons/svg/xai.svg">SVG</a>·<a href="icons/pdf/xai.pdf">PDF</a><br>text <a href="icons/svg/xai-text.svg">SVG</a>·<a href="icons/pdf/xai-text.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/cohere-color.svg"><img src="icons/tiles/cohere-color.svg" width="30" alt="Cohere color"></a> <a href="icons/svg/cohere.svg"><img src="icons/tiles/cohere.svg" width="30" alt="Cohere mono"></a><br><sub><b>Cohere</b><br>color <a href="icons/svg/cohere-color.svg">SVG</a>·<a href="icons/pdf/cohere-color.pdf">PDF</a><br>mono <a href="icons/svg/cohere.svg">SVG</a>·<a href="icons/pdf/cohere.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/copilot-color.svg"><img src="icons/tiles/copilot-color.svg" width="30" alt="Copilot color"></a> <a href="icons/svg/copilot.svg"><img src="icons/tiles/copilot.svg" width="30" alt="Copilot mono"></a><br><sub><b>Copilot</b><br>color <a href="icons/svg/copilot-color.svg">SVG</a>·<a href="icons/pdf/copilot-color.pdf">PDF</a><br>mono <a href="icons/svg/copilot.svg">SVG</a>·<a href="icons/pdf/copilot.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/perplexity-color.svg"><img src="icons/tiles/perplexity-color.svg" width="30" alt="Perplexity color"></a> <a href="icons/svg/perplexity.svg"><img src="icons/tiles/perplexity.svg" width="30" alt="Perplexity mono"></a><br><sub><b>Perplexity</b><br>color <a href="icons/svg/perplexity-color.svg">SVG</a>·<a href="icons/pdf/perplexity-color.pdf">PDF</a><br>mono <a href="icons/svg/perplexity.svg">SVG</a>·<a href="icons/pdf/perplexity.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/huggingface-color.svg"><img src="icons/tiles/huggingface-color.svg" width="30" alt="Hugging Face color"></a> <a href="icons/svg/huggingface.svg"><img src="icons/tiles/huggingface.svg" width="30" alt="Hugging Face mono"></a><br><sub><b>Hugging Face</b><br>color <a href="icons/svg/huggingface-color.svg">SVG</a>·<a href="icons/pdf/huggingface-color.pdf">PDF</a><br>mono <a href="icons/svg/huggingface.svg">SVG</a>·<a href="icons/pdf/huggingface.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/alibaba-color.svg"><img src="icons/tiles/alibaba-color.svg" width="30" alt="Alibaba color"></a> <a href="icons/svg/alibaba.svg"><img src="icons/tiles/alibaba.svg" width="30" alt="Alibaba mono"></a><br><sub><b>Alibaba</b><br>color <a href="icons/svg/alibaba-color.svg">SVG</a>·<a href="icons/pdf/alibaba-color.pdf">PDF</a><br>mono <a href="icons/svg/alibaba.svg">SVG</a>·<a href="icons/pdf/alibaba.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/apple.svg"><img src="icons/tiles/apple.svg" width="30" alt="Apple mono"></a><br><sub><b>Apple</b><br>mono <a href="icons/svg/apple.svg">SVG</a>·<a href="icons/pdf/apple.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/azureai-color.svg"><img src="icons/tiles/azureai-color.svg" width="30" alt="Azure AI color"></a> <a href="icons/svg/azureai.svg"><img src="icons/tiles/azureai.svg" width="30" alt="Azure AI mono"></a><br><sub><b>Azure AI</b><br>color <a href="icons/svg/azureai-color.svg">SVG</a>·<a href="icons/pdf/azureai-color.pdf">PDF</a><br>mono <a href="icons/svg/azureai.svg">SVG</a>·<a href="icons/pdf/azureai.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/baichuan-color.svg"><img src="icons/tiles/baichuan-color.svg" width="30" alt="Baichuan color"></a> <a href="icons/svg/baichuan.svg"><img src="icons/tiles/baichuan.svg" width="30" alt="Baichuan mono"></a><br><sub><b>Baichuan</b><br>color <a href="icons/svg/baichuan-color.svg">SVG</a>·<a href="icons/pdf/baichuan-color.pdf">PDF</a><br>mono <a href="icons/svg/baichuan.svg">SVG</a>·<a href="icons/pdf/baichuan.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/baidu-color.svg"><img src="icons/tiles/baidu-color.svg" width="30" alt="Baidu color"></a> <a href="icons/svg/baidu.svg"><img src="icons/tiles/baidu.svg" width="30" alt="Baidu mono"></a><br><sub><b>Baidu</b><br>color <a href="icons/svg/baidu-color.svg">SVG</a>·<a href="icons/pdf/baidu-color.pdf">PDF</a><br>mono <a href="icons/svg/baidu.svg">SVG</a>·<a href="icons/pdf/baidu.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/bedrock-color.svg"><img src="icons/tiles/bedrock-color.svg" width="30" alt="Bedrock color"></a> <a href="icons/svg/bedrock.svg"><img src="icons/tiles/bedrock.svg" width="30" alt="Bedrock mono"></a><br><sub><b>Bedrock</b><br>color <a href="icons/svg/bedrock-color.svg">SVG</a>·<a href="icons/pdf/bedrock-color.pdf">PDF</a><br>mono <a href="icons/svg/bedrock.svg">SVG</a>·<a href="icons/pdf/bedrock.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/bytedance-color.svg"><img src="icons/tiles/bytedance-color.svg" width="30" alt="ByteDance color"></a> <a href="icons/svg/bytedance.svg"><img src="icons/tiles/bytedance.svg" width="30" alt="ByteDance mono"></a><br><sub><b>ByteDance</b><br>color <a href="icons/svg/bytedance-color.svg">SVG</a>·<a href="icons/pdf/bytedance-color.pdf">PDF</a><br>mono <a href="icons/svg/bytedance.svg">SVG</a>·<a href="icons/pdf/bytedance.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/chatglm-color.svg"><img src="icons/tiles/chatglm-color.svg" width="30" alt="ChatGLM color"></a> <a href="icons/svg/chatglm.svg"><img src="icons/tiles/chatglm.svg" width="30" alt="ChatGLM mono"></a><br><sub><b>ChatGLM</b><br>color <a href="icons/svg/chatglm-color.svg">SVG</a>·<a href="icons/pdf/chatglm-color.pdf">PDF</a><br>mono <a href="icons/svg/chatglm.svg">SVG</a>·<a href="icons/pdf/chatglm.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/doubao-color.svg"><img src="icons/tiles/doubao-color.svg" width="30" alt="Doubao color"></a> <a href="icons/svg/doubao.svg"><img src="icons/tiles/doubao.svg" width="30" alt="Doubao mono"></a><br><sub><b>Doubao</b><br>color <a href="icons/svg/doubao-color.svg">SVG</a>·<a href="icons/pdf/doubao-color.pdf">PDF</a><br>mono <a href="icons/svg/doubao.svg">SVG</a>·<a href="icons/pdf/doubao.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/gemma-color.svg"><img src="icons/tiles/gemma-color.svg" width="30" alt="Gemma color"></a> <a href="icons/svg/gemma.svg"><img src="icons/tiles/gemma.svg" width="30" alt="Gemma mono"></a><br><sub><b>Gemma</b><br>color <a href="icons/svg/gemma-color.svg">SVG</a>·<a href="icons/pdf/gemma-color.pdf">PDF</a><br>mono <a href="icons/svg/gemma.svg">SVG</a>·<a href="icons/pdf/gemma.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/hunyuan-color.svg"><img src="icons/tiles/hunyuan-color.svg" width="30" alt="Hunyuan color"></a> <a href="icons/svg/hunyuan.svg"><img src="icons/tiles/hunyuan.svg" width="30" alt="Hunyuan mono"></a><br><sub><b>Hunyuan</b><br>color <a href="icons/svg/hunyuan-color.svg">SVG</a>·<a href="icons/pdf/hunyuan-color.pdf">PDF</a><br>mono <a href="icons/svg/hunyuan.svg">SVG</a>·<a href="icons/pdf/hunyuan.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/iflytekcloud-color.svg"><img src="icons/tiles/iflytekcloud-color.svg" width="30" alt="iFLYTEK Cloud color"></a> <a href="icons/svg/iflytekcloud.svg"><img src="icons/tiles/iflytekcloud.svg" width="30" alt="iFLYTEK Cloud mono"></a><br><sub><b>iFLYTEK Cloud</b><br>color <a href="icons/svg/iflytekcloud-color.svg">SVG</a>·<a href="icons/pdf/iflytekcloud-color.pdf">PDF</a><br>mono <a href="icons/svg/iflytekcloud.svg">SVG</a>·<a href="icons/pdf/iflytekcloud.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/metaai-color.svg"><img src="icons/tiles/metaai-color.svg" width="30" alt="Meta AI color"></a> <a href="icons/svg/metaai.svg"><img src="icons/tiles/metaai.svg" width="30" alt="Meta AI mono"></a><br><sub><b>Meta AI</b><br>color <a href="icons/svg/metaai-color.svg">SVG</a>·<a href="icons/pdf/metaai-color.pdf">PDF</a><br>mono <a href="icons/svg/metaai.svg">SVG</a>·<a href="icons/pdf/metaai.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/microsoft-color.svg"><img src="icons/tiles/microsoft-color.svg" width="30" alt="Microsoft color"></a> <a href="icons/svg/microsoft.svg"><img src="icons/tiles/microsoft.svg" width="30" alt="Microsoft mono"></a><br><sub><b>Microsoft</b><br>color <a href="icons/svg/microsoft-color.svg">SVG</a>·<a href="icons/pdf/microsoft-color.pdf">PDF</a><br>mono <a href="icons/svg/microsoft.svg">SVG</a>·<a href="icons/pdf/microsoft.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/midjourney.svg"><img src="icons/tiles/midjourney.svg" width="30" alt="Midjourney mono"></a><br><sub><b>Midjourney</b><br>mono <a href="icons/svg/midjourney.svg">SVG</a>·<a href="icons/pdf/midjourney.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/minimax-color.svg"><img src="icons/tiles/minimax-color.svg" width="30" alt="MiniMax color"></a> <a href="icons/svg/minimax.svg"><img src="icons/tiles/minimax.svg" width="30" alt="MiniMax mono"></a><br><sub><b>MiniMax</b><br>color <a href="icons/svg/minimax-color.svg">SVG</a>·<a href="icons/pdf/minimax-color.pdf">PDF</a><br>mono <a href="icons/svg/minimax.svg">SVG</a>·<a href="icons/pdf/minimax.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/moonshot.svg"><img src="icons/tiles/moonshot.svg" width="30" alt="Moonshot AI mono"></a><br><sub><b>Moonshot AI</b><br>mono <a href="icons/svg/moonshot.svg">SVG</a>·<a href="icons/pdf/moonshot.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/nvidia-color.svg"><img src="icons/tiles/nvidia-color.svg" width="30" alt="NVIDIA color"></a> <a href="icons/svg/nvidia.svg"><img src="icons/tiles/nvidia.svg" width="30" alt="NVIDIA mono"></a><br><sub><b>NVIDIA</b><br>color <a href="icons/svg/nvidia-color.svg">SVG</a>·<a href="icons/pdf/nvidia-color.pdf">PDF</a><br>mono <a href="icons/svg/nvidia.svg">SVG</a>·<a href="icons/pdf/nvidia.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/spark-color.svg"><img src="icons/tiles/spark-color.svg" width="30" alt="Spark color"></a> <a href="icons/svg/spark.svg"><img src="icons/tiles/spark.svg" width="30" alt="Spark mono"></a><br><sub><b>Spark</b><br>color <a href="icons/svg/spark-color.svg">SVG</a>·<a href="icons/pdf/spark-color.pdf">PDF</a><br>mono <a href="icons/svg/spark.svg">SVG</a>·<a href="icons/pdf/spark.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/stability-color.svg"><img src="icons/tiles/stability-color.svg" width="30" alt="Stability color"></a> <a href="icons/svg/stability.svg"><img src="icons/tiles/stability.svg" width="30" alt="Stability mono"></a><br><sub><b>Stability</b><br>color <a href="icons/svg/stability-color.svg">SVG</a>·<a href="icons/pdf/stability-color.pdf">PDF</a><br>mono <a href="icons/svg/stability.svg">SVG</a>·<a href="icons/pdf/stability.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/stepfun-color.svg"><img src="icons/tiles/stepfun-color.svg" width="30" alt="StepFun color"></a> <a href="icons/svg/stepfun.svg"><img src="icons/tiles/stepfun.svg" width="30" alt="StepFun mono"></a><br><sub><b>StepFun</b><br>color <a href="icons/svg/stepfun-color.svg">SVG</a>·<a href="icons/pdf/stepfun-color.pdf">PDF</a><br>mono <a href="icons/svg/stepfun.svg">SVG</a>·<a href="icons/pdf/stepfun.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/tencent-color.svg"><img src="icons/tiles/tencent-color.svg" width="30" alt="Tencent color"></a> <a href="icons/svg/tencent.svg"><img src="icons/tiles/tencent.svg" width="30" alt="Tencent mono"></a><br><sub><b>Tencent</b><br>color <a href="icons/svg/tencent-color.svg">SVG</a>·<a href="icons/pdf/tencent-color.pdf">PDF</a><br>mono <a href="icons/svg/tencent.svg">SVG</a>·<a href="icons/pdf/tencent.pdf">PDF</a></sub></td>
-<td align="center"><a href="icons/svg/yi-color.svg"><img src="icons/tiles/yi-color.svg" width="30" alt="Yi color"></a> <a href="icons/svg/yi.svg"><img src="icons/tiles/yi.svg" width="30" alt="Yi mono"></a><br><sub><b>Yi</b><br>color <a href="icons/svg/yi-color.svg">SVG</a>·<a href="icons/pdf/yi-color.pdf">PDF</a><br>mono <a href="icons/svg/yi.svg">SVG</a>·<a href="icons/pdf/yi.pdf">PDF</a></sub></td>
-</tr>
-<tr>
-<td align="center"><a href="icons/svg/zhipu-color.svg"><img src="icons/tiles/zhipu-color.svg" width="30" alt="Zhipu color"></a> <a href="icons/svg/zhipu.svg"><img src="icons/tiles/zhipu.svg" width="30" alt="Zhipu mono"></a><br><sub><b>Zhipu</b><br>color <a href="icons/svg/zhipu-color.svg">SVG</a>·<a href="icons/pdf/zhipu-color.pdf">PDF</a><br>mono <a href="icons/svg/zhipu.svg">SVG</a>·<a href="icons/pdf/zhipu.pdf">PDF</a></sub></td>
-</tr>
-</table>
+<p align="center">
+<a href="icons/svg/openai.svg"><img src="icons/cards/openai.svg" width="150" alt="OpenAI"></a>
+<a href="icons/svg/claude-color.svg"><img src="icons/cards/claude.svg" width="150" alt="Claude"></a>
+<a href="icons/svg/gemini-color.svg"><img src="icons/cards/gemini.svg" width="150" alt="Gemini"></a>
+<a href="icons/svg/deepseek-color.svg"><img src="icons/cards/deepseek.svg" width="150" alt="DeepSeek"></a>
+<a href="icons/svg/anthropic.svg"><img src="icons/cards/anthropic.svg" width="150" alt="Anthropic"></a>
+<a href="icons/svg/qwen-color.svg"><img src="icons/cards/qwen.svg" width="150" alt="Qwen"></a>
+<a href="icons/svg/kimi-color.svg"><img src="icons/cards/kimi.svg" width="150" alt="Kimi"></a>
+<a href="icons/svg/grok.svg"><img src="icons/cards/grok.svg" width="150" alt="Grok"></a>
+<a href="icons/svg/google-color.svg"><img src="icons/cards/google.svg" width="150" alt="Google"></a>
+<a href="icons/svg/meta-color.svg"><img src="icons/cards/meta.svg" width="150" alt="Meta"></a>
+<a href="icons/svg/mistral-color.svg"><img src="icons/cards/mistral.svg" width="150" alt="Mistral"></a>
+<a href="icons/svg/xai.svg"><img src="icons/cards/xai.svg" width="150" alt="xAI"></a>
+<a href="icons/svg/cohere-color.svg"><img src="icons/cards/cohere.svg" width="150" alt="Cohere"></a>
+<a href="icons/svg/copilot-color.svg"><img src="icons/cards/copilot.svg" width="150" alt="Copilot"></a>
+<a href="icons/svg/perplexity-color.svg"><img src="icons/cards/perplexity.svg" width="150" alt="Perplexity"></a>
+<a href="icons/svg/huggingface-color.svg"><img src="icons/cards/hugging-face.svg" width="150" alt="Hugging Face"></a>
+<a href="icons/svg/alibaba-color.svg"><img src="icons/cards/alibaba.svg" width="150" alt="Alibaba"></a>
+<a href="icons/svg/apple.svg"><img src="icons/cards/apple.svg" width="150" alt="Apple"></a>
+<a href="icons/svg/azureai-color.svg"><img src="icons/cards/azure-ai.svg" width="150" alt="Azure AI"></a>
+<a href="icons/svg/baichuan-color.svg"><img src="icons/cards/baichuan.svg" width="150" alt="Baichuan"></a>
+<a href="icons/svg/baidu-color.svg"><img src="icons/cards/baidu.svg" width="150" alt="Baidu"></a>
+<a href="icons/svg/bedrock-color.svg"><img src="icons/cards/bedrock.svg" width="150" alt="Bedrock"></a>
+<a href="icons/svg/bytedance-color.svg"><img src="icons/cards/bytedance.svg" width="150" alt="ByteDance"></a>
+<a href="icons/svg/chatglm-color.svg"><img src="icons/cards/chatglm.svg" width="150" alt="ChatGLM"></a>
+<a href="icons/svg/doubao-color.svg"><img src="icons/cards/doubao.svg" width="150" alt="Doubao"></a>
+<a href="icons/svg/gemma-color.svg"><img src="icons/cards/gemma.svg" width="150" alt="Gemma"></a>
+<a href="icons/svg/hunyuan-color.svg"><img src="icons/cards/hunyuan.svg" width="150" alt="Hunyuan"></a>
+<a href="icons/svg/iflytekcloud-color.svg"><img src="icons/cards/iflytek-cloud.svg" width="150" alt="iFLYTEK Cloud"></a>
+<a href="icons/svg/metaai-color.svg"><img src="icons/cards/meta-ai.svg" width="150" alt="Meta AI"></a>
+<a href="icons/svg/microsoft-color.svg"><img src="icons/cards/microsoft.svg" width="150" alt="Microsoft"></a>
+<a href="icons/svg/midjourney.svg"><img src="icons/cards/midjourney.svg" width="150" alt="Midjourney"></a>
+<a href="icons/svg/minimax-color.svg"><img src="icons/cards/minimax.svg" width="150" alt="MiniMax"></a>
+<a href="icons/svg/moonshot.svg"><img src="icons/cards/moonshot-ai.svg" width="150" alt="Moonshot AI"></a>
+<a href="icons/svg/nvidia-color.svg"><img src="icons/cards/nvidia.svg" width="150" alt="NVIDIA"></a>
+<a href="icons/svg/spark-color.svg"><img src="icons/cards/spark.svg" width="150" alt="Spark"></a>
+<a href="icons/svg/stability-color.svg"><img src="icons/cards/stability.svg" width="150" alt="Stability"></a>
+<a href="icons/svg/stepfun-color.svg"><img src="icons/cards/stepfun.svg" width="150" alt="StepFun"></a>
+<a href="icons/svg/tencent-color.svg"><img src="icons/cards/tencent.svg" width="150" alt="Tencent"></a>
+<a href="icons/svg/yi-color.svg"><img src="icons/cards/yi.svg" width="150" alt="Yi"></a>
+<a href="icons/svg/zhipu-color.svg"><img src="icons/cards/zhipu.svg" width="150" alt="Zhipu"></a>
+</p>
+
+<details>
+<summary><b>SVG and PDF for every icon</b></summary>
+
+| Brand | Color | Mono | Wordmark |
+|---|---|---|---|
+| **OpenAI** | — | <a href="icons/svg/openai.svg">SVG</a> · <a href="icons/pdf/openai.pdf">PDF</a> | <a href="icons/svg/openai-text.svg">SVG</a> · <a href="icons/pdf/openai-text.pdf">PDF</a> |
+| **Claude** | <a href="icons/svg/claude-color.svg">SVG</a> · <a href="icons/pdf/claude-color.pdf">PDF</a> | <a href="icons/svg/claude.svg">SVG</a> · <a href="icons/pdf/claude.pdf">PDF</a> | — |
+| **Gemini** | <a href="icons/svg/gemini-color.svg">SVG</a> · <a href="icons/pdf/gemini-color.pdf">PDF</a> | <a href="icons/svg/gemini.svg">SVG</a> · <a href="icons/pdf/gemini.pdf">PDF</a> | — |
+| **DeepSeek** | <a href="icons/svg/deepseek-color.svg">SVG</a> · <a href="icons/pdf/deepseek-color.pdf">PDF</a> | <a href="icons/svg/deepseek.svg">SVG</a> · <a href="icons/pdf/deepseek.pdf">PDF</a> | — |
+| **Anthropic** | — | <a href="icons/svg/anthropic.svg">SVG</a> · <a href="icons/pdf/anthropic.pdf">PDF</a> | <a href="icons/svg/anthropic-text.svg">SVG</a> · <a href="icons/pdf/anthropic-text.pdf">PDF</a> |
+| **Qwen** | <a href="icons/svg/qwen-color.svg">SVG</a> · <a href="icons/pdf/qwen-color.pdf">PDF</a> | <a href="icons/svg/qwen.svg">SVG</a> · <a href="icons/pdf/qwen.pdf">PDF</a> | — |
+| **Kimi** | <a href="icons/svg/kimi-color.svg">SVG</a> · <a href="icons/pdf/kimi-color.pdf">PDF</a> | <a href="icons/svg/kimi.svg">SVG</a> · <a href="icons/pdf/kimi.pdf">PDF</a> | — |
+| **Grok** | — | <a href="icons/svg/grok.svg">SVG</a> · <a href="icons/pdf/grok.pdf">PDF</a> | — |
+| **Google** | <a href="icons/svg/google-color.svg">SVG</a> · <a href="icons/pdf/google-color.pdf">PDF</a> | <a href="icons/svg/google.svg">SVG</a> · <a href="icons/pdf/google.pdf">PDF</a> | — |
+| **Meta** | <a href="icons/svg/meta-color.svg">SVG</a> · <a href="icons/pdf/meta-color.pdf">PDF</a> | <a href="icons/svg/meta.svg">SVG</a> · <a href="icons/pdf/meta.pdf">PDF</a> | — |
+| **Mistral** | <a href="icons/svg/mistral-color.svg">SVG</a> · <a href="icons/pdf/mistral-color.pdf">PDF</a> | <a href="icons/svg/mistral.svg">SVG</a> · <a href="icons/pdf/mistral.pdf">PDF</a> | — |
+| **xAI** | — | <a href="icons/svg/xai.svg">SVG</a> · <a href="icons/pdf/xai.pdf">PDF</a> | <a href="icons/svg/xai-text.svg">SVG</a> · <a href="icons/pdf/xai-text.pdf">PDF</a> |
+| **Cohere** | <a href="icons/svg/cohere-color.svg">SVG</a> · <a href="icons/pdf/cohere-color.pdf">PDF</a> | <a href="icons/svg/cohere.svg">SVG</a> · <a href="icons/pdf/cohere.pdf">PDF</a> | — |
+| **Copilot** | <a href="icons/svg/copilot-color.svg">SVG</a> · <a href="icons/pdf/copilot-color.pdf">PDF</a> | <a href="icons/svg/copilot.svg">SVG</a> · <a href="icons/pdf/copilot.pdf">PDF</a> | — |
+| **Perplexity** | <a href="icons/svg/perplexity-color.svg">SVG</a> · <a href="icons/pdf/perplexity-color.pdf">PDF</a> | <a href="icons/svg/perplexity.svg">SVG</a> · <a href="icons/pdf/perplexity.pdf">PDF</a> | — |
+| **Hugging Face** | <a href="icons/svg/huggingface-color.svg">SVG</a> · <a href="icons/pdf/huggingface-color.pdf">PDF</a> | <a href="icons/svg/huggingface.svg">SVG</a> · <a href="icons/pdf/huggingface.pdf">PDF</a> | — |
+| **Alibaba** | <a href="icons/svg/alibaba-color.svg">SVG</a> · <a href="icons/pdf/alibaba-color.pdf">PDF</a> | <a href="icons/svg/alibaba.svg">SVG</a> · <a href="icons/pdf/alibaba.pdf">PDF</a> | — |
+| **Apple** | — | <a href="icons/svg/apple.svg">SVG</a> · <a href="icons/pdf/apple.pdf">PDF</a> | — |
+| **Azure AI** | <a href="icons/svg/azureai-color.svg">SVG</a> · <a href="icons/pdf/azureai-color.pdf">PDF</a> | <a href="icons/svg/azureai.svg">SVG</a> · <a href="icons/pdf/azureai.pdf">PDF</a> | — |
+| **Baichuan** | <a href="icons/svg/baichuan-color.svg">SVG</a> · <a href="icons/pdf/baichuan-color.pdf">PDF</a> | <a href="icons/svg/baichuan.svg">SVG</a> · <a href="icons/pdf/baichuan.pdf">PDF</a> | — |
+| **Baidu** | <a href="icons/svg/baidu-color.svg">SVG</a> · <a href="icons/pdf/baidu-color.pdf">PDF</a> | <a href="icons/svg/baidu.svg">SVG</a> · <a href="icons/pdf/baidu.pdf">PDF</a> | — |
+| **Bedrock** | <a href="icons/svg/bedrock-color.svg">SVG</a> · <a href="icons/pdf/bedrock-color.pdf">PDF</a> | <a href="icons/svg/bedrock.svg">SVG</a> · <a href="icons/pdf/bedrock.pdf">PDF</a> | — |
+| **ByteDance** | <a href="icons/svg/bytedance-color.svg">SVG</a> · <a href="icons/pdf/bytedance-color.pdf">PDF</a> | <a href="icons/svg/bytedance.svg">SVG</a> · <a href="icons/pdf/bytedance.pdf">PDF</a> | — |
+| **ChatGLM** | <a href="icons/svg/chatglm-color.svg">SVG</a> · <a href="icons/pdf/chatglm-color.pdf">PDF</a> | <a href="icons/svg/chatglm.svg">SVG</a> · <a href="icons/pdf/chatglm.pdf">PDF</a> | — |
+| **Doubao** | <a href="icons/svg/doubao-color.svg">SVG</a> · <a href="icons/pdf/doubao-color.pdf">PDF</a> | <a href="icons/svg/doubao.svg">SVG</a> · <a href="icons/pdf/doubao.pdf">PDF</a> | — |
+| **Gemma** | <a href="icons/svg/gemma-color.svg">SVG</a> · <a href="icons/pdf/gemma-color.pdf">PDF</a> | <a href="icons/svg/gemma.svg">SVG</a> · <a href="icons/pdf/gemma.pdf">PDF</a> | — |
+| **Hunyuan** | <a href="icons/svg/hunyuan-color.svg">SVG</a> · <a href="icons/pdf/hunyuan-color.pdf">PDF</a> | <a href="icons/svg/hunyuan.svg">SVG</a> · <a href="icons/pdf/hunyuan.pdf">PDF</a> | — |
+| **iFLYTEK Cloud** | <a href="icons/svg/iflytekcloud-color.svg">SVG</a> · <a href="icons/pdf/iflytekcloud-color.pdf">PDF</a> | <a href="icons/svg/iflytekcloud.svg">SVG</a> · <a href="icons/pdf/iflytekcloud.pdf">PDF</a> | — |
+| **Meta AI** | <a href="icons/svg/metaai-color.svg">SVG</a> · <a href="icons/pdf/metaai-color.pdf">PDF</a> | <a href="icons/svg/metaai.svg">SVG</a> · <a href="icons/pdf/metaai.pdf">PDF</a> | — |
+| **Microsoft** | <a href="icons/svg/microsoft-color.svg">SVG</a> · <a href="icons/pdf/microsoft-color.pdf">PDF</a> | <a href="icons/svg/microsoft.svg">SVG</a> · <a href="icons/pdf/microsoft.pdf">PDF</a> | — |
+| **Midjourney** | — | <a href="icons/svg/midjourney.svg">SVG</a> · <a href="icons/pdf/midjourney.pdf">PDF</a> | — |
+| **MiniMax** | <a href="icons/svg/minimax-color.svg">SVG</a> · <a href="icons/pdf/minimax-color.pdf">PDF</a> | <a href="icons/svg/minimax.svg">SVG</a> · <a href="icons/pdf/minimax.pdf">PDF</a> | — |
+| **Moonshot AI** | — | <a href="icons/svg/moonshot.svg">SVG</a> · <a href="icons/pdf/moonshot.pdf">PDF</a> | — |
+| **NVIDIA** | <a href="icons/svg/nvidia-color.svg">SVG</a> · <a href="icons/pdf/nvidia-color.pdf">PDF</a> | <a href="icons/svg/nvidia.svg">SVG</a> · <a href="icons/pdf/nvidia.pdf">PDF</a> | — |
+| **Spark** | <a href="icons/svg/spark-color.svg">SVG</a> · <a href="icons/pdf/spark-color.pdf">PDF</a> | <a href="icons/svg/spark.svg">SVG</a> · <a href="icons/pdf/spark.pdf">PDF</a> | — |
+| **Stability** | <a href="icons/svg/stability-color.svg">SVG</a> · <a href="icons/pdf/stability-color.pdf">PDF</a> | <a href="icons/svg/stability.svg">SVG</a> · <a href="icons/pdf/stability.pdf">PDF</a> | — |
+| **StepFun** | <a href="icons/svg/stepfun-color.svg">SVG</a> · <a href="icons/pdf/stepfun-color.pdf">PDF</a> | <a href="icons/svg/stepfun.svg">SVG</a> · <a href="icons/pdf/stepfun.pdf">PDF</a> | — |
+| **Tencent** | <a href="icons/svg/tencent-color.svg">SVG</a> · <a href="icons/pdf/tencent-color.pdf">PDF</a> | <a href="icons/svg/tencent.svg">SVG</a> · <a href="icons/pdf/tencent.pdf">PDF</a> | — |
+| **Yi** | <a href="icons/svg/yi-color.svg">SVG</a> · <a href="icons/pdf/yi-color.pdf">PDF</a> | <a href="icons/svg/yi.svg">SVG</a> · <a href="icons/pdf/yi.pdf">PDF</a> | — |
+| **Zhipu** | <a href="icons/svg/zhipu-color.svg">SVG</a> · <a href="icons/pdf/zhipu-color.pdf">PDF</a> | <a href="icons/svg/zhipu.svg">SVG</a> · <a href="icons/pdf/zhipu.pdf">PDF</a> | — |
+
+</details>
 
 <p align="center">
   <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>Credits</strong></a>
