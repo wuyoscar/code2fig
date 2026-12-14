@@ -187,6 +187,50 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · 图 3</a></strong> · 生成、验证与演化三个子系统<br><sub><a href="https://arxiv.org/abs/2602.08990">论文</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="examples/internagent-1.5/figure.svg">SVG</a> · <a href="examples/internagent-1.5/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
+<a id="pair-isc-framework"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/ref/isc-framework.webp" width="100%" alt="ISC · 图 2 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/isc-framework/figure.pdf"><img src="assets/isc-framework.webp" width="100%" alt="ISC · 图 2 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · 图 2</a></strong> · 智能体工作区<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">论文</a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="examples/isc-framework/figure.svg">SVG</a> · <a href="examples/isc-framework/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-isc-agents"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/ref/isc-agents.webp" width="100%" alt="ISC · 图 1 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/isc-agents/figure.pdf"><img src="assets/isc-agents.webp" width="100%" alt="ISC · 图 1 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · 图 1</a></strong> · 对话与自主编辑<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">论文</a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="examples/isc-agents/figure.svg">SVG</a> · <a href="examples/isc-agents/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-agentoccam"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · 图 1 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/agentoccam/figure.pdf"><img src="assets/agentoccam.webp" width="100%" alt="AgentOccam · 图 1 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · 图 1</a></strong> · 动作与观察空间对齐<br><sub><a href="https://arxiv.org/abs/2410.13825">论文</a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="examples/agentoccam/figure.svg">SVG</a> · <a href="examples/agentoccam/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-cua-lite"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/ref/cua-lite.webp" width="100%" alt="CUA-Lite · 图 1 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/cua-lite/figure.pdf"><img src="assets/cua-lite.webp" width="100%" alt="CUA-Lite · 图 1 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · 图 1</a></strong> · 环境交互轨迹<br><sub><a href="https://arxiv.org/abs/2610.26071v1">论文</a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="examples/cua-lite/figure.svg">SVG</a> · <a href="examples/cua-lite/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
 ### 基准与数据流程
 
 <a id="pair-multitrust"></a>
@@ -220,6 +264,28 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <td align="center" valign="middle"><a href="examples/stegomemory/figure.pdf"><img src="assets/stegomemory.webp" width="100%" alt="StegoMemory · 图 3 — 代码生成"></a></td>
 </tr>
 <tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · 图 3</a></strong> · 针对智能体记忆的攻击与基准<br><sub><a href="https://arxiv.org/abs/2610.04589">论文</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="examples/stegomemory/figure.svg">SVG</a> · <a href="examples/stegomemory/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-litmus"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/ref/litmus.webp" width="100%" alt="LITMUS · 图 2 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/litmus/figure.pdf"><img src="assets/litmus.webp" width="100%" alt="LITMUS · 图 2 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · 图 2</a></strong> · 数据集结构<br><sub><a href="https://arxiv.org/abs/2605.10779">论文</a> · <a href="examples/litmus/draw.py">Python</a> · <a href="examples/litmus/figure.svg">SVG</a> · <a href="examples/litmus/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-safepro-stages"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · 图 2 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/safepro-stages/figure.pdf"><img src="assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · 图 2 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · 图 2</a></strong> · 六阶段流程<br><sub><a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
 ### 表格
@@ -281,6 +347,39 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <tr><td colspan="2" align="center"><strong><a href="examples/cell-synergy/">Cell synergy · 图 1</a></strong> · CFM 中的融合：流程、下游任务与信息分解<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">论文</a> · <a href="examples/cell-synergy/draw.py">Python</a> · <a href="examples/cell-synergy/figure.svg">SVG</a> · <a href="examples/cell-synergy/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
+<a id="pair-textgrad"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/ref/textgrad.webp" width="100%" alt="TextGrad · 图 1 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/textgrad/figure.pdf"><img src="assets/textgrad.webp" width="100%" alt="TextGrad · 图 1 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · 图 1</a></strong> · 语言梯度<br><sub><a href="https://www.nature.com/articles/s41586-025-08661-4">论文</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-flow-grpo"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/flow-grpo/tikz.pdf"><img src="assets/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · 图 4</a></strong> · 分组轨迹与反馈<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="examples/flow-grpo/draw.tex">TikZ</a> · <a href="examples/flow-grpo/draw.py">Python 版</a> · <a href="examples/flow-grpo/tikz.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-safepro-loops"></a>
+
+<table>
+<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · 图 4 — 论文原图"></a></td>
+<td align="center" valign="middle"><a href="examples/safepro-loops/figure.pdf"><img src="assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · 图 4 — 代码生成"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · 图 4</a></strong> · 双层反馈<br><sub><a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
 <a id="gallery"></a>
 
 ## 论文图模板
@@ -308,17 +407,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <tr><td colspan="2" align="center"><strong><a href="examples/browsergym/">BrowserGym · 图 1</a></strong> · 浏览器嵌套架构<br><sub><a href="https://arxiv.org/abs/2412.05467">论文</a> · <a href="examples/browsergym/draw.py">Python</a> · <a href="examples/browsergym/figure.svg">SVG</a> · <a href="examples/browsergym/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
-<a id="pair-isc-framework"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/ref/isc-framework.webp" width="100%" alt="ISC · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/isc-framework/figure.pdf"><img src="assets/isc-framework.webp" width="100%" alt="ISC · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · 图 2</a></strong> · 智能体工作区<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">论文</a> · <a href="examples/isc-framework/draw.py">Python</a> · <a href="examples/isc-framework/figure.svg">SVG</a> · <a href="examples/isc-framework/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
 <a id="pair-pace"></a>
 
 <table>
@@ -339,17 +427,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <td align="center" valign="middle"><a href="examples/agentflow/figure.pdf"><img src="assets/agentflow.webp" width="100%" alt="AgentFlow · 图 2 — 代码生成"></a></td>
 </tr>
 <tr><td colspan="2" align="center"><strong><a href="examples/agentflow/">AgentFlow · 图 2</a></strong> · 多轮交互<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="examples/agentflow/draw.py">Python</a> · <a href="examples/agentflow/figure.svg">SVG</a> · <a href="examples/agentflow/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-cua-lite"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/ref/cua-lite.webp" width="100%" alt="CUA-Lite · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/cua-lite/figure.pdf"><img src="assets/cua-lite.webp" width="100%" alt="CUA-Lite · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · 图 1</a></strong> · 环境交互轨迹<br><sub><a href="https://arxiv.org/abs/2610.26071v1">论文</a> · <a href="examples/cua-lite/draw.py">Python</a> · <a href="examples/cua-lite/figure.svg">SVG</a> · <a href="examples/cua-lite/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
 同类模板 · [模态融合与信息分解](#pair-cell-synergy)
@@ -450,28 +527,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <tr><td colspan="2" align="center"><strong><a href="examples/gui-agents/">GUI agent survey · 图 1</a></strong> · 跨应用文档工作流<br><sub><a href="https://arxiv.org/abs/2411.18279">论文</a> · <a href="examples/gui-agents/draw.py">Python</a> · <a href="examples/gui-agents/figure.svg">SVG</a> · <a href="examples/gui-agents/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
-<a id="pair-isc-agents"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/ref/isc-agents.webp" width="100%" alt="ISC · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/isc-agents/figure.pdf"><img src="assets/isc-agents.webp" width="100%" alt="ISC · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · 图 1</a></strong> · 对话与自主编辑<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">论文</a> · <a href="examples/isc-agents/draw.py">Python</a> · <a href="examples/isc-agents/figure.svg">SVG</a> · <a href="examples/isc-agents/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-agentoccam"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/agentoccam/figure.pdf"><img src="assets/agentoccam.webp" width="100%" alt="AgentOccam · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · 图 1</a></strong> · 动作与观察空间对齐<br><sub><a href="https://arxiv.org/abs/2410.13825">论文</a> · <a href="examples/agentoccam/draw.py">Python</a> · <a href="examples/agentoccam/figure.svg">SVG</a> · <a href="examples/agentoccam/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
 <a id="pair-reflexion"></a>
 
 <table>
@@ -542,17 +597,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <tr><td colspan="2" align="center"><strong><a href="examples/refuse/">ReFuse · 图 1</a></strong> · 双路特征与决策阈值<br><sub><a href="https://arxiv.org/abs/2611.10258v1">论文</a> · <a href="examples/refuse/draw.py">Python</a> · <a href="examples/refuse/figure.svg">SVG</a> · <a href="examples/refuse/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
-<a id="pair-flow-grpo"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/flow-grpo/tikz.pdf"><img src="assets/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · 图 4 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · 图 4</a></strong> · 分组轨迹与反馈<br><sub><a href="https://arxiv.org/abs/2510.05592">论文</a> · <a href="examples/flow-grpo/draw.tex">TikZ</a> · <a href="examples/flow-grpo/draw.py">Python 版</a> · <a href="examples/flow-grpo/tikz.pdf">PDF</a></sub></td></tr>
-</table>
-
 <a id="pair-deception"></a>
 
 <table>
@@ -567,28 +611,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <a id="datasets"></a>
 
 ### 05　数据集构建与审核
-
-<a id="pair-safepro-stages"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/safepro-stages/figure.pdf"><img src="assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · 图 2</a></strong> · 六阶段流程<br><sub><a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-litmus"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/ref/litmus.webp" width="100%" alt="LITMUS · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/litmus/figure.pdf"><img src="assets/litmus.webp" width="100%" alt="LITMUS · 图 2 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · 图 2</a></strong> · 数据集结构<br><sub><a href="https://arxiv.org/abs/2605.10779">论文</a> · <a href="examples/litmus/draw.py">Python</a> · <a href="examples/litmus/figure.svg">SVG</a> · <a href="examples/litmus/figure.pdf">PDF</a></sub></td></tr>
-</table>
 
 <a id="pair-mmjailbench"></a>
 
@@ -637,28 +659,6 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 <a id="feedback"></a>
 
 ### 06　多面板图与反馈回路
-
-<a id="pair-textgrad"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/ref/textgrad.webp" width="100%" alt="TextGrad · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/textgrad/figure.pdf"><img src="assets/textgrad.webp" width="100%" alt="TextGrad · 图 1 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · 图 1</a></strong> · 语言梯度<br><sub><a href="https://www.nature.com/articles/s41586-025-08661-4">论文</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-safepro-loops"></a>
-
-<table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/safepro-loops/figure.pdf"><img src="assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · 图 4 — 代码生成"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · 图 4</a></strong> · 双层反馈<br><sub><a href="https://arxiv.org/abs/2610.22068">论文</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
-</table>
 
 <a id="pair-gmai"></a>
 
