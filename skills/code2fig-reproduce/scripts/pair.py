@@ -26,9 +26,12 @@ def main():
     ap.add_argument("reference", type=Path)
     ap.add_argument("drawing", type=Path)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--force", action="store_true", help="Replace an existing comparison, e.g. after each rerender")
     args = ap.parse_args()
-    if args.out.exists() or args.out.suffix.lower() != ".pdf":
-        ap.error("Choose a new PDF file")
+    if args.out.suffix.lower() != ".pdf":
+        ap.error("--out must end in .pdf")
+    if args.out.exists() and not args.force:
+        ap.error(f"{args.out} exists. Pass --force to replace it, or a stale comparison will hide your latest render")
     with read(args.reference) as a, read(args.drawing) as b, pdf.open() as out:
         width = min(800, 1400 / max(d[0].rect.height / d[0].rect.width for d in (a, b)))
         heights = [width * d[0].rect.height / d[0].rect.width for d in (a, b)]

@@ -16,6 +16,30 @@ Write only the observations that matter for this figure. For example, “Review 
 
 After rendering, revisit the same crops. Note which details match, which you corrected and which remain unresolved. Report any ambiguity that could change the meaning. The routes below are optional.
 
+## Measured redraw
+
+The default route for a rebuild that has to stand on its own: a script that reads no paper and embeds none of its resources, yet matches it side by side.
+
+1. **Locate.** Find the caption block, then the clip: the figure's drawings and images above or below it, without the caption. Render the clip at 300 dpi as the reference image.
+2. **Extract** with PyMuPDF inside the clip:
+   - `page.get_drawings()`: path items, `fill`, `color`, `width`, `dashes`, `fill_opacity`, `stroke_opacity`, `even_odd`, `closePath`, line cap and join.
+   - `page.get_text("rawdict")` or `"dict"`: each span's text, font, size, color, origin and bbox; flags for bold and italic.
+   - `page.get_image_info(xrefs=True)`: each bitmap's bbox and pixel size. Extract a bitmap privately to measure it; it never ships.
+3. **Emit data, not drawing calls by hand.** A small private generator turns the extraction into lists of paths and text runs inside `draw.py`, in figure-local points. Numbers are never retyped.
+4. **Text.** Place each run at its measured baseline. In SVG, set `textLength` with `lengthAdjust="spacingAndGlyphs"` to the measured width. Name the substitute font for every family you could not use.
+5. **Bitmaps.** Icons and logos: redraw as vector paths in the same box, keeping silhouette and colors. Gradients and soft shadows: sample stops and rebuild them. Scientific imagery: an empty frame with a short grey label.
+6. **Print.** SVG through headless Chrome or Matplotlib straight to PDF. Set the page to the clip size in points.
+
+Checks that caught real failures:
+
+- **Missing straight lines.** A horizontal or vertical line has a zero-height or zero-width rect; `rect.intersects(clip)` treats it as empty and drops it, leaving bare arrowheads and hollow ⊕ signs. Pad each path rect by about 0.1 pt before testing.
+- **Stale comparison.** Write a new comparison after every render (`pair.py --force`). An old one hides the fix or the bug.
+- **Faint hairlines.** Thin colored strokes look grey in a small comparison. Zoom before changing a color that the data says is right.
+- **Outlined text.** When `get_text` returns nothing for visible words, the text is glyph outlines. Retype it as live text on the measured glyph boxes and set math glyph by glyph.
+- **Page size.** Chrome rounds the paper size. Trim with a crop box, or accept a sub-point difference and report it.
+- **Crops from collections.** A saved crop may include the caption or neighbouring text. Use the PDF clip, not the crop's bounds.
+- **Type 3 fonts.** Chrome writes stroked or outlined text as Type 3. Expected; report it.
+
 ## Native drawings
 
 ```sh

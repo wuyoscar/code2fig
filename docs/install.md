@@ -48,7 +48,7 @@ python3 .agents/skills/code2fig-create/scripts/start.py --list
 uv run .agents/skills/code2fig-reproduce/scripts/layers.py --help
 ```
 
-The first command should list 36 templates, including `safepro-loops`. The second loads the PDF tool with its dependencies. The examples specify their own tools. [uv](https://docs.astral.sh/uv/) runs the Python scripts. JavaScript and TeX examples can run directly without Python. No image API key is required.
+The first command should list the templates, including `safepro-loops`. The second loads the PDF tool with its dependencies. The examples specify their own tools. [uv](https://docs.astral.sh/uv/) runs the Python scripts. JavaScript and TeX examples can run directly without Python. No image API key is required.
 
 Open a fresh agent session if the skill list is cached. Confirm the requested names appear once. Report what changed, the active location, the tracked revision when available, and any skipped checks. Keep generated figures in a separate working directory so a skill update cannot replace them.
 
