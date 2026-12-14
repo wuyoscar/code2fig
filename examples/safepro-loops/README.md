@@ -16,10 +16,14 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Reference
+In the SVG, labels containing mathematics use vector outlines to preserve their glyphs in viewers without the math font. Edit their values in `draw.py`. Ordinary labels remain SVG text, and the PDF embeds its fonts.
 
-[SAFE-PRO · Fig. 4](https://arxiv.org/abs/2610.22068)
+## Source
 
-The input, two feedback paths and training strip are schematic.
+SAFE-PRO · Fig. 4. [Paper](https://arxiv.org/abs/2610.22068)
+
+## Notes
+
+The state, two curved return paths, threshold expressions, sampling tree and training strip are editable. The input products and robot are vector illustrations. Product labels, typography and some line breaks differ from the original. The equations transcribe the diagram for layout study.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

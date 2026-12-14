@@ -16,9 +16,11 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Reference
+## Source
 
-[BrowserGym · Fig. 1](https://arxiv.org/abs/2412.05467)
+BrowserGym · Fig. 1. [Paper](https://arxiv.org/abs/2412.05467)
+
+## Notes
 
 Nested panels separate the agent, browser interface, environments and experiment tools.
 

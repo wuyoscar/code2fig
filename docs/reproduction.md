@@ -12,6 +12,22 @@ The reference workflow reconstructs drawing operations from a supplied PDF. This
 | A font fallback changed a ligature in the slide print. | Preserve the original run, select a font with the glyph, and check the printed text separately. | Reopen the slide, move a vector object, edit a label in a copy and print again. |
 | Enlarging a contact sheet blurred fine details. | Place PDF pages in the comparison PDF at equal width. | Zoom in the PDF viewer. A bitmap source still has finite resolution. |
 
+## Which output was checked?
+
+The [gallery](../README.md#gallery) contains independent drawings. Judge them by running the linked script. A comparison for a separate native PDF rebuild does not measure the gallery template.
+
+| Template | Detail to inspect | Remaining difference |
+|---|---|---|
+| [OSWorld](../examples/osworld/) | JavaScript, layered SVG desktops, dashed pointer paths | Illustrated screens and shortened text |
+| [Flow-GRPO](../examples/flow-grpo/tikz.pdf) | Native TeX indices, return arc, vector flame and ice | TeX substitutes for the original font |
+| [AgentOccam](../examples/agentoccam/) | Dual observation paths and action chips | Redrawn robot, browsers and shortened text |
+| [Website atlas](../examples/site-atlas/) | Nested sectors and six linked site examples | Fictional pages and category labels |
+| [SAFE-PRO 2](../examples/safepro-stages/) | Six cards, alternating direction and paired replies | Condensed labels and redrawn icons |
+| [SAFE-PRO 4](../examples/safepro-loops/) | Threshold branches, sampling tree, equations and return arrows | Illustrated input and substitute type |
+| [MMJailBench](../examples/mmjailbench/) | Four construction groups and five evaluation groups | Neutral examples and illustrated thumbnails |
+| [TextGrad](../examples/textgrad/) | Seven panels, gradient arrows and aligned code changes | Shortened excerpts and two optional media slots |
+| [GMAI-MMBench](../examples/gmai/) | Two banks of eight callouts and 20 media slots | Schematic body, shorter annotations and optional local images |
+
 ## Reproduction trial
 
 In the local trial, 30 diagrams had accessible vector sources. The decoded commands were rebuilt with native fonts and image resources. Extracted text and rendered RGB matched their isolated references at both requested scales, 100 and 216 dpi. Large renders were capped at 6,000 pixels per side. Two-scale equality does not imply that the source was independently redrawn.

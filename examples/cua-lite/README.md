@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[CUA-Lite · Fig. 1](https://arxiv.org/abs/2610.26071v1)
+CUA-Lite · Fig. 1. [Paper](https://arxiv.org/abs/2610.26071v1)
+
+## Notes
 
 The three interface blocks and return path follow the original overview. Screens are drawn with primitives.
 

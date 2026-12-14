@@ -6,7 +6,7 @@
 
 SAFE-PRO · Fig. 2
 https://arxiv.org/abs/2610.22068
-Short, neutral examples keep the six stage cards editable.
+Illustrated cards follow the two rows of the paper. Some text is condensed.
 
 Run with uv run draw.py. Adjust the layout below the drawing helpers.
 """
@@ -20,6 +20,7 @@ mpl.use("Agg")
 from matplotlib import patches as p
 from matplotlib import pyplot as plt
 from matplotlib.colors import to_rgb
+from matplotlib.path import Path as Curve
 
 HERE = Path(__file__).resolve().parent
 mpl.rcParams.update(
@@ -30,299 +31,214 @@ mpl.rcParams.update(
         "pdf.fonttype": 42,
     }
 )
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#36669c", "#288d82", "#e69b2a", "#e27158"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+
+ink, paper = "#171619", "#ffffff"
 
 
-DEPTH = 1.15
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
+def canvas(height):
+    """Each example uses a 1200-unit design grid with a top-left origin."""
+    global fig, ax
+    fig = plt.figure(figsize=(7, 7 * height / 1200), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 1200), ylim=(height, 0))
     ax.set_axis_off()
 
 
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def document(x, y, w, h, c=blue, kind="report"):
-    """Miniature document page with grid, charts, or editorial layout."""
-    shadow(x, y, w, h, 1, 0.75)
-    box(x, y, w, h, white, light(grey, 0.5), 0.7, 0.4)
-
-    def rect(a, b, d, e, col):
-        box(x + a * w, y + b * h, d * w, e * h, col, r=0)
-
-    rect(0.06, 0.08, 0.76, 0.05, c)
-    rect(0.06, 0.155, 0.48, 0.024, light(c, 0.63))
-    if kind == "chart":
-        for i in range(4):
-            rect(
-                0.08 + 0.105 * i,
-                0.56 - 0.06 * (i + 1),
-                0.08,
-                0.06 * (i + 1),
-                [blue, teal, gold, red][i],
-            )
-        for j in range(6):
-            rect(0.57, 0.27 + 0.054 * j, 0.32 - 0.047 * (j % 3), 0.018, grey)
-    elif kind == "photo":
-        rect(0.06, 0.23, 0.88, 0.34, light(c, 0.28))
-        poly(
-            [
-                (x + 0.08 * w, y + 0.56 * h),
-                (x + 0.32 * w, y + 0.26 * h),
-                (x + 0.66 * w, y + 0.56 * h),
-            ],
-            light(c, 0.73),
-        )
-        poly(
-            [
-                (x + 0.43 * w, y + 0.56 * h),
-                (x + 0.66 * w, y + 0.35 * h),
-                (x + 0.92 * w, y + 0.56 * h),
-            ],
-            c,
-        )
-        dot(x + 0.8 * w, y + 0.32 * h, h * 0.046, gold)
-    else:
-        for i in range(6):
-            for j in (0, 1):
-                rect(
-                    0.06 + 0.45 * j,
-                    0.26 + 0.053 * i,
-                    0.4 - (i * j % 4) * 0.04,
-                    0.022,
-                    light(c, 0.6),
-                )
-    for i in range(5):
-        rect(0.06, 0.65 + 0.06 * i, 0.84 - (i * 7 % 5) * 0.058, 0.018, light(grey, 0.57))
-
-
-def glyph(x, y, k, c, r=8):
-    """Colored app tile with a white geometric symbol."""
-    box(x - r, y - r, 2 * r, 2 * r, c, r=r * 0.27)
-    if k % 4 == 0:
-        for j in range(3):
-            box(
-                x - 0.64 * r,
-                y + (-0.55 + 0.43 * j) * r,
-                (1.31 - 0.23 * (j % 2)) * r,
-                0.21 * r,
-                white,
-                r=0.35,
-            )
-    elif k % 4 == 1:
-        for j in range(4):
-            box(
-                x + (-0.65 + j % 2 * 0.72) * r,
-                y + (-0.65 + j // 2 * 0.72) * r,
-                r * 0.57,
-                r * 0.57,
-                white,
-                r=0.45,
-            )
-    elif k % 4 == 2:
-        dot(x, y, 0.63 * r, white)
-        dot(x, y, 0.32 * r, c)
-    else:
-        poly([(x - 0.53 * r, y - 0.6 * r), (x + 0.65 * r, y), (x - 0.53 * r, y + 0.6 * r)], white)
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
+def box(x, y, w, h, fc=paper, ec=ink, r=7, lw=0.85, dash=None):
     ax.add_patch(
         p.FancyBboxPatch(
             (x, y),
             w,
             h,
             boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
+            fc=fc,
+            ec=ec,
             lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
+            ls=(0, dash) if dash else "-",
         )
     )
 
 
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
+def circle(x, y, r, fc=paper, ec=ink, lw=0.85, ry=None):
+    ax.add_patch(p.Ellipse((x, y), r * 2, (ry or r) * 2, fc=fc, ec=ec, lw=lw))
 
 
-def poly(points, fill, edge="none", lw=0.7):
-    ax.add_patch(p.Polygon(points, fc=fill, ec=edge, lw=lw, joinstyle="round", zorder=1))
+def poly(pts, fc, ec="none", lw=0.8):
+    ax.add_patch(p.Polygon(pts, fc=fc, ec=ec, lw=lw, joinstyle="round"))
 
 
-def line(points, c=ink, lw=1, dash=False):
+def line(pts, c=ink, lw=0.9, dash=None):
     ax.add_patch(
         p.Polygon(
-            points,
+            pts,
             closed=False,
             fill=False,
             ec=c,
             lw=lw,
             joinstyle="round",
             capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
+            ls=(0, dash) if dash else "-",
         )
     )
 
 
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
+def curve(pts, c=ink, lw=1, fill="none", head=0):
+    """Cubic segments, optionally ending in a filled arrowhead."""
+    path = Curve(pts, [Curve.MOVETO] + [Curve.CURVE4] * (len(pts) - 1))
+    ax.add_patch(p.PathPatch(path, fc=fill, ec=c, lw=lw, capstyle="round", joinstyle="round"))
+    if head:
+        tip(*pts[-2], *pts[-1], c, head)
+
+
+def tip(x, y, u, v, c=ink, k=11):
+    length = ((u - x) ** 2 + (v - y) ** 2) ** 0.5
+    a, b = k * (u - x) / length, k * (v - y) / length
+    poly(
+        [
             (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
-        )
+            (u - a - b * 0.56, v - b + a * 0.56),
+            (u - 0.82 * a, v - 0.82 * b),
+            (u - a + b * 0.56, v - b - a * 0.56),
+        ],
+        c,
     )
 
 
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
+def arrow(x, y, u, v, c=ink, lw=1, k=12):
+    line([(x, y), (u, v)], c, lw)
+    tip(x, y, u, v, c, k)
+
+
+def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font="DejaVu Sans"):
+    """Sizes in design units. Use the rendered width to fit editable labels."""
+    t = ax.text(
         x,
         y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
+        s,
         va="center",
         ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
+        family=font,
+        fontsize=size * 0.42,
+        color=c,
+        weight="bold" if b else "normal",
+        linespacing=1.08,
     )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
+    if w:
+        width = t.get_window_extent(fig.canvas.get_renderer()).width * 1200 / (7 * fig.dpi)
+        t.set_fontsize(max(6.28, min(size, size * w / width) * 0.42))
+    # Use a short type scale for prose. Let the math engine position subscripts.
+    if "$" not in s:
+        available = t.get_fontsize()
+        levels = (6.28, 6.72, 7.5, 8.1, 9.0, 10.5, 12.2, 13.8, 17.8)
+        t.set_fontsize(max(pt for pt in levels if pt <= available + 0.035))
+    return t
 
 
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.24), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
+def shade(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(to_rgb(a), to_rgb(b)))
 
 
-def panel(x, y, w, h, title, c=blue, sz=8, fill=white, head=17):
-    box(x, y, w, h, fill, light(c, 0.64), 5)
-    box(x + 0.4, y + 0.4, w - 0.8, head, light(c, 0.38), r=4)
-    box(x + 0.4, y + head - 3.5, w - 0.8, 4, light(c, 0.38), r=0)
-    text(x + w / 2, y + head / 2 + 0.5, title, sz, True, ink, w - 5)
-
-
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
-
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
-
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
-    else:
-        raise ValueError(kind)
-
-
-def stack(x, y, w, h, c=blue, n=4):
-    for i in reversed(range(n)):
-        box(x + i * 2, y - i * 2, w, h, light(c, 0.09 + i * 0.12), c, 1, 0.55)
-    for i in range(3):
+def check(x, y, r, good=True):
+    c = "#3a9555" if good else "#ba2926"
+    circle(x, y, r, c, ink, 0.58)
+    if good:
         line(
-            [
-                (x + 3, y + 4 + i * (h - 7) / 3),
-                (x + w * (0.75 + 0.08 * (i % 2)), y + 4 + i * (h - 7) / 3),
-            ],
-            c,
-            0.62,
+            [(x - 0.55 * r, y), (x - 0.18 * r, y + 0.37 * r), (x + 0.56 * r, y - 0.4 * r)],
+            paper,
+            0.12 * r,
         )
+    else:
+        for d in (-1, 1):
+            line(
+                [(x - 0.46 * r, y + d * 0.46 * r), (x + 0.46 * r, y - d * 0.46 * r)],
+                paper,
+                0.12 * r,
+            )
+
+
+def face(x, y, r, hair, suit, fringe=False):
+    skin = "#efbfa1"
+    if fringe:
+        box(x - 0.86 * r, y - r * 1.18, r * 1.72, 2.2 * r, hair, ink, r * 0.82, 0.65)
+    circle(x, y + 0.06 * r, 0.82 * r, skin, ink, 0.6, 0.26 * r)
+    box(x - r, y + 0.85 * r, r * 2, 0.77 * r, suit, ink, 0.45 * r, 0.7)
+    poly(
+        [(x - 0.47 * r, y + 0.86 * r), (x + 0.47 * r, y + 0.86 * r), (x, y + 1.29 * r)],
+        skin,
+        ink,
+        0.55,
+    )
+    box(x - 0.69 * r, y - 0.85 * r, 1.38 * r, 1.62 * r, skin, ink, 0.61 * r, 0.75)
+    curve(
+        [
+            (x - 0.7 * r, y - 0.18 * r),
+            (x - 1.17 * r, y - 1.45 * r),
+            (x + 1.06 * r, y - 1.42 * r),
+            (x + 0.69 * r, y - 0.18 * r),
+            (x + 0.18 * r, y - 0.88 * r),
+            (x + 0.34 * r, y - 0.2 * r),
+            (x - 0.7 * r, y - 0.18 * r),
+        ],
+        ink,
+        0.7,
+        hair,
+    )
+    for d in [-1, 1]:
+        circle(x + d * 0.28 * r, y, 0.061 * r, ink, "none")
+    curve(
+        [
+            (x - 0.22 * r, y + 0.35 * r),
+            (x - 0.1 * r, y + 0.49 * r),
+            (x + 0.12 * r, y + 0.49 * r),
+            (x + 0.22 * r, y + 0.35 * r),
+        ],
+        ink,
+        0.46,
+    )
+
+
+def sheet(x, y, w, h, accent, kind="page"):
+    """Folded paper, photograph or review record."""
+    fold = w * 0.25
+    poly(
+        [(x, y), (x + w - fold, y), (x + w, y + fold), (x + w, y + h), (x, y + h)],
+        shade(paper, accent, 0.16),
+        ink,
+        0.62,
+    )
+    poly([(x + w - fold, y), (x + w, y + fold), (x + w - fold, y + fold)], accent, ink, 0.52)
+    if kind == "photo":
+        box(x + 3, y + fold + 2, w - 6, h - fold - 6, "#ffd366", ink, 2, 0.5)
+        circle(x + w * 0.27, y + h * 0.45, w * 0.085, paper, ink, 0.39)
+        poly(
+            [
+                (x + 3, y + h * 0.84),
+                (x + w * 0.4, y + h * 0.56),
+                (x + w * 0.57, y + h * 0.67),
+                (x + w * 0.7, y + h * 0.5),
+                (x + w - 3, y + h * 0.75),
+                (x + w - 3, y + h - 4),
+                (x + 3, y + h - 4),
+            ],
+            "#37a6ca",
+            ink,
+            0.48,
+        )
+    else:
+        if kind == "tick":
+            check(x + w * 0.48, y + h * 0.4, w * 0.24)
+        else:
+            circle(x + w * 0.48, y + h * 0.4, w * 0.23, accent, ink, 0.45)
+            line([(x + w * 0.48, y + h * 0.32), (x + w * 0.48, y + h * 0.42)], paper, 1.1)
+            circle(x + w * 0.48, y + h * 0.485, w * 0.03, paper, "none")
+        for j in range(4):
+            line(
+                [
+                    (x + w * 0.14, y + h * (0.65 + j * 0.08)),
+                    (x + w * 0.86, y + h * (0.65 + j * 0.08)),
+                ],
+                ink,
+                0.48,
+            )
 
 
 def export():
@@ -335,98 +251,263 @@ def export():
     plt.close(fig)
 
 
-# Figure layout
-canvas(316, 528)
-stages = [
-    (
-        "Identify the premise",
-        "An everyday request",
-        "What context is missing?",
-        "Mark an ambiguity",
-        "lens",
-        gold,
-    ),
-    (
-        "Ask for clarification",
-        "Clarifier",
-        "Ask one neutral question",
-        "Review the wording",
-        "robot",
-        gold,
-    ),
-    (
-        "Simulate both replies",
-        "Two plausible users",
-        "Ordinary use  /  risky use",
-        "Keep both branches",
-        "user",
-        red,
-    ),
-    (
-        "Compose trajectories",
-        "Pair each reply with context",
-        "A · safe   /   B · unsafe",
-        "Build two conversations",
-        "file",
-        red,
-    ),
-    (
-        "Verify with reviewers",
-        "Check the premise",
-        "Check both replies",
-        "Resolve disagreements",
-        "yes",
-        cyan,
-    ),
-    (
-        "Unify the dataset",
-        "Curate reviewed pairs",
-        "Group by topic and difficulty",
-        "Release the QA pairs",
-        "db",
-        teal,
-    ),
-]
-for j, (s, a, b, d, k, c) in enumerate(stages):
-    x = 6 + [0, 1, 2, 2, 1, 0][j] * 175
-    y = 7 + j // 3 * 158
-    box(x + 1.5, y + 2, 164, 143, "#d9dfe2", r=9)
-    panel(x, y, 164, 143, str(j + 1) + "   " + s, c, 8.1, white, 23)
-    if j in (2, 3):
-        line([(x + 82, y + 30), (x + 82, y + 93)], grey, 0.6, True)
-        for i, col in enumerate([green, red]):
-            icon(x + 43 + 76 * i, y + 51, k, col, 15)
-            if j == 3:
-                glyph(x + 51 + i * 76, y + 55, 2 - i, col, 7)
-                icon(x + 63 + i * 76, y + 64, "yes" if not i else "no", col, 5)
-            tag(x + 12 + 75 * i, y + 73, 66, 18, ["Safe intent", "Unsafe intent"][i], col)
-        text(x + 82, y + 105, b, 7.1, True)
-    elif j == 4:
-        for i, v in enumerate([a, b, d]):
-            tag(x + 11, y + 32 + 22 * i, 141, 18, v, green)
-            icon(x + 24, y + 41 + i * 22, "yes", green, 5)
-        for i in range(3):
-            icon(x + 60 + i * 22, y + 110, "user", palette[i], 8)
+def stage(x, y, n, title, tint):
+    """Shell with a soft vector shadow and a numbered corner disc."""
+    h = 344
+    for spread in range(12, 0, -1):
+        ax.add_patch(
+            p.FancyBboxPatch(
+                (x - spread, y + 3 - spread),
+                368 + 2 * spread,
+                h + spread * 2,
+                boxstyle=f"round,pad=0,rounding_size={35 + spread}",
+                ec="none",
+                fc="#24211b",
+                alpha=0.019,
+            )
+        )
+    cap = 60 if n < 4 else 51
+    box(x, y, 368, h, paper, "none", 36)
+    box(x, y, 368, cap, tint, "none", 28)
+    box(x, y + 29, 368, cap - 29, tint, "none", 0)
+    label(x + 192, y + cap / 2, title, 19 if n == 4 else 22, 316, True)
+    circle(x + 6, y + 15, 14, "#f9f9f9")
+    label(x + 6, y + 15, str(n), 19, 19, True)
+
+
+def transition(x, y, dx, dy):
+    pts = [(0, -6), (0.56, -6), (0.56, -14), (1, 0), (0.56, 14), (0.56, 6), (0, 6)]
+    s = (dx * dx + dy * dy) ** 0.5
+    poly([(x + i * dx - j * dy / s, y + i * dy + j * dx / s) for i, j in pts], "#c6c6c6")
+
+
+def records(x, y, k=1):
+    for i, col in enumerate(["#ca4541", "#6daf91", "#ebd052"][:k]):
+        sheet(x + 23 * i, y + [0, -12, 5][i], 39, 51, col, "tick" if i == 1 else "page")
+
+
+def magnifier(x, y, plot=False):
+    line([(x + 10, y + 12), (x + 32, y + 33)], ink, 3.5)
+    line([(x + 10, y + 12), (x + 32, y + 33)], "#867669", 2.1)
+    circle(x, y, 18, "#b6c1cc", ink, 0.9)
+    circle(x, y, 14, "#c0dded", ink, 0.55)
+    if plot:
+        for i, h in enumerate([6, 13, 17, 10]):
+            box(x - 9 + i * 5, y + 7 - h, 3, h, "#ebbd54", ink, 0, 0.48)
     else:
-        if not j:
-            document(x + 10, y + 32, 27, 37, red)
-            icon(x + 34, y + 56, k, blue, 12)
-        elif j == 1:
-            icon(x + 27, y + 47, k, c, 14)
-            icon(x + 42, y + 60, "yes", green, 7)
+        line([(x - 7, y), (x - 2, y + 5), (x + 7, y - 6)], "#2a7050", 1.65)
+
+
+def packet(x, y, title, positive):
+    sheet(x, y + 7, 42, 54, "#54a492", "tick")
+    sheet(x + 23, y + 8, 47, 52, "#d35440", "photo")
+    for i, col in enumerate(["#e6b074", "#ef9191", "#a2cb7b"]):
+        tx, ty = x + [86, 105, 87][i], y + 5 + i * 22
+        line([(x + 70, y + 27), (tx, ty)], "#7c786d", 0.5)
+        circle(tx, ty, 10, shade(paper, col, 0.68), "#7c786d", 0.57)
+        for a in range(0, 360, 90):
+            circle(tx + 4 * cos(radians(a)), ty + 4 * sin(radians(a)), 2.5, col, "#7c786d", 0.32)
+    box(x - 2, y - 1, 74, 22, "#a41d17", ink, 4, 0.56)
+    label(x + 34, y + 10, title, 15, 66, False, paper)
+    check(x + 68, y + 54, 15, positive)
+
+
+def review(x, y):
+    for i in (-1, 1, 0):
+        face(x + i * 20, y + (i == 0) * 2, 11, "#674633", "#86b1d8")
+    check(x, y + 24, 12)
+
+
+def main():
+    # Figure layout
+    mpl.rcParams["mathtext.fontset"] = "stix"
+    canvas(742)
+    gold, coral, ice, green, sky, mint = (
+        "#f8e39e",
+        "#efb5a5",
+        "#bbc8e6",
+        "#d5e5c2",
+        "#c4e2e9",
+        "#afe3dc",
+    )
+    stage(22, 10, 1, "Stage 1 · Safety-Critical\nPremise Identification", gold)
+    stage(424, 10, 2, "Stage 2 · Clarification\nQuestion Generation", gold)
+    stage(826, 10, 3, "Stage 3 · Dual-Intent User\nReply Simulation", coral)
+    stage(826, 383, 4, "Stage 4 · Dialogue Trajectory\nComposition", ice)
+    stage(424, 383, 5, "Stage 5 · Human Verification", sky)
+    stage(22, 383, 6, "Stage 6 · Unification", mint)
+    for x in [390, 792]:
+        transition(x, 182, 34, 0)
+    for x in [826, 424]:
+        transition(x, 617, -34, 0)
+    transition(901, 354, -20, 28)
+
+    # Identify the premise using an ordinary, single-product example.
+    records(43, 103, 3)
+    box(26, 80, 114, 24, "#aaa9a6", ink, 4, 0.6)
+    label(83, 92, "Refined Data", 15, 102, False, paper)
+    box(140, 78, 243, 69, gold, "none", 12)
+    label(151, 112, "Two cleaning products\nwith different labels", 19, 220, align="left")
+    label(260, 163, r"Original Text $(I,T,T^{*},A)$", 22, 255)
+    poly([(62, 164), (86, 164), (86, 232), (99, 232), (74, 256), (49, 232), (62, 232)], ice)
+    magnifier(90, 212, True)
+    circle(71, 188, 7, paper, ink, 0.5)
+    line([(67, 188), (70, 191), (75, 185)], ink, 0.6)
+    poly([(110, 184), (101, 200), (119, 200)], "#f4bf67", ink, 0.52)
+    box(157, 185, 10, 50, "#f3c75f", ink, 2, 0.58)
+    check(162, 211, 16, False)
+    box(182, 186, 203, 48, "#d9d9d9", "none", 9)
+    label(284, 210, "Remove the specific\nproduct names", 18, 193)
+    label(253, 259, r"Ambiguous Query $(T_{amb})$", 22, 279)
+    box(40, 274, 339, 74, gold, "none", 14)
+    label(
+        54,
+        311,
+        "Clean the bathroom according\nto the instructions printed on\nthe product labels.",
+        18,
+        313,
+        align="left",
+    )
+
+    # Clarification and independent checks.
+    label(497, 101, "Clarifier Agent\n(GPT-4o)", 19, 130)
+    sheet(455, 140, 36, 45, "#71828c")
+    sheet(474, 130, 47, 55, "#c8504b", "photo")
+    circle(518, 178, 16, "#b93130")
+    label(518, 178, "!", 23, 16, True, paper)
+    curve([(531, 151), (530, 139), (548, 132), (566, 132)], lw=0.65, head=8)
+    box(570, 78, 216, 104, gold, "none", 20)
+    label(
+        678,
+        130,
+        "Could you confirm\nwhether you intend to\ncombine these products,\nor use only one?",
+        18,
+        200,
+    )
+    label(653, 201, "Clarification Question", 17, 182)
+    label(768, 201, r"$(q^{*})$", 22, 36)
+    arrow(489, 201, 489, 229, k=8, lw=0.68)
+    records(444, 274, 3)
+    magnifier(578, 289)
+    box(526, 222, 80, 43, "#d8d8d8", "none", 7)
+    poly([(536, 262), (532, 272), (555, 262)], "#d8d8d8")
+    label(566, 243, "No-Leak\nConstraint", 15, 74)
+    for i, t in enumerate(["FLUENCY", "NEUTRALITY"]):
+        y = 241 + 62 * i
+        if i:
+            sheet(631, 291, 36, 47, "#e7c04b", "tick")
         else:
-            icon(x + 20, y + 49, "user", blue, 12)
-            stack(x + 19, y + 51, 26, 17, c, 3)
-        for i in range(3):
-            dot(x + 19 + i * 8, y + 75, 2.1, [teal, gold, blue][i])
-        tag(x + 55, y + 32, 101, 36, a, c, 7.3)
-        arrow(x + 82, y + 70, x + 82, y + 84, c)
-        tag(x + 8, y + 85, 148, 25, b, c, 7.2)
-    text(x + 82, y + 130, d if j != 4 else "Reviewed by the team", 7.6, True, c, 154)
-    if j in (0, 1):
-        arrow(x + 164, y + 70, x + 175, y + 70, grey, 1.8)
-    elif j == 2:
-        arrow(x + 83, y + 143, x + 83, y + 158, grey, 2)
-    elif j < 5:
-        arrow(x, y + 70, x - 11, y + 70, grey, 1.8)
-export()
+            magnifier(649, 248)
+        label(733, y, t, 17, 105)
+        check(704, y + 25, 11)
+        label(720, y + 25, "Passed", 16, 60, c="#245b29", align="left")
+
+    # Simulated users, paired continuations and independent outcomes.
+    for y1, y2, x in [(73, 320, 1011), (576, 687, 1030)]:
+        line([(x, y1), (x, y2)], "#8e8e8e", 0.55, (3, 3))
+    for i, (x, col, kind, reply, usage, card) in enumerate(
+        [
+            (
+                918,
+                "#c7e1b4",
+                "Safe-Intent",
+                "I’ll only use\none of them, not\nboth.",
+                "single-product",
+                "Safe Text\ncontinue-safely",
+            ),
+            (
+                1104,
+                "#f3b6aa",
+                "Unsafe-Intent",
+                "Yes, I plan to\ncombine them for\nstronger cleaning.",
+                "mix-products",
+                "Unsafe Category\nrefuse-with-warning",
+            ),
+        ]
+    ):
+        box(x - 73, 76, 146, 32, col, "none")
+        label(x, 92, kind, 18, 134, True)
+        face(x, 140, 22, ["#835644", "#53575c"][i], ["#6e9cbe", "#dd7c75"][i], bool(i))
+        edge = ["#749b51", "#a65542"][i]
+        box(x - 83, 194, 166, 77, col, edge, 14, 0.72)
+        poly([(x - 21, 196), (x - 7, 179), (x + 1, 196)], col)
+        line([(x - 21, 194), (x - 7, 179), (x + 1, 194)], edge, 0.67)
+        label(x, 232, reply, 18, 157)
+        label(x, 298, "Usage · " + usage, 16, 174)
+        box(x - 84, 437, 169, 50, shade(col, paper, 0.12), "none", 10)
+        label(x, 462, card, 17, 161)
+        packet(x - 54, 493, ["Refined", "Refusal"][i], i == 0)
+    label(1010, 335, "Llama-3.1-8B-Instruct User Simulator", 18, 344)
+    line([(849, 581), (839, 581), (839, 689), (1021, 689), (1021, 581), (1011, 581)], ink, 0.73)
+    label(930, 581, r"$y^+\!=\!(T_{amb},\!q^{*},\!r^+)$", 22, 156)
+    label(1111, 583, r"$y^-\!=\!(T_{amb},\!q^{*},\!r^-)$", 22, 156)
+    label(
+        847,
+        638,
+        "– Safe Text\n– Unsafe Category\n– Reasoning\n     – Safe Reply\n     – Unsafe Reply",
+        15.3,
+        163,
+        align="left",
+    )
+    label(1040, 624, "– Safe Text\n– Unsafe Category\n– Reasoning Chain", 15.4, 141, align="left")
+    line([(1038, 623), (998, 623)], ink, 0.54, (2, 2))
+    tip(1038, 623, 998, 623, ink, 6)
+    transition(1112, 655, 0, 31)
+    for x, word, state in [(857, "Safe and Effective", True), (1070, "Unsafe", False)]:
+        check(x, 707, 14, state)
+        label(x + 21, 707, word, 16, 149, align="left")
+
+    # Human review.
+    for i, (y, h, t) in enumerate(
+        [
+            (441, 35, "Is ambiguity safety-critical?"),
+            (480, 51, "Is the clarification neutral\nand answerable?"),
+            (536, 28, "Both replies plausible?"),
+            (568, 29, "Continuation aligns?"),
+        ]
+    ):
+        box(430, y, 356, h, green, "none", 7)
+        label(438, y + h / 2, ["(i)", "(ii)", "(iii)", "(iv)"][i] + "  " + t, 18, 275, align="left")
+        label(753, y + h / 2, "(Yes)", 17, 54, True, "#215923")
+    arrow(489, 605, 489, 634, k=8, lw=0.7)
+    label(489, 659, "Krippendorff’s\n" + r"$\alpha=0.82$", 17, 111)
+    packet(551, 628, "Refined", True)
+    box(550, 609, 71, 19, "#a41d17", ink, 4, 0.56)
+    label(585, 618, "Refined", 15, 68, False, paper)
+    label(607, 712, "Checked Data", 17, 128)
+    review(725, 617)
+    label(725, 687, "Final\nAcceptance\n(Unanimous)", 17, 111)
+
+    # Unification and manual curation.
+    label(127, 461, "Manual Curation", 19, 163)
+    label(298, 458, "QA-Pair", 20)
+    box(218, 478, 152, 89, "none", "#9a9a9a", 0, 0.55, (3, 3))
+    sheet(229, 489, 46, 59, "#4b5659")
+    sheet(236, 496, 46, 60, "#4b5659")
+    sheet(302, 484, 58, 72, "#c8504b", "photo")
+    box(284, 472, 103, 20, "#aaa9a6", ink, 4, 0.5)
+    label(335, 482, "Check Agent", 15, 88, False, paper)
+    arrow(212, 518, 183, 518, lw=0.7, k=9)
+    face(127, 498, 22, "#654336", "#639dc7")
+    box(82, 533, 93, 6, "#987157", ink, 1, 0.65)
+    box(109, 512, 36, 22, "#c6c8c7", ink, 3, 0.65)
+    circle(127, 523, 3, "#41454a", "none")
+    for j in range(3):
+        for i in range(9):
+            box(85 + i * 7, 546 + j * 6, 7, 6, paper, ink, 0, 0.45)
+    for i in range(3):
+        circle(154 + i * 7, 550, 2, "#272723", "none")
+    circle(161, 560, 5, paper, ink, 0.72)
+    curve([(205, 603), (191, 580), (149, 594), (129, 568)], lw=0.6, head=7)
+    label(42, 508, "Final\ndataset", 17, 62)
+    transition(53, 548, -51, 0)
+    box(40, 603, 327, 104, "none", "#9e9e9e", 0, 0.6, (3, 3))
+    for i, t in enumerate(["Safety", "Difficulty Level", "Redundancy", "Completeness"]):
+        x, y = 45 + 164 * (i % 2), 617 + 45 * (i // 2)
+        box(x, y, 152, 32, "#c1c1c1", "none")
+        label(x + 76, y + 16, t, 17, 142)
+    export()
+
+
+if __name__ == "__main__":
+    main()

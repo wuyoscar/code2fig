@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 2 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[DTAP · Fig. 2](https://arxiv.org/abs/2605.04808)
+DTAP · Fig. 2. [Paper](https://arxiv.org/abs/2605.04808)
+
+## Notes
 
 The repeated app windows are newly drawn interface sketches.
 

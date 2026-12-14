@@ -1,6 +1,25 @@
 # Drawings by structure
 
-Choose the layout that matches the requested relationships. Each linked Python file runs on its own with `uv run draw.py`.
+Use these as design references. You can borrow one component, combine tools or make a new layout. The bundled sources work offline once their dependencies are available.
+
+To copy an example, run `python3 scripts/start.py <slug> --out /path/to/new-folder` from the skill directory. It prints the commands available for that example. You can also open the linked source directly.
+
+- `node draw.mjs` draws OSWorld in SVG. Chrome or Chromium prints the PDF.
+- `pdflatex -no-shell-escape -jobname=tikz draw.tex` typesets Flow-GRPO. Its Python alternative has a different layout.
+- `uv run draw.py` runs the Python drawings. Five use Chromium. Check the script header for requirements.
+
+For checks at seven inches, `uv run scripts/proof.py /path/to/folder --width 7` inspects the SVG and PDF pair. Pass a standalone PDF path for a PDF-only check. Inspect the actual export visually in either case.
+
+## Vector icons
+
+For a model or provider identified in the user's material, find a matching mark in the [icon sheet](https://github.com/wuyoscar/code2fig/blob/main/icons/atlas.pdf) or list the bundled names offline. Keep model and provider identities distinct. If the right mark is unavailable, use a text label.
+
+```sh
+python3 scripts/icons.py --list
+python3 scripts/icons.py openai claude-color qwen-color --out /path/to/new-marks
+```
+
+Each selection includes an editable SVG and a transparent PDF, plus credits and the license. The base name selects monochrome. Look for `-color` and `-text` variants. Preserve proportions, gradients and padding. Check the final background, especially the white letter in `kimi-color`. When inlining repeated SVGs, give each copy unique gradient IDs and update its references.
 
 ## Frameworks and system overviews · 框架与系统总览
 
@@ -23,7 +42,7 @@ Choose the layout that matches the requested relationships. Each linked Python f
 ## Desktop interactions and application flows · 桌面交互与应用流程
 
 - **isc-agents** · Chat responses versus autonomous edits · 聊天回复与自主编辑 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/isc-agents/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/draw.py)
-- **osworld** · Two desktop traces and a virtual machine · 两条桌面轨迹与虚拟机 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/osworld/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/draw.py)
+- **osworld** · Two desktop traces and a virtual machine · 两条桌面轨迹与虚拟机 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/osworld/figure.pdf) · [JavaScript](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/draw.mjs)
 - **gui-agents** · Cross-application document workflow · 跨应用文档工作流 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/gui-agents/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/draw.py)
 - **agentoccam** · Aligning actions and observations · 动作与观察空间对齐 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/agentoccam/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/draw.py)
 - **swebench** · Issue, generated patch and tests · 问题、补丁与测试 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/swebench/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/draw.py)
@@ -35,7 +54,7 @@ Choose the layout that matches the requested relationships. Each linked Python f
 - **pearl-overview** · Behavior, intervention and evaluation · 行为、干预与评测 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/pearl-overview/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-overview/draw.py)
 - **energy** · One contour envelope, two distributions · 分布与等高线对照 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/energy/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/energy/draw.py)
 - **refuse** · Two feature streams and a shared threshold · 双路特征与决策阈值 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/refuse/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/refuse/draw.py)
-- **flow-grpo** · Grouped rollouts with a feedback arc · 分组轨迹与反馈弧线 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/flow-grpo/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.py)
+- **flow-grpo** · Grouped rollouts with a feedback arc · 分组轨迹与反馈弧线 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/flow-grpo/tikz.pdf) · [TikZ](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.tex) · [Python alternative](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.py)
 - **deception** · A pyramid with two independent axes · 双轴分级金字塔 · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/deception/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deception/draw.py)
 
 ## Dataset construction and review · 数据集构建与人工复核

@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[AIR-Bench · Fig. 1](https://arxiv.org/abs/2407.17436)
+AIR-Bench · Fig. 1. [Paper](https://arxiv.org/abs/2407.17436)
+
+## Notes
 
 The small coverage arcs are visual estimates. The original uses shared counts for topics 39–40 and 41–42. Each pair repeats its common value here. Do not sum these rows. Topic names and angular spans are condensed.
 

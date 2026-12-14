@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 2 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[AgentFlow · Fig. 2](https://arxiv.org/abs/2510.05592)
+AgentFlow · Fig. 2. [Paper](https://arxiv.org/abs/2510.05592)
+
+## Notes
 
 Repeated planning steps on the left link to module inputs and outputs on the right.
 

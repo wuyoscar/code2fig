@@ -2,16 +2,14 @@
 # requires-python = ">=3.11"
 # dependencies = ["matplotlib==3.10.8"]
 # ///
-"""Aligning actions and observations.
-
-AgentOccam · Fig. 1
+"""AgentOccam, Fig. 1. Action and observation alignment in a web agent.
 https://arxiv.org/abs/2410.13825
-The agent and environment keep separate action and observation paths.
 
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
+Run with uv run draw.py. Coordinates follow a 1060 by 369 top-left grid.
+The mascot and the three pages are original vector illustrations.
 """
 
-from math import cos, radians, sin
+from math import cos, pi, sin
 from pathlib import Path
 
 import matplotlib as mpl
@@ -19,7 +17,7 @@ import matplotlib as mpl
 mpl.use("Agg")
 from matplotlib import patches as p
 from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
+from matplotlib.path import Path as Curve
 
 HERE = Path(__file__).resolve().parent
 mpl.rcParams.update(
@@ -30,457 +28,421 @@ mpl.rcParams.update(
         "pdf.fonttype": 42,
     }
 )
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#227ac0", "#168474", "#b06c20", "#b12f58"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+fig = plt.figure(figsize=(7, 7 * 369 / 1060))
+ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1060), ylim=(369, 0))
+ax.set_axis_off()
+black, white = "#000000", "#ffffff"
+sea, turquoise = "#2a786c", "#45c4b0"
+blue, red, sky = "#215ba6", "#d93d4a", "#77bdd9"
+grey, slate, mid = "#b3b3b3", "#808080", "#999999"
+mono = "DejaVu Sans Mono"
 
 
-DEPTH = 0.18
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def document(x, y, w, h, c=blue, kind="report"):
-    """Miniature document page with grid, charts, or editorial layout."""
-    shadow(x, y, w, h, 1, 0.75)
-    box(x, y, w, h, white, light(grey, 0.5), 0.7, 0.4)
-
-    def rect(a, b, d, e, col):
-        box(x + a * w, y + b * h, d * w, e * h, col, r=0)
-
-    rect(0.06, 0.08, 0.76, 0.05, c)
-    rect(0.06, 0.155, 0.48, 0.024, light(c, 0.63))
-    if kind == "chart":
-        for i in range(4):
-            rect(
-                0.08 + 0.105 * i,
-                0.56 - 0.06 * (i + 1),
-                0.08,
-                0.06 * (i + 1),
-                [blue, teal, gold, red][i],
-            )
-        for j in range(6):
-            rect(0.57, 0.27 + 0.054 * j, 0.32 - 0.047 * (j % 3), 0.018, grey)
-    elif kind == "photo":
-        rect(0.06, 0.23, 0.88, 0.34, light(c, 0.28))
-        poly(
-            [
-                (x + 0.08 * w, y + 0.56 * h),
-                (x + 0.32 * w, y + 0.26 * h),
-                (x + 0.66 * w, y + 0.56 * h),
-            ],
-            light(c, 0.73),
-        )
-        poly(
-            [
-                (x + 0.43 * w, y + 0.56 * h),
-                (x + 0.66 * w, y + 0.35 * h),
-                (x + 0.92 * w, y + 0.56 * h),
-            ],
-            c,
-        )
-        dot(x + 0.8 * w, y + 0.32 * h, h * 0.046, gold)
-    else:
-        for i in range(6):
-            for j in (0, 1):
-                rect(
-                    0.06 + 0.45 * j,
-                    0.26 + 0.053 * i,
-                    0.4 - (i * j % 4) * 0.04,
-                    0.022,
-                    light(c, 0.6),
-                )
-    for i in range(5):
-        rect(0.06, 0.65 + 0.06 * i, 0.84 - (i * 7 % 5) * 0.058, 0.018, light(grey, 0.57))
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
-
-
-def poly(points, fill, edge="none", lw=0.7):
-    ax.add_patch(p.Polygon(points, fc=fill, ec=edge, lw=lw, joinstyle="round", zorder=1))
-
-
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
-            (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
-        )
-    )
-
-
-def link(points, c=grey, lw=1.25):
-    if len(points) > 2:
-        line(points[:-1], c, lw * 0.9)
-    arrow(*points[-2], *points[-1], c, lw)
-
-
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
+def text(x, y, s, size=7.4, c=black, bold=False, left=False, font=None, italic=False):
+    ax.text(
         x,
         y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
+        s,
+        ha="left" if left else "center",
+        va="center",
+        weight="bold" if bold else "normal",
+        size=size,
         color=c,
         family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
+        style="italic" if italic else "normal",
+        linespacing=1.12,
+        parse_math=False,
     )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
 
 
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.24), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
+def box(x, y, w, h, c, r=0, edge="none", lw=0.5):
+    ax.add_patch(
+        p.FancyBboxPatch(
+            (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=c, ec=edge, lw=lw
+        )
+    )
 
 
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
-
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
-
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
-    else:
-        raise ValueError(kind)
+def poly(points, c, edge="none", lw=0.42):
+    ax.add_patch(p.Polygon(points, fc=c, ec=edge, lw=lw, joinstyle="round"))
 
 
-def window(x, y, w, h, kind="web", c=blue):
-    """Draw distinct interfaces, from the title bar down to individual marks."""
+def line(points, c=black, lw=0.6, dash=False):
+    ax.plot(
+        *zip(*points),
+        lw=lw,
+        color=c,
+        zorder=1,
+        solid_capstyle="round",
+        linestyle=(0, (3, 3)) if dash else "solid",
+    )
 
-    def bar(a, b, d, e, col):
-        box(x + a * w, y + b * h, d * w, e * h, col, r=0.12)
 
-    def xy(a, b):
-        return (x + a * w, y + b * h)
+def oval(x, y, rx, ry, c, edge="none", lw=0.42):
+    ax.add_patch(p.Ellipse((x, y), rx * 2, ry * 2, fc=c, ec=edge, lw=lw))
 
-    dark = kind in ("code", "terminal")
-    shadow(x, y, w, h, 1.7, 0.86)
-    box(x, y, w, h, "#222531" if dark else white, light(grey, 0.48), 1.7, 0.52)
-    bar(0.005, 0.01, 0.99, 0.115, "#363841" if dark else light(c, 0.17))
-    for i, col in enumerate(["#fb5c59", "#f5bb37", "#2dba53"]):
-        dot(*xy(0.04 + i * 0.045, 0.064), min(w * 0.014, h * 0.031), col)
-    bar(0.23, 0.035, 0.55, 0.055, "#505666" if dark else white)
-    for j in range(3):
-        bar(0.86 + 0.038 * j, 0.05, 0.023, 0.025, light(grey, 0.72))
-    if kind == "sheet":
-        bar(0.01, 0.14, 0.98, 0.09, c)
-        for i in range(11):
-            bar(0.035 + i * 0.083, 0.17, 0.048, 0.023, white)
-        for i in range(8):
-            for j in range(6):
-                a, b = 0.027 + j * 0.159, 0.258 + i * 0.089
-                bar(a, b, 0.154, 0.083, light(c, 0.45 if not i else 0.07 + 0.05 * (i % 2)))
-                if i < 6 or j < 2:
-                    bar(
-                        a + 0.012,
-                        b + 0.025,
-                        0.058 + ((i * 5 + j * 7) % 8) * 0.009,
-                        0.014,
-                        light(ink, 0.82),
-                    )
-        box(*xy(0.341, 0.52), w * 0.154, h * 0.086, "none", green, 0, 0.75)
-    elif kind in ("web", "shop", "news", "store"):
-        bar(0.015, 0.139, 0.97, 0.084, c)
-        bar(0.051, 0.163, 0.19, 0.026, white)
-        for j in range(4):
-            bar(0.52 + j * 0.108, 0.168, 0.077, 0.017, white)
-        bar(0.025, 0.25, 0.193, 0.681, light(c, 0.08))
-        for i in range(8):
-            dot(*xy(0.05, 0.29 + i * 0.081), 0.015 * h, c)
-            bar(0.08, 0.28 + i * 0.081, 0.07 + (i % 3) * 0.02, 0.018, light(grey, 0.68))
-        bar(0.25, 0.256, 0.728, 0.27, light(c, 0.82))
-        for j in range(3):
-            bar(0.284, 0.306 + j * 0.055, 0.19 + 0.034 * (j % 2), 0.021, white)
-            dot(
-                *xy(0.83 - 0.079 * j, 0.39),
-                h * (0.117 - 0.026 * j),
-                [light(c, 0.33), gold, white][j],
-            )
-        for i in range(4):
-            a = 0.25 + 0.185 * i
-            bar(a, 0.57, 0.166, 0.235, light(c, 0.105))
-            col = [c, gold, pink, teal][i]
-            if i % 2:
-                box(*xy(a + 0.046, 0.598), w * 0.075, h * 0.174, col, r=0.7)
-            else:
-                dot(*xy(a + 0.083, 0.686), min(w * 0.066, h * 0.089), col)
-            bar(a, 0.842, 0.13, 0.02, grey)
-            bar(a, 0.9, 0.088, 0.018, col)
-    elif kind == "chat":
-        bar(0.01, 0.14, 0.24, 0.84, light(c, 0.13))
-        for j in range(7):
-            dot(*xy(0.057, 0.204 + 0.105 * j), h * 0.027, palette[j])
-            bar(0.095, 0.193 + 0.105 * j, 0.118, 0.023, light(grey, 0.74))
-        for i in range(4):
-            a = 0.29 + i % 2 * 0.235
-            bar(a, 0.18 + i * 0.166, 0.43, 0.13, light(c, 0.23 if i % 2 else 0.86))
-            for j in range(2):
-                bar(
-                    a + 0.034,
-                    0.216 + i * 0.166 + 0.041 * j,
-                    0.32 - 0.09 * j,
-                    0.017,
-                    c if i % 2 else white,
-                )
-        box(*xy(0.294, 0.864), 0.65 * w, 0.084 * h, white, light(grey, 0.64), 0.7, 0.46)
-        dot(*xy(0.91, 0.907), 0.03 * h, c)
-    elif kind == "scene":
-        bar(0.023, 0.16, 0.95, 0.80, light(c, 0.23))
-        dot(*xy(0.74, 0.34), h * 0.11, "#f6b649")
-        for i, col in enumerate([light(c, 0.52), light(c, 0.77), c]):
-            a, b = 0.29 + i * 0.255, 0.31 + 0.102 * i
-            poly(
-                [
-                    xy(0.03, 0.935),
-                    xy(a - 0.14, b + 0.236),
-                    xy(a, b),
-                    xy(a + 0.16, b + 0.23),
-                    xy(0.97, 0.935),
-                ],
-                col,
-            )
-            poly(
-                [
-                    xy(a - 0.08, b + 0.13),
-                    xy(a, b),
-                    xy(a + 0.096, b + 0.136),
-                    xy(a + 0.02, b + 0.10),
-                ],
-                white,
-            )
-        for i in range(8):
-            bar(0.07 + 0.11 * i, 0.90 + i % 2 * 0.025, 0.055, 0.012, light(c, 0.45))
-    elif dark:
-        bar(0.01, 0.144, 0.178, 0.834, "#303345")
-        for i in range(9):
-            bar(0.03, 0.17 + i * 0.087, 0.025, 0.035, palette[i % 8])
-            bar(0.07, 0.18 + i * 0.087, 0.089, 0.015, "#8c96aa")
-        for i in range(13):
-            a = 0.23 + 0.045 * (i % 4)
+
+def dot(x, y, r, c, edge="none", lw=0.42):
+    oval(x, y, r, r, c, edge, lw)
+
+
+def path(points, steps, c=black, lw=2, fc="none"):
+    commands = {"M": Curve.MOVETO, "L": Curve.LINETO, "Q": Curve.CURVE3, "C": Curve.CURVE4}
+    ax.add_patch(
+        p.PathPatch(
+            Curve(points, [commands[t] for t in steps]),
+            edgecolor=c,
+            facecolor=fc,
+            lw=lw,
+            capstyle="round",
+        )
+    )
+
+
+def tip(x, y, angle, c=black):
+    u, v = cos(angle), sin(angle)
+    poly(
+        [
+            (x + a * u - b * v, y + b * u + a * v)
+            for a, b in [(0, 0), (-25, -8.5), (-18, 0), (-25, 8.5)]
+        ],
+        c,
+    )
+
+
+def badge(x, y, w, h, s, c, size=7.4):
+    box(x, y, w, h, c, 4)
+    text(x + w / 2, y + h / 2, s, size, white)
+
+
+def connections():
+    box(1, 1, 700, 361, grey, 54)
+    box(12, 97, 361, 190, "#e6e6e6", 15)
+    box(399, 21, 285, 62, "#cccccc", 10)
+    box(731, 21, 283, 62, "#cccccc", 9)
+    line([(714.5, 5), (714.5, 361)], black, 2.15, True)
+    # Action path upward from the policy and across to the browser.
+    path([(311, 115), (311, 67), (311, 52), (326, 52), (385, 52)], "MLQQL")
+    tip(402, 52, 0)
+    dot(311, 115, 6.1, black)
+    path([(538, 79), (538, 139), (737, 139), (753, 139), (753, 124), (753, 98)], "MLLQQL", sea)
+    tip(753, 82, -pi / 2, sea)
+    path(
+        [
+            (1013, 55),
+            (1030, 55),
+            (1044, 55),
+            (1044, 69),
+            (1044, 117),
+            (1044, 131),
+            (1030, 131),
+            (999, 131),
+        ],
+        "MLQQLQQL",
+    )
+    tip(984, 131, pi)
+    # Return path through the unfiltered and aligned observations.
+    path(
+        [
+            (988, 169),
+            (1030, 169),
+            (1044, 169),
+            (1044, 183),
+            (1044, 270),
+            (1044, 284),
+            (1030, 284),
+            (1013, 284),
+        ],
+        "MLQQLQQL",
+    )
+    path([(754, 243), (754, 236), (754, 222), (740, 222), (534, 222), (534, 264)], "MLQQLL", sea)
+    tip(534, 280, pi / 2, sea)
+    path([(411, 325), (325, 325), (311, 325), (311, 311), (311, 279)], "MLQQL")
+    tip(311, 263, -pi / 2)
+
+
+def actions():
+    badge(407, 7, 92, 42, "Aligned\nActions", turquoise)
+    for i, s in enumerate(("click", "type", "note")):
+        badge(504 + 62 * i, 21, 56, 28, s, sky if i == 2 else blue)
+    for x, w, s, c in [
+        (399, 56, "stop", sky),
+        (462, 84, "go_back", slate),
+        (553, 69, "branch", red),
+        (629, 56, "prune", red),
+    ]:
+        badge(x, 55, w, 28, s, c)
+    badge(732, 7, 79, 42, "Original\nActions", mid)
+    badge(814, 21, 55, 28, "click", blue)
+    for i in range(5):
+        badge(870 + 29 * i, 21, 28, 28, "...", blue)
+    for x, w, s, c in [
+        (731, 84, "new_tab", grey),
+        (816, 27, "...", grey),
+        (844, 28, "...", grey),
+        (873, 83, "go_back", slate),
+        (957, 28, "...", slate),
+        (986, 28, "...", slate),
+    ]:
+        badge(x, 55, w, 28, s, c)
+    dot(1013, 55, 6.1, black)
+
+
+def alignment():
+    box(399, 110, 291, 140, turquoise, 22)
+    for y in (144, 198):
+        box(399, y, 291, 4, white)
+    text(544, 128, "+ Action Space: More Compact", 7.4, white, True)
+    text(494, 159, "AgentOccam:", 8.05, black, True, font=mono)
+    text(610, 159, "Action and", 8.05, black, True)
+    text(544, 183, "Observation Space Alignment", 8.05, black, True)
+    text(544, 223, "+ Observation Space: Less\nRedundant Yet As Informative", 7.4, white, True)
+
+
+def observations():
+    box(411, 297, 266, 56, white, 8, black, 0.72)
+    rows = [
+        (418, "RootWebArea 'Wireless Headphones'"),
+        (429, "link [1312] 'My Account'"),
+        (429, "link [1310] 'My Wish List 9 items'…"),
+    ]
+    for i, (x, s) in enumerate(rows):
+        text(x, 309 + 15 * i, s, 6.25, left=True)
+    badge(459, 277, 167, 24, "Aligned Observation", turquoise)
+    dot(411, 325, 6.1, black)
+    box(722, 241, 292, 85, white, 13, black, 0.72)
+    badge(781, 220, 167, 24, "Original Observation", mid)
+    rows = [
+        (728, "RootWebArea [1] 'Wireless Headphones'"),
+        (743, "link [1312] 'My Account'"),
+        (768, "StaticText [761] 'My Account'"),
+        (743, "link [1310] 'My Wish List 9 items'"),
+        (768, "StaticText [762] 'My Wish List '"),
+        (768, "StaticText [763] '9 items'…"),
+    ]
+    for i, (x, s) in enumerate(rows):
+        text(x, 251 + 13.4 * i, s, 6.25, left=True)
+
+
+def speech():
+    box(58, 19, 208, 92, sea, 26)
+    path(
+        [
+            (185, 110),
+            (255, 108),
+            (237, 107),
+            (232, 112),
+            (263, 132),
+            (246, 120),
+            (233, 111),
+            (185, 110),
+        ],
+        "MLQQLCCC",
+        "none",
+        0,
+        sea,
+    )
+    text(
+        161,
+        65,
+        "My goal is to list\nreviewers, if any, who\nmention ear cups being\nsmall.",
+        7.4,
+        white,
+        italic=True,
+    )
+    box(12, 119, 239, 80, sea, 23)
+    path(
+        [
+            (42, 198),
+            (208, 196),
+            (176, 198),
+            (181, 203),
+            (253, 219),
+            (197, 209),
+            (120, 199),
+            (42, 198),
+        ],
+        "MLQQLCCC",
+        "none",
+        0,
+        sea,
+    )
+    text(
+        130,
+        159,
+        'Given the web observation\nand available actions, click\nthe "review" link!',
+        7.4,
+        white,
+        italic=True,
+    )
+    box(25, 218, 222, 55, mid, 8)
+    text(136, 245, "Previous Approaches:\nCompound LLM Policy", 8.05, black, True)
+    text(311, 244, "LLM Policy", 8.05, black, True)
+    # Set the subscript as regular text so SVG viewers need no Unicode subscript glyph.
+    for x, y, w, s in [(268, 69, 84, "action A"), (248, 289, 125, "observation O")]:
+        box(x, y, w, 28, black, 4)
+        text(x + w / 2 - 3, y + 13, s, 7.4, white)
+        text(x + w - 7, y + 18, "t", 6.25, white, italic=True)
+
+
+def robot():
+    """An articulated copper robot with a binocular head and a teal display."""
+    dark = "#23272a"
+    bronze = "#a15d35"
+    sand = "#eaba75"
+    cream = "#ffe2ad"
+    steel = "#607877"
+    oval(314, 226, 35, 2.8, "#90b3ab")
+    for side in (-1, 1):
+        x = 313 + side * 13
+        # Ankle pistons and tapered shoes.
+        box(x - 4, 188, 8, 25, dark, 2)
+        for y in (192, 196, 200, 204):
+            box(x - 4, y, 8, 1.7, steel)
+        dot(x, 215, 10.7, dark, black)
+        dot(x - 2, 214, 7.4, steel, black)
+        dot(x - 2, 214, 5.8, dark)
+        dot(x - 4, 211, 1.5, "#b2cacc")
+        poly([(x - 4, 222), (x + 10, 222), (x + 16, 226), (x - 8, 226)], sea, dark)
+        oval(x + 7, 214, 3.2, 7.2, bronze, dark)
+        oval(x + 8, 214, 1.6, 4, dark)
+        # Arms, joints and claw fingers.
+        u = 311 + 32 * side
+        line(
+            [(311 + 20 * side, 166), (u, 168), (u + side * 4, 183), (u + side * 1, 200)], dark, 3.65
+        )
+        dot(u, 168, 6.3, dark, black)
+        dot(u - side, 166, 3.8, bronze, dark)
+        dot(u - side * 2, 165, 1.2, sand)
+        a = u + side * 3
+        dot(a, 183, 5.9, steel, dark)
+        poly([(a - 6, 184), (a + 6, 184), (a + 4, 198), (a - 4, 198)], sand, dark)
+        box(a - 4, 185, 2, 11, bronze)
+        box(a - 6, 183, 12, 3, sea, 1, dark)
+        dot(a, 202, 4, dark)
+        for j in (-1, 1):
+            line([(a, 203), (a + 4 * j, 206), (a + 2 * j, 210)], dark, 0.93)
+        # Twin antennas with decorative glints.
+        u = 312 + side * 27
+        line([(u, 132), (u, 118)], dark, 0.58)
+        dot(u, 132, 3.2, sea, dark)
+        dot(u, 117, 2, sand)
+        line([(u - 4, 117), (u + 4, 117)], bronze, 0.34)
+        line([(u, 113), (u, 121)], bronze, 0.34)
+    box(296, 181, 35, 15, dark, 4)
+    box(299, 192, 27, 4, steel, 1)
+    box(305, 142, 18, 17, dark, 3)
+    box(286, 153, 50, 36, sea, 6, dark, 0.7)
+    poly([(288, 157), (331, 157), (336, 189), (295, 186)], sand, dark, 0.66)
+    poly([(288, 157), (295, 161), (298, 185), (293, 186)], bronze)
+    poly([(289, 156), (298, 152), (326, 152), (332, 157)], cream, dark)
+    box(305, 159, 23, 15, dark, 6)
+    box(306, 160, 21, 13, sea, 6)
+    box(308, 161, 17, 10, "#369e91", 4)
+    line([(310, 164), (313, 162), (319, 162)], turquoise, 0.5)
+    for i, c in enumerate((red, sea, bronze)):
+        dot(309 + i * 9, 180, 2.6, dark)
+        dot(309 + i * 9, 180, 1.8, c)
+        dot(308.5 + i * 9, 179.4, 0.7, white)
+    for y in (165, 168, 171, 174):
+        line([(298, y), (302, y + 1)], dark, 0.52)
+    for x in (298, 332):
+        dot(x, 183, 1.3, steel, dark)
+    box(286, 124, 49, 24, bronze, 11, dark, 0.6)
+    box(290, 123, 44, 22, "#68ae98", 11)
+    line([(297, 125), (324, 125)], "#cfdbb2", 0.7)
+    for x in (305, 326):
+        dot(x, 137, 8.7, dark, cream)
+        dot(x + 1, 137, 6.4, "#583a23", black)
+        dot(x + 1, 137, 4.6, dark, sea)
+        dot(x + 2, 137, 2.4, "#151817")
+        dot(x - 1, 134, 1.5, cream)
+    oval(290, 137, 4, 8, sea, dark)
+    oval(290, 137, 2, 5, dark)
+    box(310, 146, 12, 2, dark, 1)
+
+
+def browser(x, layer):
+    """Three overlapping browser windows, each with its own miniature UI."""
+    box(x, 97, 139, 94, slate, 6, black, 0.65)
+    for j, c in enumerate((red, "#f4af47", turquoise)):
+        dot(x + 13 + j * 6.5, 103, 2.65, c)
+    box(x, 111, 139, 80, white, 0, black, 0.65)
+    if layer == 0:
+        box(x + 1, 112, 110, 2, "#7359aa")
+        box(x + 1, 115, 14, 75, "#f8f7fc")
+        for i in range(10):
+            y = 127 + 6 * i
+            box(x + 18, y, 2.3, 2.3, "#ead28c" if i % 3 == 1 else "#d7ddf5")
+            box(x + 22, y, 15 - i % 3 * 3, 1, "#a0aabb")
+            box(x + 22, y + 2, 9, 1, "#e2e4eb")
+    elif layer == 1:
+        box(x + 1, 112, 110, 3, "#d22b38")
+        for i in range(5):
+            y = 119 + i * 14
+            box(x + 9, y, 13, 1, "#e4e4e4")
+            box(x + 24, y, 8, 10, ("#b59176", "#bd6a30", "#cfceaf", "#8a9678", "#493229")[i])
             for j in range(3):
-                d = 0.044 + 0.032 * ((i + 2 * j) % 4)
-                bar(
-                    a,
-                    0.18 + 0.054 * i,
-                    d,
-                    0.017,
-                    ["#92d6b8", "#f1bca3", "#cac9e8", "#96b2fe"][(i + j) % 4],
-                )
-                a += d + 0.035
-        bar(0.21, 0.9, 0.75, 0.048, c)
+                box(x + 33, y + 2 * j, 7, 1, "#b6b6b6")
+            box(x + 33, y + 7, 6, 2, red)
     else:
-        bar(0.012, 0.13, 0.975, 0.86, light(c, 0.11))
-        for j in range(3):
-            bar(0.043, 0.185 + j * 0.26, 0.16, 0.213, white)
-            for k in range(4):
-                bar(0.062, 0.208 + j * 0.26 + 0.044 * k, 0.097, 0.014, c)
-        document(*xy(0.29, 0.16), 0.62 * w, 0.79 * h, c, "chart" if kind == "doc" else "photo")
+        box(x + 2, 113, 135, 7, "#f4f4f4")
+        box(x + 8, 116, 16, 1.4, slate)
+        box(x + 67, 115, 41, 3, white, 0, "#c9c9c9", 0.3)
+        box(x + 114, 115, 11, 3, "#fff2cd")
+        for i in range(6):
+            box(x + 8 + i * 15, 123, 11, 1, "#d7d7d7")
+        box(x + 8, 129, 33, 1.5, mid)
+        box(x + 8, 135, 45, 2, slate)
+        for i, c in enumerate(("#c13116", "#aa6033", "#859964", "#c33228", "#e2c9ae")):
+            u = x + 9 + i * 22
+            if i == 4:
+                dot(u + 8, 154, 6, c)
+            elif i == 2:
+                box(u + 7, 144, 4, 4, leaf)
+                box(u + 6, 147, 6, 18, c, 2)
+                box(u + 6, 153, 6, 7, "#e6dfac")
+            else:
+                box(u, 144 + i % 2 * 2, 17, 20, c)
+                box(u, 145 + i % 2 * 2, 17, 3, "#facb45")
+                for j in range(8):
+                    a = pi * j / 4
+                    dot(
+                        u + 8 + 5 * cos(a),
+                        155 + 5 * sin(a),
+                        1.75,
+                        ("#fbbe3e", "#eb7623", "#773020")[j % 3],
+                    )
+                box(u + 4, 152, 10, 2, white)
+            for j in range(3):
+                box(u, 169 + 3 * j, 16 - 3 * j, 1.1, "#a9a9a9" if j != 1 else "#dfb86a")
+            box(u, 178, 8, 2, "#578bcb")
+    box(x + 1, 186, 137, 4, black)
+
+
+leaf = "#496731"
 
 
 def export():
     svg = HERE / "figure.svg"
     fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
     rows = svg.read_text(encoding="utf-8").splitlines()
     svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
     fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
     plt.close(fig)
 
 
-# Figure layout
-canvas(195)
-box(4, 5, 330, 184, "#c1c5c3", r=16)
-line([(342, 5), (342, 189)], grey, 1.3, True)
-for j, s in enumerate(
-    [
-        "Goal · Find reviewers\nwho mention ear cups",
-        "Observation · The page\ncontains a review link.",
-    ]
-):
-    y = 13 + j * 45
-    box(12, y, 108, 36, teal, r=8)
-    poly([(101, y + 35), (115, y + 40), (111, y + 31)], teal)
-    text(66, y + 18, s, 7.7, False, white, w=104)
-tag(12, 106, 106, 33, "Previous approach\nCompound policy", grey)
-# The policy is shown as a small terminal robot facing the action space.
-dot(151, 92, 24, light(teal, 0.13))
-box(140, 93, 22, 16, teal, ink, 4)
-for j in (-1, 1):
-    line([(151 + j * 10, 96), (151 + j * 15, 93), (151 + j * 17, 99)], ink, 2.7)
-    dot(151 + j * 17, 100, 2, gold, ink)
-    box(147 + j * 6, 107, 8, 4, ink, r=1)
-icon(151, 80, "robot", teal, 16)
-box(143, 97, 16, 7, "#d6c299", ink, 1)
-for j in range(3):
-    dot(146 + 4 * j, 100.5, 1.1, [red, teal, gold][j])
-text(151, 118, "LLM policy", 8, True)
-for y, title in [(11, "Aligned actions"), (141, "Aligned observation")]:
-    tag(186, y, 140, 17, title, teal, 8, True, True)
-for j, (s, c) in enumerate(
-    [
-        ("click", blue),
-        ("type", blue),
-        ("note", cyan),
-        ("stop", green),
-        ("back", grey),
-        ("prune", red),
-    ]
-):
-    tag(186 + j % 3 * 47, 32 + j // 3 * 15, 45, 13, s, c, 7, True, True)
-box(186, 70, 140, 61, teal, r=6)
-text(256, 80, "Compact action space", 7.5, True, white)
-box(186, 90, 140, 20, "#85d8c8", r=0)
-text(256, 100, "AgentOccam", 10, True)
-text(256, 121, "Less redundant observations", 7.5, True, white)
-text(256, 171, "[1312] Input    [1314] Reviews", 7, font=mono, w=138)
-link([(151, 62), (151, 20), (186, 20)], ink, 1.7)
-link([(186, 150), (151, 150), (151, 126)], ink, 1.7)
-tag(125, 24, 51, 13, "Action", ink, 7, True, True)
-tag(119, 151, 62, 13, "Observation", ink, 7, True, True)
-text(82, 176, "Agent", 11, True)
-tag(355, 11, 142, 24, "Original actions · click / type / …", grey, 7)
-window(365, 48, 120, 64, "shop", blue)
-text(425, 121, "Web server", 8, True)
-tag(355, 134, 142, 30, "Original observation\nFull accessibility tree", grey, 7)
-arrow(326, 20, 355, 20, teal)
-arrow(355, 150, 326, 150, teal)
-arrow(426, 35, 426, 48)
-arrow(426, 126, 426, 134)
-text(426, 179, "Environment", 10, True)
-export()
+if __name__ == "__main__":
+    connections()
+    actions()
+    alignment()
+    speech()
+    observations()
+    robot()
+    for i, u in enumerate((771, 807, 847)):
+        browser(u, i)
+    dot(988, 169, 6.1, black)
+    text(868, 204, "Web Server", 8.05, bold=True)
+    text(143, 331, "Agent", 11.5, bold=True)
+    text(872, 347, "Environment", 9.3, bold=True)
+    export()

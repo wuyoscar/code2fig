@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[BrowseSafe++ · Fig. 1](https://arxiv.org/abs/2610.17457)
+BrowseSafe++ · Fig. 1. [Paper](https://arxiv.org/abs/2610.17457)
+
+## Notes
 
 Four illustrative view sets surround the domain ring. Segment lengths are schematic.
 

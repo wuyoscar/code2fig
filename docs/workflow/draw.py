@@ -227,19 +227,64 @@ def export():
     plt.close(fig)
 
 
-# Figure layout. Two workflows with different evidence requirements.
+def step_icon(x, y, kind, c):
+    """The six marks are individual vector shapes in the title strips."""
+    if kind == "inspect":
+        for i, shade in enumerate((c, teal, blue)):
+            box(x - 7 + i * 5, y + 3, 4, 3.5, shade, r=0.5)
+        dot(x - 2, y - 2.5, 4.1, white, c, 0.9)
+        line([(x + 1, y + 0.5), (x + 5.3, y + 4.8)], c, 1.4)
+        line([(x - 4, y - 3.6), (x, y - 3.6)], ink, 0.6)
+        line([(x - 4, y - 1.6), (x - 1, y - 1.6)], ink, 0.6)
+    elif kind == "layers":
+        for v in (3, 0, -3):
+            poly(
+                [(x - 7, y + v), (x, y + v - 3), (x + 7, y + v), (x, y + v + 3)],
+                light(c, 0.2 - v * 0.06),
+                c,
+                0.65,
+            )
+    elif kind == "compare":
+        for dx in (-6.7, 0.7):
+            box(x + dx, y - 5, 6, 10, white, c, 0.7, 0.65)
+            for j in range(2):
+                line([(x + dx + 1.3, y - 3 + j * 2), (x + dx + 4.5, y - 3 + j * 2)], c, 0.55)
+        dot(x + 4, y + 3.5, 3.6, teal, white, 0.5)
+        line([(x + 2.4, y + 3.3), (x + 3.7, y + 4.6), (x + 5.7, y + 2.2)], white, 0.8)
+    elif kind == "plan":
+        box(x - 7, y - 5, 14, 10, white, c, 1, 0.7)
+        box(x - 5.5, y - 3.5, 11, 1.8, c, r=0)
+        box(x - 5.5, y - 0.5, 3.5, 4.2, light(c, 0.4), r=0)
+        for i in range(2):
+            line([(x, y + i * 2.4), (x + 5, y + i * 2.4)], c, 0.65)
+    elif kind == "path":
+        curve(x - 6, y + 4, x + 6, y - 4, c, 1)
+        for a, b in [(-6, 4), (6, -4)]:
+            line([(x + a, y + b), (x, y + b)], c, 0.55)
+            dot(x, y + b, 1.1, white, c, 0.55)
+            box(x + a - 1.3, y + b - 1.3, 2.6, 2.6, white, c, 0, 0.65)
+    elif kind == "proof":
+        box(x - 6, y - 5, 12, 10, white, c, 0.5, 0.75)
+        for i in range(4):
+            line([(x - 4 + i * 2.5, y - 5), (x - 4 + i * 2.5, y - 3.5)], c, 0.6)
+        line([(x - 3, y + 0.5), (x - 0.5, y + 2.6), (x + 3.2, y - 1.5)], c, 1.1)
+
+
+# Two inputs, two sets of evidence, and a check on the rendered output.
 canvas(224)
 routes = [
     (
         "01",
         "Reproduce",
-        "Paper PDF",
-        "Fig. 2",
+        "Original figure",
+        "PDF or image",
         "#a4492b",
-        ["Locate the figure", "Decode the layers", "Check fidelity"],
-        ["Caption + bounds", "Type, paths, media", "Pixels and text"],
-        "PDF + code",
-        "Editable PPT",
+        [
+            ("inspect", "Read closely", "Zoom into each region", "Log colors, type, icons"),
+            ("layers", "Rebuild", "Preserve paths, arrows", "and layered shadows"),
+            ("compare", "Compare", "Check each detail", "against the source"),
+        ],
+        "Paired view",
     ),
     (
         "02",
@@ -247,13 +292,15 @@ routes = [
         "Research idea",
         "Method",
         "#09665b",
-        ["Choose a layout", "Draw the method", "Check the print"],
-        ["36 examples", "New labels + paths", "Type + geometry"],
-        "SVG + PDF",
-        "Python source",
+        [
+            ("plan", "Plan layout", "Map the reading order", "and visual hierarchy"),
+            ("path", "Draw", "Choose or combine", "tools for the design"),
+            ("proof", "Review", "Inspect at print size", "and high zoom"),
+        ],
+        "Editable figure",
     ),
 ]
-for j, (num, name, source, key, c, actions, details, output, extra) in enumerate(routes):
+for j, (num, name, source, key, c, steps, extra) in enumerate(routes):
     y = 4 + j * 110
     box(4, y, 496, 105, light(c, 0.045), light(c, 0.46), 7)
     text(15, y + 12, num, 7.6, True, c, align="left", font=mono)
@@ -271,15 +318,17 @@ for j, (num, name, source, key, c, actions, details, output, extra) in enumerate
             curve(37, y + b, 52, y + 41, c, 1.25)
     text(44, y + 73, source, 7.3, True)
     text(44, y + 84, key, 6.8, False, c, font=mono)
-    for n, (title, note) in enumerate(zip(actions, details)):
+    for n, (kind, title, first, second) in enumerate(steps):
         x = 88 + n * 110
         arrow(x - 14, y + 51, x, y + 51, c, 1.8)
         box(x, y + 28, 94, 45, white, light(c, 0.55), 4)
-        box(x + 1, y + 29, 92, 20, light(c, 0.12), r=3)
-        text(x + 47, y + 39, title, 7.35, True, ink, 90)
-        text(x + 47, y + 61, note, 6.9, False, ink, 89)
+        box(x + 1, y + 29, 92, 18, light(c, 0.12), r=3)
+        step_icon(x + 13, y + 38, kind, c)
+        text(x + 55, y + 38, title, 7.35, True, ink, 69)
+        text(x + 47, y + 55, first, 6.9, False, ink, 88)
+        text(x + 47, y + 64, second, 6.9, False, ink, 88)
     arrow(402, y + 51, 419, y + 51, c, 1.8)
-    for k, s in enumerate([output, extra]):
+    for k, s in enumerate(["Code + PDF", extra]):
         tag(419, y + 28 + k * 25, 72, 20, s, c, 7.4, True, k == 0)
     link([(355, y + 73), (355, y + 88), (245, y + 88), (245, y + 74)], c, 1.3)
     box(273, y + 81, 54, 13, light(c, 0.045), r=1)

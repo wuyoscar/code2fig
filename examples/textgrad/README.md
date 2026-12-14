@@ -14,12 +14,24 @@ uv run draw.py
 
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
-The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script writes `figure.svg` and `figure.pdf` beside itself. The canvas uses a 2166 × 2360 design grid with the origin at the top left. At a print width of seven inches the smallest label is 6.25 pt. Edit `networks()` for panels a–b and `analogy()` for the table and feedback loop. Panels d–g each have their own function.
 
-## Reference
+## Local media from the matching figure
 
-[TextGrad · Fig. 1](https://www.nature.com/articles/s41586-025-08661-4)
+The default run needs no paper. If you have permission to reuse the original illustration, supply a **single-figure PDF** containing its one full-page 2166 × 2360 RGB image. Use a working copy of this folder. The script replaces both outputs.
 
-Seven subfigures combine computation graphs, a comparison table and illustrative edits. The lower examples are diagrammatic.
+```sh
+uv run --with pymupdf draw.py --reference /path/to/reference.pdf
+```
+
+The script places the two image wells in panel f. It keeps the rest of the drawing in code. Check the edition and crop positions yourself. The dimensions alone cannot identify the figure. The SVG and PDF now contain source images, so keep them private unless redistribution is permitted.
+
+## Source
+
+TextGrad · Fig. 1. [Paper](https://www.nature.com/articles/s41586-025-08661-4)
+
+## Notes
+
+This vector adaptation follows the seven panels of the published figure. Panel d redraws the visible molecular outlines. The scores in d and accuracies in g are labels reported in the paper. The feedback and code excerpts are condensed for print. Panel f reserves two labelled spaces for the clinical dose maps by default. The standalone example embeds no paper images and no experimental results are recomputed.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

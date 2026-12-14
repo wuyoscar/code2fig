@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[ObligationBench · Fig. 4](https://arxiv.org/abs/2610.11773)
+ObligationBench · Fig. 4. [Paper](https://arxiv.org/abs/2610.11773)
+
+## Notes
 
 A shared lower lane joins annotation and human review.
 

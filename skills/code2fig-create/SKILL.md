@@ -1,12 +1,16 @@
 ---
 name: code2fig-create
-description: Turn a research idea, method description or paper draft into a new editable scientific diagram. Reuse structural patterns from 36 standalone Python examples. Use for 画论文框架图、根据想法作图、新方法图、Figure 1 or Figure 2. For an exact copy use code2fig-reproduce.
+description: Draw a new editable paper figure from an idea, method or draft, with or without a style reference. Use for 画论文框架图、根据想法作图、参考风格画新图. To preserve the same figure and content use code2fig-reproduce.
 ---
 
 # Create a figure
 
-1. State the reader’s question. Derive panels, relationships and exact labels from the user's material. Keep unverified data out.
-2. Choose by structure in [the gallery](references/examples.md). Open the closest example and its code. Borrow component geometry and visual detail. Replace all example content, numbers, logos and terminology that do not apply.
-3. Start a fresh folder with `python3 scripts/start.py <slug> --out /path/to/new-figure` from this skill. The templates are bundled. Edit the copied code or choose another stack if it fits better. Set the intended print width before positioning type.
-4. Run `uv run /path/to/new-figure/draw.py`. Inspect the PDF using [the detail checks](references/detail.md) and `uv run scripts/proof.py /path/to/new-figure --width 7` at the actual width. Follow arrows, inspect icon details, check labels and colors, fix and rerender.
-5. Deliver the code, editable SVG, vector PDF and a short note with the command and remaining limitations. For editable slides use the installed code2fig-reproduce skill’s PowerPoint exporter on the final PDF.
+**Read the brief first.** Identify the claim, labels, relationships and reading order. Ground scientific content in the user's material.
+
+**Plan before coding.** Record a compact visual plan. With a reference, study the whole and zoom into each region first. Note the proportions, type hierarchy, colors by role, icon construction, line styles, arrowheads, shadows and layering worth carrying over. Keep the new figure's content and logic independent. Without a reference, design these choices around the message and print size.
+
+**Choose the medium.** Use any language, library or relevant skill, combining them as needed. Try the hardest detail early and switch tools if it renders poorly. Explore the [gallery](references/examples.md) when useful. For a named model or provider, check the [vector icons](references/examples.md#vector-icons) before drawing its mark.
+
+**Check the export.** Rerun the delivered source. Read the PDF at its intended size, then compare details against the plan at high zoom. Follow each path and check every icon, label and layer. [Inspect and correct](references/detail.md) before delivering.
+
+Return the runnable source, PDF, requested editable formats and a short note on dependencies and remaining limits.

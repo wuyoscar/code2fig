@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[GUI agent survey · Fig. 1](https://arxiv.org/abs/2411.18279)
+GUI agent survey · Fig. 1. [Paper](https://arxiv.org/abs/2411.18279)
+
+## Notes
 
 Six drawn app surfaces show how a request moves between tools.
 

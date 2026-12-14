@@ -4,17 +4,19 @@
 
 [![Two desktop traces and a virtual machine](../../assets/osworld.webp)](figure.pdf)
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[JavaScript](draw.mjs) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/draw.mjs) · [SVG](figure.svg) · [PDF](figure.pdf)
 
 ## Run
 
+Download just `draw.mjs`. Use Node.js 18+ and Chrome or Chromium. The script needs no npm packages.
+
 ```sh
-uv run draw.py
+node draw.mjs
 ```
 
-Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
+Set `FIG_CHROME` to your browser executable if it is not found. Use `node draw.mjs --svg-only` for SVG without a browser. The script writes beside itself. The small `draw.py` launcher supports earlier commands when both files are present.
 
-The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The SVG uses a 1060 × 654 grid. Edit `sheet`, `receipts` and `editor` for the six illustrated desktops. The two pointer paths are independent Bézier curves. Chrome prints live text and vector layers with the fonts available on your machine. The in-app text fragments are illustrative marks.
 
 ## Reproduce from the original PDF
 
@@ -26,9 +28,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[OSWorld · Fig. 1](https://arxiv.org/abs/2404.07972)
+OSWorld · Fig. 1. [Paper](https://arxiv.org/abs/2404.07972)
+
+## Notes
 
 Two illustrated task sequences share one environment diagram.
 

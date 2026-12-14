@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 2 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[SAVER · Fig. 2](https://arxiv.org/abs/2610.00093)
+SAVER · Fig. 2. [Paper](https://arxiv.org/abs/2610.00093)
+
+## Notes
 
 The illustrated hierarchy condenses the five facets around an agent.
 

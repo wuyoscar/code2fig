@@ -16,10 +16,12 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Reference
+## Source
 
-Original example based on a privately supplied layout
+An original layout. It is not taken from a paper.
 
-An anonymized layout study. The public demo uses invented examples, redrawn screens and equal-sized sectors.
+## Notes
+
+The wedge widths reflect the number of fictional subtopics. The letters are identifiers. All six example sites and the inspection panels are original illustrations.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
