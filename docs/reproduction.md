@@ -43,7 +43,7 @@ The cell slide uses substitute fonts and eight editable solid-color arrow paths 
 
 ## Source availability
 
-These 26 inputs passed the automatic figure-number lookup on the editions used in the trial. A later paper revision may change pagination, graphics or object names. Four other inputs were tested as standalone drawing PDFs.
+The 25 inputs below passed the automatic figure-number lookup on the editions used in the trial. A later paper revision may change pagination, graphics or object names. Four other inputs were tested as standalone drawing PDFs.
 
 | Example | Physical page | Form |
 |---|---:|---|
@@ -53,7 +53,7 @@ These 26 inputs passed the automatic figure-number lookup on the editions used i
 | [browsesafe](../examples/browsesafe/) | 1 | `Im3` |
 | [blenderworld](../examples/blenderworld/) | 2 | `Im2` |
 | [cua-lite](../examples/cua-lite/) | 2 | `Im2` |
-| [cell-synergy](../examples/cell-synergy/) | 3 | `Fm2` |
+| [cell-synergy](https://www.nature.com/articles/s42256-026-01328-3) (trial input; the example folder now holds a measured redraw) | 3 | `Fm2` |
 | [dtap](../examples/dtap/) | 2 | `Im2` |
 | [deception](../examples/deception/) | 3 | `Im1` |
 | [epireal](../examples/epireal/) | 1 | `Im1` |
@@ -74,6 +74,10 @@ These 26 inputs passed the automatic figure-number lookup on the editions used i
 | [webthinker](../examples/webthinker/) | 4 | `Im3` |
 
 The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The left column shows a reduced preview from the cited paper where available. The right column shows the default script output. The standalone scripts do not depend on the left-hand previews. The website atlas pairs two code versions. The unverified PACE screenshot, full papers and private review files are excluded.
+
+## Measured redraws
+
+The [paper reproductions](../README.md#reproductions) in the README are independent scripts, not replays of decoded PDF commands. Each one reads positions, sizes, colours and text from the source PDF with PyMuPDF, then draws them again in SVG and prints a vector PDF. No paper bitmap is embedded: photos and screenshots stay as labelled frames, and each example README lists what differs from the original. Compare a rebuild with `skills/code2fig-reproduce/scripts/pair.py`; pass `--force` when a comparison file already exists, or it will show the previous render. The method and its pitfalls are in [the reproduce workflow](../skills/code2fig-reproduce/references/workflow.md).
 
 ## Rerun a check
 
