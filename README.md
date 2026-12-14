@@ -175,6 +175,50 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · Fig. 3</a></strong> · Generation, Verification and Evolution subsystems<br><sub><a href="https://arxiv.org/abs/2602.08990">Paper</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="examples/internagent-1.5/figure.svg">SVG</a> · <a href="examples/internagent-1.5/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
+<a id="pair-isc-framework"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/ref/isc-framework.webp" width="100%" alt="ISC · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/isc-framework.png"><img src="assets/rebuilt/isc-framework.png" width="100%" alt="isc-framework · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · Fig. 2</a></strong> · Agent workspaces<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">Paper</a> · <a href="examples/isc-framework/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">Standalone template</a></sub></td></tr>
+</table>
+
+<a id="pair-isc-agents"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/ref/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/isc-agents.png"><img src="assets/rebuilt/isc-agents.png" width="100%" alt="isc-agents · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · Fig. 1</a></strong> · Chat and file edits<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">Paper</a> · <a href="examples/isc-agents/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">Standalone template</a></sub></td></tr>
+</table>
+
+<a id="pair-agentoccam"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/agentoccam.png"><img src="assets/rebuilt/agentoccam.png" width="100%" alt="agentoccam · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · Fig. 1</a></strong> · Action alignment<br><sub><a href="https://arxiv.org/abs/2410.13825">Paper</a> · <a href="examples/agentoccam/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">Standalone template</a></sub></td></tr>
+</table>
+
+<a id="pair-cua-lite"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/ref/cua-lite.webp" width="100%" alt="CUA-Lite · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/cua-lite.png"><img src="assets/rebuilt/cua-lite.png" width="100%" alt="cua-lite · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · Fig. 1</a></strong> · Interaction traces<br><sub><a href="https://arxiv.org/abs/2610.26071v1">Paper</a> · <a href="examples/cua-lite/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">Standalone template</a></sub></td></tr>
+</table>
+
 ### Benchmarks and data pipelines
 
 <a id="pair-multitrust"></a>
@@ -208,6 +252,28 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <td align="center" valign="middle"><a href="examples/stegomemory/figure.pdf"><img src="assets/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Code output"></a></td>
 </tr>
 <tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · Fig. 3</a></strong> · Attacks and benchmarks targeting agent memory<br><sub><a href="https://arxiv.org/abs/2610.04589">Paper</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="examples/stegomemory/figure.svg">SVG</a> · <a href="examples/stegomemory/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-litmus"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/ref/litmus.webp" width="100%" alt="LITMUS · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/litmus.png"><img src="assets/rebuilt/litmus.png" width="100%" alt="litmus · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · Fig. 2</a></strong> · Dataset structure<br><sub><a href="https://arxiv.org/abs/2605.10779">Paper</a> · <a href="examples/litmus/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></td></tr>
+</table>
+
+<a id="pair-safepro-stages"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="examples/safepro-stages/figure.pdf"><img src="assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Code output"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · Fig. 2</a></strong> · Six-stage pipeline<br><sub><a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
 </table>
 
 ### Tables
@@ -269,6 +335,39 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <tr><td colspan="2" align="center"><strong><a href="examples/cell-synergy/">Cell synergy · Fig. 1</a></strong> · Fusion in CFMs: pipeline, tasks, information decomposition<br><sub><a href="https://www.nature.com/articles/s42256-026-01328-3">Paper</a> · <a href="examples/cell-synergy/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/cell-synergy.png">PNG</a> · <a href="examples/cell-synergy/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
+<a id="pair-textgrad"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/ref/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="examples/textgrad/figure.pdf"><img src="assets/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Code output"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · Fig. 1</a></strong> · Text gradients<br><sub><a href="https://www.nature.com/articles/s41586-025-08661-4">Paper</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
+<a id="pair-flow-grpo"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/flow-grpo.png"><img src="assets/rebuilt/flow-grpo.png" width="100%" alt="flow-grpo · Layer rebuild"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · Fig. 4</a></strong> · Grouped rollouts<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="examples/flow-grpo/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">Standalone template</a></sub></td></tr>
+</table>
+
+<a id="pair-safepro-loops"></a>
+
+<table>
+<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original"></a></td>
+<td align="center" valign="middle"><a href="examples/safepro-loops/figure.pdf"><img src="assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Code output"></a></td>
+</tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · Fig. 4</a></strong> · Nested feedback<br><sub><a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
+</table>
+
 <a id="gallery"></a>
 
 ## Figure templates
@@ -294,17 +393,6 @@ Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/che
 <tr><td colspan="2" align="center"><strong><a href="examples/browsergym/">BrowserGym · Fig. 1</a></strong> · Browser layers<br><sub><a href="https://arxiv.org/abs/2412.05467">Paper</a> · <a href="examples/browsergym/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/browsergym.png">PNG</a> · <a href="examples/browsergym/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/browsergym.svg" alt="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" title="#1cc13d #7e8e96 #ff5752 #fdb538 #d1e8f2" width="134"></td></tr>
 </table>
 
-<a id="pair-isc-framework"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-framework.webp"><img src="assets/ref/isc-framework.webp" width="100%" alt="ISC · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-framework.png"><img src="assets/rebuilt/isc-framework.png" width="100%" alt="isc-framework · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-framework/">ISC · Fig. 2</a></strong> · Agent workspaces<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=3">Paper</a> · <a href="examples/isc-framework/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/isc-framework.png">PNG</a> · <a href="examples/isc-framework/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
-
 <a id="pair-pace"></a>
 
 <p align="center"><a href="examples/pace/figure.pdf"><img src="assets/pace.webp" width="78%" alt="PACE · Standalone template"></a></p>
@@ -319,17 +407,6 @@ Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/che
 <td align="center" valign="middle"><a href="assets/rebuilt/agentflow.png"><img src="assets/rebuilt/agentflow.png" width="100%" alt="agentflow · Layer rebuild"></a></td>
 </tr>
 <tr><td colspan="2" align="center"><strong><a href="examples/agentflow/">AgentFlow · Fig. 2</a></strong> · Multi-turn agents<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="examples/agentflow/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/agentflow.png">PNG</a> · <a href="examples/agentflow/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
-
-<a id="pair-cua-lite"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/cua-lite.webp"><img src="assets/ref/cua-lite.webp" width="100%" alt="CUA-Lite · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/cua-lite.png"><img src="assets/rebuilt/cua-lite.png" width="100%" alt="cua-lite · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/cua-lite/">CUA-Lite · Fig. 1</a></strong> · Interaction traces<br><sub><a href="https://arxiv.org/abs/2610.26071v1">Paper</a> · <a href="examples/cua-lite/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/cua-lite.png">PNG</a> · <a href="examples/cua-lite/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 Also in this category · [Modality fusion](#pair-cell-synergy)
@@ -430,28 +507,6 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 <tr><td colspan="2" align="center"><strong><a href="examples/gui-agents/">GUI agent survey · Fig. 1</a></strong> · Document workflow<br><sub><a href="https://arxiv.org/abs/2411.18279">Paper</a> · <a href="examples/gui-agents/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/gui-agents.png">PNG</a> · <a href="examples/gui-agents/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
-<a id="pair-isc-agents"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/isc-agents.webp"><img src="assets/ref/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/isc-agents.png"><img src="assets/rebuilt/isc-agents.png" width="100%" alt="isc-agents · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/isc-agents/">ISC · Fig. 1</a></strong> · Chat and file edits<br><sub><a href="https://arxiv.org/pdf/2603.23509v2#page=2">Paper</a> · <a href="examples/isc-agents/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/isc-agents.png">PNG</a> · <a href="examples/isc-agents/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
-
-<a id="pair-agentoccam"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/agentoccam.webp"><img src="assets/ref/agentoccam.webp" width="100%" alt="AgentOccam · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/agentoccam.png"><img src="assets/rebuilt/agentoccam.png" width="100%" alt="agentoccam · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/agentoccam/">AgentOccam · Fig. 1</a></strong> · Action alignment<br><sub><a href="https://arxiv.org/abs/2410.13825">Paper</a> · <a href="examples/agentoccam/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/agentoccam.png">PNG</a> · <a href="examples/agentoccam/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
-
 <a id="pair-reflexion"></a>
 
 <table>
@@ -522,17 +577,6 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 <tr><td colspan="2" align="center"><strong><a href="examples/refuse/">ReFuse · Fig. 1</a></strong> · Decision boundary<br><sub><a href="https://arxiv.org/abs/2611.10258v1">Paper</a> · <a href="examples/refuse/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/refuse.png">PNG</a> · <a href="examples/refuse/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
-<a id="pair-flow-grpo"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/flow-grpo.webp"><img src="assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/flow-grpo.png"><img src="assets/rebuilt/flow-grpo.png" width="100%" alt="flow-grpo · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/flow-grpo/">AgentFlow · Flow-GRPO · Fig. 4</a></strong> · Grouped rollouts<br><sub><a href="https://arxiv.org/abs/2510.05592">Paper</a> · <a href="examples/flow-grpo/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/flow-grpo.png">PNG</a> · <a href="examples/flow-grpo/#standalone-template">Standalone template</a></sub></td></tr>
-</table>
-
 <a id="pair-deception"></a>
 
 <table>
@@ -547,28 +591,6 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 <a id="datasets"></a>
 
 ### 05　Dataset construction and review
-
-<a id="pair-safepro-stages"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-stages.webp"><img src="assets/ref/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/safepro-stages/figure.pdf"><img src="assets/safepro-stages.webp" width="100%" alt="SAFE-PRO · Fig. 2 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-stages/">SAFE-PRO · Fig. 2</a></strong> · Six-stage pipeline<br><sub><a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-stages/draw.py">Python</a> · <a href="examples/safepro-stages/figure.svg">SVG</a> · <a href="examples/safepro-stages/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-litmus"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/litmus.webp"><img src="assets/ref/litmus.webp" width="100%" alt="LITMUS · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="assets/rebuilt/litmus.png"><img src="assets/rebuilt/litmus.png" width="100%" alt="litmus · Layer rebuild"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/litmus/">LITMUS · Fig. 2</a></strong> · Dataset structure<br><sub><a href="https://arxiv.org/abs/2605.10779">Paper</a> · <a href="examples/litmus/#layer-rebuild">Rebuild PDF</a> · <a href="assets/rebuilt/litmus.png">PNG</a> · <a href="examples/litmus/#standalone-template">Standalone template</a></sub><br><img src="assets/rebuilt/litmus.svg" alt="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" title="#cc5652 #f2d624 #a0c18e #b597c3 #e8dac4" width="134"></td></tr>
-</table>
 
 <a id="pair-mmjailbench"></a>
 
@@ -617,28 +639,6 @@ Also in this category · [Modality fusion](#pair-cell-synergy)
 <a id="feedback"></a>
 
 ### 06　Multi-panel figures and feedback loops
-
-<a id="pair-textgrad"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/textgrad.webp"><img src="assets/ref/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/textgrad/figure.pdf"><img src="assets/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/textgrad/">TextGrad · Fig. 1</a></strong> · Text gradients<br><sub><a href="https://www.nature.com/articles/s41586-025-08661-4">Paper</a> · <a href="examples/textgrad/draw.py">Python</a> · <a href="examples/textgrad/figure.svg">SVG</a> · <a href="examples/textgrad/figure.pdf">PDF</a></sub></td></tr>
-</table>
-
-<a id="pair-safepro-loops"></a>
-
-<table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
-<tr>
-<td align="center" valign="middle"><a href="assets/ref/safepro-loops.webp"><img src="assets/ref/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/safepro-loops/figure.pdf"><img src="assets/safepro-loops.webp" width="100%" alt="SAFE-PRO · Fig. 4 — Code output"></a></td>
-</tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/safepro-loops/">SAFE-PRO · Fig. 4</a></strong> · Nested feedback<br><sub><a href="https://arxiv.org/abs/2610.22068">Paper</a> · <a href="examples/safepro-loops/draw.py">Python</a> · <a href="examples/safepro-loops/figure.svg">SVG</a> · <a href="examples/safepro-loops/figure.pdf">PDF</a></sub></td></tr>
-</table>
 
 <a id="pair-gmai"></a>
 

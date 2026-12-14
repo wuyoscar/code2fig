@@ -5,14 +5,42 @@ description: Draw a new editable paper figure from an idea, method or draft, wit
 
 # Create a figure
 
-**Read the brief first.** Identify the claim, labels, relationships and reading order. Ground scientific content in the user's material.
+Work through the six steps in order. Each step ends on its **done** line.
 
-**Plan before coding.** Record a compact visual plan. With a reference, study the whole and zoom into each region first. Note the proportions, type hierarchy, colors by role, icon construction, line styles, arrowheads, shadows and layering worth carrying over. Keep the new figure's content and logic independent. Without a reference, design these choices around the message and print size.
+## 1. Pin down the content
 
-**Choose colors by role.** Sample the reference artwork when one is available. Use consistent colors across panels and reinforce distinctions with labels, shapes or line styles. Check legibility at print size. Preserve requested colors.
+Write one sentence: what the reader should see. List what the figure must contain (modules, order and links, numbers, examples) and where each item comes from in the user's material. Nothing outside the list goes in; nothing on it is left out. Never invent experimental evidence.
 
-**Choose the medium.** Use any language, library or relevant skill, combining them as needed. Test the hardest detail early. Draw custom SVG, render a component or generate a separate illustration when useful. Save the finished asset with the code so reruns need no generation service. Keep labels and connectors editable. Never invent experimental evidence. Explore the [gallery](references/examples.md) when useful. For a named model or provider, check the [vector icons](references/examples.md#vector-icons) before drawing its mark.
+**Done** when the sentence and the list exist and every item has a source.
 
-**Check the export.** Rerun the delivered source. Read the PDF at its intended size, then compare details against the plan at high zoom. Follow each path and check every icon, label and layer. Fix discrepancies and rerender the actual deliverable. [Inspect and correct](references/detail.md) before delivering.
+## 2. Pick a reference and tools
 
-Return the runnable source, PDF, requested editable formats and a short note on dependencies and remaining limits.
+With a user reference, study the whole, then zoom into each region. Without one, look through the [gallery](references/examples.md) for the closest structure; `python3 scripts/start.py --list` lists the bundled sources and `start.py <slug> --out <dir>` copies one. Note what to carry over: proportions, type hierarchy, colours by role, icon construction, line styles, arrowheads, shadows, layering. Keep the new figure's content and logic its own.
+
+Choose the medium per element and combine freely: SVG from Python printed by Chrome for diagrams, matplotlib for data, TikZ when the paper needs it, a generated illustration saved with the code when useful. For a named model or provider, check the [vector icons](references/examples.md#vector-icons) first. Try the hardest detail early.
+
+**Done** when you can name, for each element, the reference it borrows from and the tool that will draw it.
+
+## 3. Plan the layout
+
+Write three lines: skeleton from which reference, palette, emphasis. Sample colours from the reference artwork and reinforce each role with labels or shapes. Set the canvas to the placement width (for example 7 in for a two-column paper) and write type sizes in print points, 6.2 pt or larger.
+
+**Done** when the plan fixes width, grid, palette and the reading order.
+
+## 4. Build
+
+Draw from the plan with labels and connectors editable. Keep data and text as values in the code so they can change. Save any generated asset beside the script so reruns need no service.
+
+**Done** when the delivered script writes the SVG and PDF from a clean folder.
+
+## 5. Compare and correct (loop)
+
+1. Measure the export at its width: `uv run scripts/proof.py <folder> --width 7`.
+2. Put the PDF beside the reference at equal width and read both at print size, then zoomed. Check the content list from step 1 and every row of the [review table](references/detail.md): silhouette, reading order, repetition, icons, type, palette, depth, evidence, print.
+3. List each problem, fix from large to small (canvas and panels, shapes, connectors, text, decoration), rebuild from the delivered script and return to 1.
+
+If the same spot fails three passes, the layout is wrong: go back to step 3. **Done** when a full pass finds nothing to fix and `proof.py` reports no errors.
+
+## 6. Deliver
+
+Runnable source, PDF, requested editable formats and a short note: references used, checks run, dependencies and remaining limits.
