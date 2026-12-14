@@ -2,7 +2,13 @@
 
 InternAgent-1.5 · 图 3 · 生成、验证与演化三个子系统
 
-[![InternAgent-1.5 Fig. 3](../../assets/internagent-1.5.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/internagent-1.5.webp"><img src="../../assets/ref/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · Fig. 3 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · Fig. 3 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

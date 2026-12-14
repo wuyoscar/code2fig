@@ -2,7 +2,13 @@
 
 MetaGPT · 图 3 · 2048 游戏运行中各角色的输出
 
-[![MetaGPT Fig. 3 redrawn](../../assets/metagpt-roles.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/metagpt-roles.webp"><img src="../../assets/ref/metagpt-roles.webp" width="100%" alt="MetaGPT · Fig. 3 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/metagpt-roles.webp" width="100%" alt="MetaGPT · Fig. 3 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

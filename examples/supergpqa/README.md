@@ -2,7 +2,13 @@
 
 SuperGPQA · 表 14 · 各子领域前五名模型
 
-[![Top five models per subfield](../../assets/supergpqa.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/supergpqa.webp"><img src="../../assets/ref/supergpqa.webp" width="100%" alt="SuperGPQA · Table 14 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/supergpqa.webp" width="100%" alt="SuperGPQA · Table 14 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

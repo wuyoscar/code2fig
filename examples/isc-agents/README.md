@@ -2,7 +2,13 @@
 
 聊天回复与自主编辑
 
-[![Chat responses versus autonomous edits](../../assets/isc-agents.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/isc-agents.webp"><img src="../../assets/ref/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/isc-agents.webp" width="100%" alt="ISC · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

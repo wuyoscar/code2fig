@@ -2,7 +2,13 @@
 
 问题、补丁与测试
 
-[![Issue, generated patch and tests](../../assets/swebench.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/swebench.webp"><img src="../../assets/ref/swebench.webp" width="100%" alt="SWE-bench · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/swebench.webp" width="100%" alt="SWE-bench · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

@@ -2,7 +2,13 @@
 
 MultiTrust · 图 1 · MultiTrust 基准的整体框架
 
-[![MultiTrust Fig. 1 original and redraw](../../assets/multitrust.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/multitrust.webp"><img src="../../assets/ref/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

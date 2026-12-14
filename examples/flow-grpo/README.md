@@ -2,7 +2,13 @@
 
 分组轨迹与反馈弧线
 
-[![Flow-GRPO in TikZ](../../assets/flow-grpo.webp)](tikz.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/flow-grpo.webp"><img src="../../assets/ref/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="tikz.pdf"><img src="../../assets/flow-grpo.webp" width="100%" alt="AgentFlow · Flow-GRPO · Fig. 4 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [LaTeX / TikZ](draw.tex) · [Raw TeX](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.tex) · [PDF](tikz.pdf)
 
@@ -40,7 +46,7 @@ This separate route retains original font and image resources locally. [How to i
 
 ## Source
 
-AgentFlow · Flow-GRPO. [Paper](https://arxiv.org/abs/2510.05592)
+AgentFlow · Fig. 4, Flow-GRPO. [Paper](https://arxiv.org/abs/2510.05592)
 
 ## Notes
 

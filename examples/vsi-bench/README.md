@@ -2,7 +2,13 @@
 
 VSI-Bench · 表 1 · 评测结果与雷达图
 
-[![Evaluation results with radar chart](../../assets/vsi-bench.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/vsi-bench.webp"><img src="../../assets/ref/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

@@ -2,7 +2,13 @@
 
 跨应用文档工作流
 
-[![Cross-application document workflow](../../assets/gui-agents.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/gui-agents.webp"><img src="../../assets/ref/gui-agents.webp" width="100%" alt="GUI agent survey · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/gui-agents.webp" width="100%" alt="GUI agent survey · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

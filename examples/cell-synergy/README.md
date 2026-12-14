@@ -2,7 +2,13 @@
 
 Cell synergy · 图 1 · CFM 中的融合：流程、下游任务与信息分解
 
-[![Cell synergy Fig. 1 redrawn](../../assets/cell-synergy.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/cell-synergy.webp"><img src="../../assets/ref/cell-synergy.webp" width="100%" alt="Cell synergy · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/cell-synergy.webp" width="100%" alt="Cell synergy · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

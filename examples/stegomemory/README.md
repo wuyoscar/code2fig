@@ -2,7 +2,13 @@
 
 StegoMemory · 图 3 · 针对智能体记忆的攻击与基准
 
-[![Representative attacks and benchmarks targeting memory](../../assets/stegomemory.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/stegomemory.webp"><img src="../../assets/ref/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

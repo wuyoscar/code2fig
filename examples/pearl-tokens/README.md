@@ -2,7 +2,13 @@
 
 缓存前缀与采样序列
 
-[![Cached prefixes and sampled tokens](../../assets/pearl-tokens.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/pearl-tokens.webp"><img src="../../assets/ref/pearl-tokens.webp" width="100%" alt="PEARL · Fig. 2 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/pearl-tokens.webp" width="100%" alt="PEARL · Fig. 2 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pearl-tokens/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

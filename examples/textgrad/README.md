@@ -2,7 +2,13 @@
 
 语言反馈与反向传播
 
-[![Backpropagation with language feedback](../../assets/textgrad.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/textgrad.webp"><img src="../../assets/ref/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/textgrad.webp" width="100%" alt="TextGrad · Fig. 1 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/textgrad/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

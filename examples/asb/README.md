@@ -2,7 +2,13 @@
 
 四种智能体配置对照
 
-[![Four parallel agent configurations](../../assets/asb.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/asb.webp"><img src="../../assets/ref/asb.webp" width="100%" alt="ASB · Fig. 3 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/asb.webp" width="100%" alt="ASB · Fig. 3 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/asb/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 

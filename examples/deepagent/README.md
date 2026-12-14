@@ -2,7 +2,13 @@
 
 DeepAgent · 图 3 · 含记忆折叠与 ToolPO 训练的框架
 
-[![DeepAgent Fig. 3](../../assets/deepagent.webp)](figure.pdf)
+<table>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr>
+<td align="center" valign="middle"><a href="../../assets/ref/deepagent.webp"><img src="../../assets/ref/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Paper original · 论文原图"></a></td>
+<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Code output · 代码生成"></a></td>
+</tr>
+</table>
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
