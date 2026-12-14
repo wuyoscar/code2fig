@@ -122,45 +122,45 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <a id="pair-swe-agent"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/swe-agent.webp"><img src="assets/ref/swe-agent.webp" width="100%" alt="SWE-agent · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/swe-agent/figure.pdf"><img src="assets/swe-agent.webp" width="100%" alt="SWE-agent · Fig. 1 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/swe-agent.png"><img src="assets/rebuilt/swe-agent.png" width="100%" alt="SWE-agent · Fig. 1 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · Fig. 1</a></strong> · Agent-computer interface between an LM agent and a computer<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">Paper</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="examples/swe-agent/figure.svg">SVG</a> · <a href="examples/swe-agent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · Fig. 1</a></strong> · Agent-computer interface between an LM agent and a computer<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">Paper</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-deepagent"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/deepagent.webp"><img src="assets/ref/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/deepagent/figure.pdf"><img src="assets/deepagent.webp" width="100%" alt="DeepAgent · Fig. 3 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/deepagent.png"><img src="assets/rebuilt/deepagent.png" width="100%" alt="DeepAgent · Fig. 3 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · Fig. 3</a></strong> · Framework with memory folding and ToolPO training<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">Paper</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="examples/deepagent/figure.svg">SVG</a> · <a href="examples/deepagent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · Fig. 3</a></strong> · Framework with memory folding and ToolPO training<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">Paper</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-internagent"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/internagent.webp"><img src="assets/ref/internagent.webp" width="100%" alt="InternAgent · Fig. 2 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/internagent/figure.pdf"><img src="assets/internagent.webp" width="100%" alt="InternAgent · Fig. 2 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/internagent.png"><img src="assets/rebuilt/internagent.png" width="100%" alt="InternAgent · Fig. 2 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · Fig. 2</a></strong> · Three capabilities of the closed-loop scientist agent<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">Paper</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="examples/internagent/figure.svg">SVG</a> · <a href="examples/internagent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · Fig. 2</a></strong> · Three capabilities of the closed-loop scientist agent<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">Paper</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-internagent-1.5"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/internagent-1.5.webp"><img src="assets/ref/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/internagent-1.5/figure.pdf"><img src="assets/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · Fig. 3 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/internagent-1.5.png"><img src="assets/rebuilt/internagent-1.5.png" width="100%" alt="InternAgent-1.5 · Fig. 3 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · Fig. 3</a></strong> · Generation, Verification and Evolution subsystems<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">Paper</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="examples/internagent-1.5/figure.svg">SVG</a> · <a href="examples/internagent-1.5/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · Fig. 3</a></strong> · Generation, Verification and Evolution subsystems<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">Paper</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-isc-framework"></a>
@@ -212,34 +212,34 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <a id="pair-multitrust"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/multitrust.webp"><img src="assets/ref/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/multitrust/figure.pdf"><img src="assets/multitrust.webp" width="100%" alt="MultiTrust · Fig. 1 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/multitrust.png"><img src="assets/rebuilt/multitrust.png" width="100%" alt="MultiTrust · Fig. 1 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · Fig. 1</a></strong> · Framework of the MultiTrust benchmark<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">Paper</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="examples/multitrust/figure.svg">SVG</a> · <a href="examples/multitrust/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · Fig. 1</a></strong> · Framework of the MultiTrust benchmark<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">Paper</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-medmemorybench"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/medmemorybench.webp"><img src="assets/ref/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/medmemorybench/figure.pdf"><img src="assets/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/medmemorybench.png"><img src="assets/rebuilt/medmemorybench.png" width="100%" alt="MedMemoryBench · Fig. 3 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · Fig. 3</a></strong> · Four-stage data construction pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">Paper</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="examples/medmemorybench/figure.svg">SVG</a> · <a href="examples/medmemorybench/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · Fig. 3</a></strong> · Four-stage data construction pipeline<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">Paper</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-stegomemory"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/stegomemory.webp"><img src="assets/ref/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/stegomemory/figure.pdf"><img src="assets/stegomemory.webp" width="100%" alt="StegoMemory · Fig. 3 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/stegomemory.png"><img src="assets/rebuilt/stegomemory.png" width="100%" alt="StegoMemory · Fig. 3 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · Fig. 3</a></strong> · Attacks and benchmarks targeting agent memory<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">Paper</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="examples/stegomemory/figure.svg">SVG</a> · <a href="examples/stegomemory/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · Fig. 3</a></strong> · Attacks and benchmarks targeting agent memory<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">Paper</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-litmus"></a>
@@ -269,23 +269,23 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <a id="pair-vsi-bench"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/vsi-bench.webp"><img src="assets/ref/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/vsi-bench/figure.pdf"><img src="assets/vsi-bench.webp" width="100%" alt="VSI-Bench · Table 1 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/vsi-bench.png"><img src="assets/rebuilt/vsi-bench.png" width="100%" alt="VSI-Bench · Table 1 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · Table 1</a></strong> · Evaluation results with radar chart<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">Paper</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="examples/vsi-bench/figure.svg">SVG</a> · <a href="examples/vsi-bench/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · Table 1</a></strong> · Evaluation results with radar chart<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">Paper</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-supergpqa"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/supergpqa.webp"><img src="assets/ref/supergpqa.webp" width="100%" alt="SuperGPQA · Table 14 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/supergpqa/figure.pdf"><img src="assets/supergpqa.webp" width="100%" alt="SuperGPQA · Table 14 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/supergpqa.png"><img src="assets/rebuilt/supergpqa.png" width="100%" alt="SuperGPQA · Table 14 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · Table 14</a></strong> · Top five models per subfield<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">Paper</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="examples/supergpqa/figure.svg">SVG</a> · <a href="examples/supergpqa/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · Table 14</a></strong> · Top five models per subfield<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">Paper</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 ### Multi-panel science figures
@@ -293,23 +293,23 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 <a id="pair-scamper"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/scamper.webp"><img src="assets/ref/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/scamper/figure.pdf"><img src="assets/scamper.webp" width="100%" alt="SCAMPER · Fig. 1 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/scamper.png"><img src="assets/rebuilt/scamper.png" width="100%" alt="SCAMPER · Fig. 1 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · Fig. 1</a></strong> · Four training stages<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">Paper</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="examples/scamper/figure.svg">SVG</a> · <a href="examples/scamper/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · Fig. 1</a></strong> · Four training stages<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">Paper</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-matinvent"></a>
 
 <table>
-<tr><th width="50%">Paper original</th><th width="50%">Code output</th></tr>
+<tr><th width="50%">Paper original</th><th width="50%">Layer rebuild</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/matinvent.webp"><img src="assets/ref/matinvent.webp" width="100%" alt="MatInvent · Fig. 4 — Paper original"></a></td>
-<td align="center" valign="middle"><a href="examples/matinvent/figure.pdf"><img src="assets/matinvent.webp" width="100%" alt="MatInvent · Fig. 4 — Code output"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/matinvent.png"><img src="assets/rebuilt/matinvent.png" width="100%" alt="MatInvent · Fig. 4 — Layer rebuild"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · Fig. 4</a></strong> · Magnet design: target distribution, progress, examples<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">Paper</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="examples/matinvent/figure.svg">SVG</a> · <a href="examples/matinvent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · Fig. 4</a></strong> · Magnet design: target distribution, progress, examples<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">Paper</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">Standalone template</a></sub></td></tr>
 </table>
 
 <a id="pair-cell-synergy"></a>
@@ -360,7 +360,7 @@ Click a preview to enlarge it. “Layer rebuild” shows the result of replaying
 
 ## Figure templates
 
-Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/checks.json) compare both PDFs at two scales. “Code output” shows the standalone adaptation. PACE appears as a single template.
+Layer rebuilds use the source fonts and artwork. [RGB checks](assets/rebuilt/checks.json) compare both PDFs at two scales. “Code output” shows a redraw with remaining differences. PACE appears as a single template.
 
 <p align="center">
   <a href="#systems"><strong>Systems</strong></a> &nbsp;·&nbsp; <a href="#maps"><strong>Maps</strong></a> &nbsp;·&nbsp; <a href="#interfaces"><strong>Interfaces</strong></a> &nbsp;·&nbsp; <a href="#training"><strong>Training</strong></a> &nbsp;·&nbsp; <a href="#datasets"><strong>Datasets</strong></a> &nbsp;·&nbsp; <a href="#feedback"><strong>Feedback</strong></a>

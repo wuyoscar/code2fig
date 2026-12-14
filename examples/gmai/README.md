@@ -25,7 +25,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 489 paths · 0 image placements
+1 drawing group · 48 paths · 21 image placements
 
 - Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold
 - Measured sizes in PDF points · 6.28, 6.3, 6.53, 6.55, 6.59
@@ -36,7 +36,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -50,22 +50,12 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Local media from the matching figure
-
-The default run needs no paper. If you have permission to reuse the original illustration, supply a **single-figure PDF** containing its one full-page 4096 × 3010 RGB image. Use a working copy of this folder. The script replaces both outputs.
-
-```sh
-uv run --with pymupdf draw.py --reference /path/to/reference.pdf
-```
-
-The script places 20 individual images in 16 callouts, including five frames in the instrument strip. It keeps the rest of the drawing in code. Check the edition and crop positions yourself. The dimensions alone cannot identify the figure. The SVG and PDF now contain source images, so keep them private unless redistribution is permitted.
-
 ## Source
 
 GMAI-MMBench · Fig. 2. [Paper](https://arxiv.org/abs/2408.03361)
 
-## Notes
+## Differences from the original
 
-The central silhouette is a schematic drawing. The two banks of eight callouts use shortened questions and topic labels. Empty frames mark unavailable media. This layout has no clinical interpretation.
+The anatomy illustration and 20 image details come from the paper. The callouts use shortened annotations and different spacing.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

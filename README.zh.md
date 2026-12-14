@@ -122,45 +122,45 @@ uv run draw.py
 <a id="pair-swe-agent"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/swe-agent.webp"><img src="assets/ref/swe-agent.webp" width="100%" alt="SWE-agent · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/swe-agent/figure.pdf"><img src="assets/swe-agent.webp" width="100%" alt="SWE-agent · 图 1 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/swe-agent.png"><img src="assets/rebuilt/swe-agent.png" width="100%" alt="SWE-agent · 图 1 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · 图 1</a></strong> · LM 智能体与计算机之间的智能体-计算机接口<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">论文</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="examples/swe-agent/figure.svg">SVG</a> · <a href="examples/swe-agent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/swe-agent/">SWE-agent · 图 1</a></strong> · LM 智能体与计算机之间的智能体-计算机接口<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swe-agent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2405.15793">论文</a> · <a href="examples/swe-agent/draw.py">Python</a> · <a href="assets/rebuilt/swe-agent.png">PNG</a> · <a href="examples/swe-agent/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-deepagent"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/deepagent.webp"><img src="assets/ref/deepagent.webp" width="100%" alt="DeepAgent · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/deepagent/figure.pdf"><img src="assets/deepagent.webp" width="100%" alt="DeepAgent · 图 3 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/deepagent.png"><img src="assets/rebuilt/deepagent.png" width="100%" alt="DeepAgent · 图 3 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · 图 3</a></strong> · 含记忆折叠与 ToolPO 训练的框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">论文</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="examples/deepagent/figure.svg">SVG</a> · <a href="examples/deepagent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/deepagent/">DeepAgent · 图 3</a></strong> · 含记忆折叠与 ToolPO 训练的框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/deepagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2510.21618">论文</a> · <a href="examples/deepagent/draw.py">Python</a> · <a href="assets/rebuilt/deepagent.png">PNG</a> · <a href="examples/deepagent/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-internagent"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/internagent.webp"><img src="assets/ref/internagent.webp" width="100%" alt="InternAgent · 图 2 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/internagent/figure.pdf"><img src="assets/internagent.webp" width="100%" alt="InternAgent · 图 2 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/internagent.png"><img src="assets/rebuilt/internagent.png" width="100%" alt="InternAgent · 图 2 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · 图 2</a></strong> · 闭环科学家智能体的三项能力<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">论文</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="examples/internagent/figure.svg">SVG</a> · <a href="examples/internagent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/internagent/">InternAgent · 图 2</a></strong> · 闭环科学家智能体的三项能力<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2505.16938">论文</a> · <a href="examples/internagent/draw.py">Python</a> · <a href="assets/rebuilt/internagent.png">PNG</a> · <a href="examples/internagent/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-internagent-1.5"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/internagent-1.5.webp"><img src="assets/ref/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/internagent-1.5/figure.pdf"><img src="assets/internagent-1.5.webp" width="100%" alt="InternAgent-1.5 · 图 3 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/internagent-1.5.png"><img src="assets/rebuilt/internagent-1.5.png" width="100%" alt="InternAgent-1.5 · 图 3 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · 图 3</a></strong> · 生成、验证与演化三个子系统<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">论文</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="examples/internagent-1.5/figure.svg">SVG</a> · <a href="examples/internagent-1.5/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/internagent-1.5/">InternAgent-1.5 · 图 3</a></strong> · 生成、验证与演化三个子系统<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/internagent-1.5/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2602.08990">论文</a> · <a href="examples/internagent-1.5/draw.py">Python</a> · <a href="assets/rebuilt/internagent-1.5.png">PNG</a> · <a href="examples/internagent-1.5/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-isc-framework"></a>
@@ -212,34 +212,34 @@ uv run draw.py
 <a id="pair-multitrust"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/multitrust.webp"><img src="assets/ref/multitrust.webp" width="100%" alt="MultiTrust · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/multitrust/figure.pdf"><img src="assets/multitrust.webp" width="100%" alt="MultiTrust · 图 1 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/multitrust.png"><img src="assets/rebuilt/multitrust.png" width="100%" alt="MultiTrust · 图 1 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · 图 1</a></strong> · MultiTrust 基准的整体框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">论文</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="examples/multitrust/figure.svg">SVG</a> · <a href="examples/multitrust/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/multitrust/">MultiTrust · 图 1</a></strong> · MultiTrust 基准的整体框架<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/multitrust/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2406.07057">论文</a> · <a href="examples/multitrust/draw.py">Python</a> · <a href="assets/rebuilt/multitrust.png">PNG</a> · <a href="examples/multitrust/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-medmemorybench"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/medmemorybench.webp"><img src="assets/ref/medmemorybench.webp" width="100%" alt="MedMemoryBench · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/medmemorybench/figure.pdf"><img src="assets/medmemorybench.webp" width="100%" alt="MedMemoryBench · 图 3 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/medmemorybench.png"><img src="assets/rebuilt/medmemorybench.png" width="100%" alt="MedMemoryBench · 图 3 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · 图 3</a></strong> · 四阶段数据构建流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">论文</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="examples/medmemorybench/figure.svg">SVG</a> · <a href="examples/medmemorybench/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/medmemorybench/">MedMemoryBench · 图 3</a></strong> · 四阶段数据构建流程<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2605.11814">论文</a> · <a href="examples/medmemorybench/draw.py">Python</a> · <a href="assets/rebuilt/medmemorybench.png">PNG</a> · <a href="examples/medmemorybench/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-stegomemory"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/stegomemory.webp"><img src="assets/ref/stegomemory.webp" width="100%" alt="StegoMemory · 图 3 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/stegomemory/figure.pdf"><img src="assets/stegomemory.webp" width="100%" alt="StegoMemory · 图 3 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/stegomemory.png"><img src="assets/rebuilt/stegomemory.png" width="100%" alt="StegoMemory · 图 3 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · 图 3</a></strong> · 针对智能体记忆的攻击与基准<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">论文</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="examples/stegomemory/figure.svg">SVG</a> · <a href="examples/stegomemory/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/stegomemory/">StegoMemory · 图 3</a></strong> · 针对智能体记忆的攻击与基准<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/stegomemory/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.04589">论文</a> · <a href="examples/stegomemory/draw.py">Python</a> · <a href="assets/rebuilt/stegomemory.png">PNG</a> · <a href="examples/stegomemory/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-litmus"></a>
@@ -269,23 +269,23 @@ uv run draw.py
 <a id="pair-vsi-bench"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/vsi-bench.webp"><img src="assets/ref/vsi-bench.webp" width="100%" alt="VSI-Bench · 表 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/vsi-bench/figure.pdf"><img src="assets/vsi-bench.webp" width="100%" alt="VSI-Bench · 表 1 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/vsi-bench.png"><img src="assets/rebuilt/vsi-bench.png" width="100%" alt="VSI-Bench · 表 1 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · 表 1</a></strong> · 评测结果与雷达图<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">论文</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="examples/vsi-bench/figure.svg">SVG</a> · <a href="examples/vsi-bench/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/vsi-bench/">VSI-Bench · 表 1</a></strong> · 评测结果与雷达图<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/vsi-bench/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2412.14171">论文</a> · <a href="examples/vsi-bench/draw.py">Python</a> · <a href="assets/rebuilt/vsi-bench.png">PNG</a> · <a href="examples/vsi-bench/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-supergpqa"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/supergpqa.webp"><img src="assets/ref/supergpqa.webp" width="100%" alt="SuperGPQA · 表 14 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/supergpqa/figure.pdf"><img src="assets/supergpqa.webp" width="100%" alt="SuperGPQA · 表 14 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/supergpqa.png"><img src="assets/rebuilt/supergpqa.png" width="100%" alt="SuperGPQA · 表 14 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · 表 14</a></strong> · 各子领域前五名模型<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">论文</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="examples/supergpqa/figure.svg">SVG</a> · <a href="examples/supergpqa/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/supergpqa/">SuperGPQA · 表 14</a></strong> · 各子领域前五名模型<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/supergpqa/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2502.14739">论文</a> · <a href="examples/supergpqa/draw.py">Python</a> · <a href="assets/rebuilt/supergpqa.png">PNG</a> · <a href="examples/supergpqa/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 ### 多面板科学图
@@ -293,23 +293,23 @@ uv run draw.py
 <a id="pair-scamper"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/scamper.webp"><img src="assets/ref/scamper.webp" width="100%" alt="SCAMPER · 图 1 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/scamper/figure.pdf"><img src="assets/scamper.webp" width="100%" alt="SCAMPER · 图 1 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/scamper.png"><img src="assets/rebuilt/scamper.png" width="100%" alt="SCAMPER · 图 1 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · 图 1</a></strong> · 四个训练阶段<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">论文</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="examples/scamper/figure.svg">SVG</a> · <a href="examples/scamper/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/scamper/">SCAMPER · 图 1</a></strong> · 四个训练阶段<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/scamper/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://arxiv.org/abs/2610.27279">论文</a> · <a href="examples/scamper/draw.py">Python</a> · <a href="assets/rebuilt/scamper.png">PNG</a> · <a href="examples/scamper/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-matinvent"></a>
 
 <table>
-<tr><th width="50%">论文原图</th><th width="50%">代码生成</th></tr>
+<tr><th width="50%">论文原图</th><th width="50%">分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="assets/ref/matinvent.webp"><img src="assets/ref/matinvent.webp" width="100%" alt="MatInvent · 图 4 — 论文原图"></a></td>
-<td align="center" valign="middle"><a href="examples/matinvent/figure.pdf"><img src="assets/matinvent.webp" width="100%" alt="MatInvent · 图 4 — 代码生成"></a></td>
+<td align="center" valign="middle"><a href="assets/rebuilt/matinvent.png"><img src="assets/rebuilt/matinvent.png" width="100%" alt="MatInvent · 图 4 — 分层复刻"></a></td>
 </tr>
-<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · 图 4</a></strong> · 磁体设计：目标分布、优化进程与示例结构<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">论文</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="examples/matinvent/figure.svg">SVG</a> · <a href="examples/matinvent/figure.pdf">PDF</a></sub></td></tr>
+<tr><td colspan="2" align="center"><strong><a href="examples/matinvent/">MatInvent · 图 4</a></strong> · 磁体设计：目标分布、优化进程与示例结构<br><sub><a href="https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/matinvent/rebuild.zip"><strong>ZIP</strong></a> · <a href="https://www.nature.com/articles/s42256-026-01334-5">论文</a> · <a href="examples/matinvent/draw.py">Python</a> · <a href="assets/rebuilt/matinvent.png">PNG</a> · <a href="examples/matinvent/#standalone-template">独立模板</a></sub></td></tr>
 </table>
 
 <a id="pair-cell-synergy"></a>
@@ -360,7 +360,7 @@ uv run draw.py
 
 ## 论文图模板
 
-「分层复刻」使用原文件中的字体和图像，已在两档尺寸下核对 [RGB 像素](assets/rebuilt/checks.json)。「代码生成」展示独立模板的实际效果。PACE 仅展示模板。
+「分层复刻」使用原文件中的字体和图像，已在两档尺寸下核对 [RGB 像素](assets/rebuilt/checks.json)。「代码生成」是仍有差异的重绘版。PACE 仅展示模板。
 
 <p align="center">
   <a href="#systems"><strong>框架</strong></a> &nbsp;·&nbsp; <a href="#maps"><strong>图谱</strong></a> &nbsp;·&nbsp; <a href="#interfaces"><strong>交互</strong></a> &nbsp;·&nbsp; <a href="#training"><strong>训练</strong></a> &nbsp;·&nbsp; <a href="#datasets"><strong>数据集</strong></a> &nbsp;·&nbsp; <a href="#feedback"><strong>反馈</strong></a>

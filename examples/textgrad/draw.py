@@ -549,69 +549,20 @@ def code_edits():
     )
 
 
-def load_reference(width, height):
-    """Accept only a matching, full-bleed figure PDF supplied by the user."""
-    import argparse
-
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, help="Single figure PDF with its original image")
-    args = parser.parse_args()
-    if args.reference is None:
-        return None
-    if args.reference.resolve() == (HERE / "figure.pdf").resolve():
-        parser.error("Keep the reference separate from the output figure.pdf.")
-    try:
-        import pymupdf as pdf
-    except ImportError:
-        parser.error("For local media use uv run --with pymupdf draw.py --reference FILE")
-    with pdf.open(args.reference) as doc:
-        images = doc[0].get_image_info(xrefs=True) if len(doc) == 1 else []
-        if (
-            len(images) != 1
-            or (images[0]["width"], images[0]["height"]) != (width, height)
-            or doc[0].rotation
-            or not images[0]["xref"]
-            or any(abs(a - b) > 1 for a, b in zip(images[0]["bbox"], doc[0].rect))
-        ):
-            parser.error(
-                f"Expected one full-page {width} × {height} image. Check the edition and crop."
-            )
-        image = pdf.Pixmap(doc, images[0]["xref"])
-        if image.colorspace is None or image.colorspace.n != 3 or image.alpha:
-            parser.error("Expected the original RGB image.")
-        return image.pil_image()
+def artwork(name, x, y, w, h, z=2):
+    """Position one cited image asset on the same coordinate grid as the vectors."""
+    img = plt.imread(HERE / "media" / (name + ".png"))
+    ax.imshow(img, extent=(x, x+w, y+h, y), aspect="auto", zorder=z, interpolation="none")
 
 
-def place_detail(source, bounds, frame):
-    """Embed only the requested media tile. Leave surrounding typography editable."""
-    import numpy as np
-
-    detail = source.crop(bounds)
-    x, y, w, h = frame
-    scale = min(w / detail.width, h / detail.height)
-    a, b = detail.width * scale / 2, detail.height * scale / 2
-    u, v = x + w / 2, y + h / 2
-    ax.imshow(
-        np.asarray(detail),
-        extent=(u - a, u + a, v + b, v - b),
-        aspect="auto",
-        zorder=1.5,
-        interpolation="none",
-    )
-
-
-def spatial(source):
-    # f. Reserve the image wells. No data arrays or clinical images are bundled.
+def spatial():
+    # f. Reserve the image wells. The two dose images are separate assets from panel f.
     label(19, 1888, "f", 7.8, bold=True)
     for y, title in [(1898, "High dosage in"), (2131, "Better protected")]:
         lines(145, y + 28, [title, "bladder and"], 35)
         label(145, y + 98, "rectum", 6.45, "#a7488b")
         box(293, y, 322, 202, "#f9fafb", "#b7c2cf")
-        if source is None:
-            lines(454, y + 86, ["Dose map", "not included"], 34, color=grey, size=6.25)
-        else:
-            top = 1901 if y == 1898 else 2135
-            place_detail(source, (294, top, 615, top + 201), (293, y, 322, 202))
+        artwork("dose-1901" if y == 1898 else "dose-2135", 293, y, 322, 202)
         for end, c in [(32, grey), (151, "#a7488b")]:
             rule([(260, y + 57), (293, y + end)], c, 0.36)
     label(32, 2315, "Low", 6.25)
@@ -686,11 +637,10 @@ def export():
 
 
 if __name__ == "__main__":
-    source = load_reference(2166, 2360)
     networks()
     analogy()
     molecules()
     code_edits()
-    spatial(source)
+    spatial()
     prompts()
     export()

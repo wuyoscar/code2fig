@@ -25,10 +25,10 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 214 paths · 0 image placements
+1 drawing group · 114 paths · 2 image placements
 
-- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold, STIXGeneral-Italic, STIXGeneral-Regular, STIXNonUnicode-Italic
-- Measured sizes in PDF points · 6.35, 6.43, 7.06, 7.25, 7.35, 7.64, 7.94, 8.23, 8.53, 8.82 …
+- Embedded fonts or glyphs · ComicSansMS, ComicSansMS-Bold, STIXGeneral-Italic, STIXGeneral-Regular, STIXNonUnicode-Italic
+- Measured sizes in PDF points · 6.72, 6.76, 7.06, 7.35, 7.64, 7.94, 8.23, 8.53, 8.82, 9.0 …
 - `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
 - `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
 
@@ -36,7 +36,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-loops/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -56,8 +56,8 @@ In the SVG, labels containing mathematics use vector outlines to preserve their 
 
 SAFE-PRO · Fig. 4. [Paper](https://arxiv.org/abs/2610.22068)
 
-## Notes
+## Differences from the original
 
-The state, two curved return paths, threshold expressions, sampling tree and training strip are editable. The input products and robot are vector illustrations. Product labels, typography and some line breaks differ from the original. The equations transcribe the diagram for layout study.
+The input photo and assistant illustration come from the original. The tree, formula spacing and borders are approximations.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

@@ -34,9 +34,14 @@ def main():
             ap.error("A new folder is required to preserve earlier work")
         files = entries[args.name]
         sources = {f: archive.read(f"{args.name}/{f}") for f in files}
+        for path in archive.namelist():
+            if re.fullmatch(re.escape(args.name) + r"/media/[a-z0-9-]+\.png", path):
+                sources[path.split("/", 1)[1]] = archive.read(path)
     args.out.mkdir(parents=True)
     for filename, content in sources.items():
-        (args.out / filename).write_bytes(content)
+        target = args.out / filename
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(content)
     print("Working directory", args.out)
     for filename, command in COMMANDS.items():
         if filename in files and not (filename == "draw.py" and "draw.mjs" in files):

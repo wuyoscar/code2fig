@@ -108,7 +108,7 @@ def arrow(x, y, u, v, c=ink, lw=1, k=12):
     tip(x, y, u, v, c, k)
 
 
-def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font="DejaVu Sans"):
+def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font=("Comic Sans MS", "DejaVu Sans")):
     """Sizes in design units. Use the rendered width to fit editable labels."""
     t = ax.text(
         x,
@@ -318,6 +318,12 @@ def review(x, y):
     check(x, y + 24, 12)
 
 
+def artwork(name, x, y, w, h, z=2):
+    """Position one cited image asset on the same coordinate grid as the vectors."""
+    img = plt.imread(HERE / "media" / (name + ".png"))
+    ax.imshow(img, extent=(x, x+w, y+h, y), aspect="auto", zorder=z, interpolation="none")
+
+
 def main():
     # Figure layout
     mpl.rcParams["mathtext.fontset"] = "stix"
@@ -371,10 +377,7 @@ def main():
 
     # Clarification and independent checks.
     label(497, 101, "Clarifier Agent\n(GPT-4o)", 19, 130)
-    sheet(455, 140, 36, 45, "#71828c")
-    sheet(474, 130, 47, 55, "#c8504b", "photo")
-    circle(518, 178, 16, "#b93130")
-    label(518, 178, "!", 23, 16, True, paper)
+    artwork("clarifier", 451, 129, 85, 68)
     curve([(531, 151), (530, 139), (548, 132), (566, 132)], lw=0.65, head=8)
     box(570, 78, 216, 104, gold, "none", 20)
     label(
@@ -427,7 +430,7 @@ def main():
     ):
         box(x - 73, 76, 146, 32, col, "none")
         label(x, 92, kind, 18, 134, True)
-        face(x, 140, 22, ["#835644", "#53575c"][i], ["#6e9cbe", "#dd7c75"][i], bool(i))
+        artwork(f"user{i}", x-29, 112, 58, 65)
         edge = ["#749b51", "#a65542"][i]
         box(x - 83, 194, 166, 77, col, edge, 14, 0.72)
         poly([(x - 21, 196), (x - 7, 179), (x + 1, 196)], col)
@@ -506,6 +509,8 @@ def main():
         x, y = 45 + 164 * (i % 2), 617 + 45 * (i // 2)
         box(x, y, 152, 32, "#c1c1c1", "none")
         label(x + 76, y + 16, t, 17, 142)
+    artwork("review", 685, 599, 76, 57, 6)
+    artwork("curator", 77, 472, 99, 93, 6)
     export()
 
 

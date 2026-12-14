@@ -25,10 +25,10 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 500 paths · 0 image placements
+1 drawing group · 468 paths · 5 image placements
 
-- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold, STIXGeneral-Italic, STIXGeneral-Regular
-- Measured sizes in PDF points · 6.28, 6.38, 6.47, 6.63, 6.72, 7.5, 8.1, 9.0, 9.12, 9.24
+- Embedded fonts or glyphs · ComicSansMS, ComicSansMS-Bold, STIXGeneral-Italic, STIXGeneral-Regular
+- Measured sizes in PDF points · 6.28, 6.38, 6.47, 6.72, 6.88, 7.5, 8.1, 9.0, 9.12, 9.24
 - `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
 - `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
 
@@ -36,7 +36,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/safepro-stages/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -54,8 +54,8 @@ The script contains the drawing inputs. It writes or replaces the SVG and PDF in
 
 SAFE-PRO · Fig. 2. [Paper](https://arxiv.org/abs/2610.22068)
 
-## Notes
+## Differences from the original
 
-Read the top row from left to right, then return through the lower row. The cards reuse small document stacks, review marks, avatars and speech bubbles. The script condenses the dialogue and uses substitute type and icons.
+The user portraits, reviewer, curator and clarifier come from the original. Card content, some icons and line breaks differ.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
