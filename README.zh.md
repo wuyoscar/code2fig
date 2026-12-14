@@ -16,57 +16,31 @@
   <a href="assets/overview.pdf"><strong>完整对照&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="examples/safepro-stages/draw.py"><strong>Python</strong></a> &nbsp;·&nbsp; <a href="examples/osworld/draw.mjs"><strong>JS</strong></a> &nbsp;·&nbsp; <a href="examples/flow-grpo/draw.tex"><strong>TikZ</strong></a>
 </p>
 
-<a id="icons"></a>
-
-## 模型与厂商图标
-
-[![OpenAI、Claude、Gemini、DeepSeek、Qwen、Kimi、Grok、Mistral、Copilot 和 Hugging Face](assets/models.svg)](icons/)
-
-这里收录了 [Lobe Icons](icons/NOTICE.md) 的 **76 款透明底矢量图标**，覆盖 40 个品牌。SVG 可用于绘图，配套 PDF 可直接插入 LaTeX。创作技能自带整套图标，支持离线使用。
-
-<p align="center">
-  <a href="icons/"><strong>按名称选图标</strong></a> &nbsp;·&nbsp; <a href="icons/atlas.pdf"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>整包下载</strong></a>
-</p>
-
 <a id="install"></a>
 
-## 安装与更新
-
-在项目根目录安装两个技能。`--agent` 后可只保留你使用的客户端。
+## 安装
 
 ```sh
-npx --yes skills@latest add wuyoscar/code2fig --skill code2fig-reproduce code2fig-create --agent codex claude-code -y
+npx skills add wuyoscar/code2fig
 ```
 
-也可以把[安装指南](docs/install.md)和下面这句话发给 Agent。
-
-> 请按照 wuyoscar/code2fig 的 docs/install.md 安装或更新两个技能。保留原安装位置和本地改动，完成后验证两个入口。
-
-<details>
-<summary><strong>检查版本并只更新 code2fig</strong></summary>
-
-**已有安装** 先检查。看到 `has local changes` 时，把自定义文件备份到技能目录之外。全局安装请把下面两处 `--project` 换成 `--global`。
+以后更新
 
 ```sh
-npx --yes skills@latest check --project --source wuyoscar/code2fig
+npx skills update code2fig-reproduce code2fig-create
 ```
 
-确认有新版且本地改动已处理后，只更新这个仓库的技能。
+不需要 API key。脚本用 [uv](https://docs.astral.sh/uv/) 运行，部分图需要 Chrome、Chromium 或 Edge 打印。
 
-```sh
-npx --yes skills@latest update --project --source wuyoscar/code2fig
-```
+### 使用
 
-手动复制的版本可能没有更新记录，请先[核对安装位置](docs/install.md#find-the-active-copy)。
-
-</details>
-
-### 试着画第一张图
-
-| 给 Agent 什么 | 直接这样说 |
+| 命令 | 得到什么 |
 |---|---|
-| 论文 PDF 和图号 | [`$code2fig-reproduce`](skills/code2fig-reproduce/SKILL.md) 复刻这篇论文的图 2，保留字形和箭头，给我代码、对照 PDF 和可编辑 PPT。 |
-| 新的研究想法 | [`$code2fig-create`](skills/code2fig-create/SKILL.md) 把我的方法画成三阶段框架图，从图标库取用 Claude 和 Gemini 的标志，按 7 英寸通栏排版。 |
+| `/code2fig-reproduce` 复刻 paper.pdf 的图 2 | 绘图代码、PDF、与原图的对照 |
+| `/code2fig-reproduce` 复刻 paper.pdf 的图 2，导出可编辑 PPT | 同上，外加 `.pptx` |
+| `/code2fig-create` 把我的三阶段方法画成 7 英寸宽的图 | 新图的代码、SVG 和 PDF |
+
+在 Codex 里输入 `$code2fig-reproduce` 和 `$code2fig-create`。
 
 <details>
 <summary>两个技能如何选工具、检查成图</summary>
@@ -104,6 +78,18 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 第二条可选，自动导出印刷校样需要 LibreOffice。详见[操作说明](skills/code2fig-reproduce/references/workflow.md)。
 
 </details>
+
+<a id="icons"></a>
+
+## 模型与厂商图标
+
+[![OpenAI、Claude、Gemini、DeepSeek、Qwen、Kimi、Grok、Mistral、Copilot 和 Hugging Face](assets/models.svg)](icons/)
+
+这里收录了 [Lobe Icons](icons/NOTICE.md) 的 **76 款透明底矢量图标**，覆盖 40 个品牌。SVG 可用于绘图，配套 PDF 可直接插入 LaTeX。创作技能自带整套图标，支持离线使用。
+
+<p align="center">
+  <a href="icons/"><strong>按名称选图标</strong></a> &nbsp;·&nbsp; <a href="icons/atlas.pdf"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>整包下载</strong></a>
+</p>
 
 <a id="reproductions"></a>
 

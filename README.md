@@ -16,57 +16,31 @@
   <a href="assets/overview.pdf"><strong>Compare&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="examples/safepro-stages/draw.py"><strong>Python</strong></a> &nbsp;·&nbsp; <a href="examples/osworld/draw.mjs"><strong>JS</strong></a> &nbsp;·&nbsp; <a href="examples/flow-grpo/draw.tex"><strong>TikZ</strong></a>
 </p>
 
-<a id="icons"></a>
-
-## Model and provider icons
-
-[![OpenAI, Claude, Gemini, DeepSeek, Qwen, Kimi, Grok, Mistral, Copilot and Hugging Face](assets/models.svg)](icons/)
-
-**76 transparent vector icons for 40 brands** from [Lobe Icons](icons/NOTICE.md). Use the SVG in a diagram or the matching PDF in LaTeX. The create skill includes the full set offline.
-
-<p align="center">
-  <a href="icons/"><strong>Browse&nbsp;icons</strong></a> &nbsp;·&nbsp; <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a>
-</p>
-
 <a id="install"></a>
 
-## Install and update
-
-Install both skills from your project root. Keep only the agent you use after `--agent`.
+## Install
 
 ```sh
-npx --yes skills@latest add wuyoscar/code2fig --skill code2fig-reproduce code2fig-create --agent codex claude-code -y
+npx skills add wuyoscar/code2fig
 ```
 
-Or send your agent the [setup guide](docs/install.md) with this request.
-
-> Use docs/install.md in wuyoscar/code2fig to install or update both skills. Preserve my existing scope and local edits, then verify both skills.
-
-<details>
-<summary><strong>Check for updates and update only code2fig</strong></summary>
-
-**Already installed** Check first. If you see `has local changes`, back up edits outside the skill folders. For global installs replace `--project` with `--global` in both commands.
+Update later with
 
 ```sh
-npx --yes skills@latest check --project --source wuyoscar/code2fig
+npx skills update code2fig-reproduce code2fig-create
 ```
 
-Once an update is available and local edits are resolved, update only the skills from this repository.
+No API keys. Scripts run with [uv](https://docs.astral.sh/uv/); some figures print through Chrome, Chromium or Edge.
 
-```sh
-npx --yes skills@latest update --project --source wuyoscar/code2fig
-```
+### Use
 
-A manual copy may be untracked. [Locate the active copy](docs/install.md#find-the-active-copy) before updating it.
-
-</details>
-
-### Try a request
-
-| Start with | Ask your agent |
+| Command | What you get |
 |---|---|
-| A PDF and figure number | [`$code2fig-reproduce`](skills/code2fig-reproduce/SKILL.md) Rebuild Figure 2 from my paper. Keep the fonts and arrow paths. Give me code, a comparison PDF and editable PowerPoint. |
-| A new research idea | [`$code2fig-create`](skills/code2fig-create/SKILL.md) Draw my method in three stages. Use the Claude and Gemini icons from the library and fit the figure to seven inches. |
+| `/code2fig-reproduce` Rebuild Figure 2 of paper.pdf | Drawing code, PDF, side-by-side comparison |
+| `/code2fig-reproduce` Rebuild Figure 2 of paper.pdf as editable PowerPoint | The same, plus a `.pptx` |
+| `/code2fig-create` Draw my three-stage method at seven inches | A new figure as code, SVG and PDF |
+
+In Codex, type `$code2fig-reproduce` and `$code2fig-create`.
 
 <details>
 <summary>How the two skills choose tools and check the result</summary>
@@ -104,6 +78,18 @@ uv run skills/code2fig-reproduce/scripts/powerpoint.py work/fig2/figure.pdf --re
 The second command is optional. Automated slide printing requires LibreOffice. See [workflow and limitations](skills/code2fig-reproduce/references/workflow.md).
 
 </details>
+
+<a id="icons"></a>
+
+## Model and provider icons
+
+[![OpenAI, Claude, Gemini, DeepSeek, Qwen, Kimi, Grok, Mistral, Copilot and Hugging Face](assets/models.svg)](icons/)
+
+**76 transparent vector icons for 40 brands** from [Lobe Icons](icons/NOTICE.md). Use the SVG in a diagram or the matching PDF in LaTeX. The create skill includes the full set offline.
+
+<p align="center">
+  <a href="icons/"><strong>Browse&nbsp;icons</strong></a> &nbsp;·&nbsp; <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a>
+</p>
 
 <a id="reproductions"></a>
 
