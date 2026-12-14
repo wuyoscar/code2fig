@@ -128,7 +128,7 @@ uv run draw.py
 <summary><b>SVG and PDF for every icon</b></summary>
 
 | Brand | Color | Mono |
-|---|---|---|---|
+|---|---|---|
 | **OpenAI** | — | <a href="icons/svg/openai.svg">SVG</a> · <a href="icons/pdf/openai.pdf">PDF</a> |
 | **OpenAI** wordmark | — | <a href="icons/svg/openai-text.svg">SVG</a> · <a href="icons/pdf/openai-text.pdf">PDF</a> |
 | **Claude** | <a href="icons/svg/claude-color.svg">SVG</a> · <a href="icons/pdf/claude-color.pdf">PDF</a> | <a href="icons/svg/claude.svg">SVG</a> · <a href="icons/pdf/claude.pdf">PDF</a> |

@@ -93,7 +93,7 @@ def icon_section(zh):
     head = "| 品牌 | 彩色 | 单色 |" if zh else "| Brand | Color | Mono |"
     summary = "全部图标的 SVG 与 PDF" if zh else "SVG and PDF for every icon"
     grid = ('<p align="center">\n' + "\n".join(cards) + "\n</p>\n\n"
-            f"<details>\n<summary><b>{summary}</b></summary>\n\n{head}\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n</details>")
+            f"<details>\n<summary><b>{summary}</b></summary>\n\n{head}\n|---|---|---|\n" + "\n".join(rows) + "\n\n</details>")
     return grid, len(names), len(brands)
 
 
