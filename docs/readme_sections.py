@@ -75,9 +75,9 @@ def icon_section(zh):
 def color_section(zh):
     cards = "\n".join(f'<a href="examples/{s}/"><img src="assets/colors/{s}.svg" width="420" alt="{n} palette: {" ".join(c)}"></a>' for s, n, u, c in ra.PALETTES)
     if zh:
-        head = "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。可以直接对创作技能说“用 LITMUS 配色画一个三段流程图”。"
+        head = "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。画图时把色值贴进请求即可，例如“用 #52759B #83AC67 #F3BE40 画一个三段流程图”。"
     else:
-        head = "## Colours\n\nPalettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Ask the create skill to “draw a three-stage pipeline with the LITMUS palette.”"
+        head = "## Colours\n\nPalettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Paste the hex values into a request, for example “draw a three-stage pipeline with #52759B #83AC67 #F3BE40.”"
     return f'<a id="colors"></a>\n\n{head}\n\n<p align="center">\n{cards}\n</p>\n\n'
 
 

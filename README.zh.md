@@ -160,7 +160,7 @@ uv run draw.py
 
 ## 配色
 
-以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。可以直接对创作技能说“用 LITMUS 配色画一个三段流程图”。
+以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。画图时把色值贴进请求即可，例如“用 #52759B #83AC67 #F3BE40 画一个三段流程图”。
 
 <p align="center">
 <a href="examples/browsergym/"><img src="assets/colors/browsergym.svg" width="420" alt="BrowserGym palette: #337E78 #66A7C1 #CBE1EA #FAF1D2 #F0D67C"></a>

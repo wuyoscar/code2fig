@@ -160,7 +160,7 @@ uv run draw.py
 
 ## Colours
 
-Palettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Ask the create skill to “draw a three-stage pipeline with the LITMUS palette.”
+Palettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Paste the hex values into a request, for example “draw a three-stage pipeline with #52759B #83AC67 #F3BE40.”
 
 <p align="center">
 <a href="examples/browsergym/"><img src="assets/colors/browsergym.svg" width="420" alt="BrowserGym palette: #337E78 #66A7C1 #CBE1EA #FAF1D2 #F0D67C"></a>
