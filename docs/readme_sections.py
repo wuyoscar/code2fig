@@ -87,8 +87,10 @@ def icon_section(zh):
         cell = lambda f: f'<a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a>'
         pick = lambda suf: next((f for f in files if (f.endswith(suf) if suf else not f.endswith(("-color", "-text")))), None)
         c, m, x = pick("-color"), pick(""), pick("-text")
-        rows.append(f"| **{name}** | {cell(c) if c else '—'} | {cell(m) if m else '—'} | {cell(x) if x else '—'} |")
-    head = "| 品牌 | 彩色 | 单色 | 字标 |" if zh else "| Brand | Color | Mono | Wordmark |"
+        rows.append(f"| **{name}** | {cell(c) if c else '—'} | {cell(m) if m else '—'} |")
+        if x:
+            rows.append(f"| **{name}** {'字标' if zh else 'wordmark'} | — | {cell(x)} |")
+    head = "| 品牌 | 彩色 | 单色 |" if zh else "| Brand | Color | Mono |"
     summary = "全部图标的 SVG 与 PDF" if zh else "SVG and PDF for every icon"
     grid = ('<p align="center">\n' + "\n".join(cards) + "\n</p>\n\n"
             f"<details>\n<summary><b>{summary}</b></summary>\n\n{head}\n|---|---|---|---|\n" + "\n".join(rows) + "\n\n</details>")

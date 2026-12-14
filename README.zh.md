@@ -127,48 +127,51 @@ uv run draw.py
 <details>
 <summary><b>全部图标的 SVG 与 PDF</b></summary>
 
-| 品牌 | 彩色 | 单色 | 字标 |
+| 品牌 | 彩色 | 单色 |
 |---|---|---|---|
-| **OpenAI** | — | <a href="icons/svg/openai.svg">SVG</a> · <a href="icons/pdf/openai.pdf">PDF</a> | <a href="icons/svg/openai-text.svg">SVG</a> · <a href="icons/pdf/openai-text.pdf">PDF</a> |
-| **Claude** | <a href="icons/svg/claude-color.svg">SVG</a> · <a href="icons/pdf/claude-color.pdf">PDF</a> | <a href="icons/svg/claude.svg">SVG</a> · <a href="icons/pdf/claude.pdf">PDF</a> | — |
-| **Gemini** | <a href="icons/svg/gemini-color.svg">SVG</a> · <a href="icons/pdf/gemini-color.pdf">PDF</a> | <a href="icons/svg/gemini.svg">SVG</a> · <a href="icons/pdf/gemini.pdf">PDF</a> | — |
-| **DeepSeek** | <a href="icons/svg/deepseek-color.svg">SVG</a> · <a href="icons/pdf/deepseek-color.pdf">PDF</a> | <a href="icons/svg/deepseek.svg">SVG</a> · <a href="icons/pdf/deepseek.pdf">PDF</a> | — |
-| **Anthropic** | — | <a href="icons/svg/anthropic.svg">SVG</a> · <a href="icons/pdf/anthropic.pdf">PDF</a> | <a href="icons/svg/anthropic-text.svg">SVG</a> · <a href="icons/pdf/anthropic-text.pdf">PDF</a> |
-| **Qwen** | <a href="icons/svg/qwen-color.svg">SVG</a> · <a href="icons/pdf/qwen-color.pdf">PDF</a> | <a href="icons/svg/qwen.svg">SVG</a> · <a href="icons/pdf/qwen.pdf">PDF</a> | — |
-| **Kimi** | <a href="icons/svg/kimi-color.svg">SVG</a> · <a href="icons/pdf/kimi-color.pdf">PDF</a> | <a href="icons/svg/kimi.svg">SVG</a> · <a href="icons/pdf/kimi.pdf">PDF</a> | — |
-| **Grok** | — | <a href="icons/svg/grok.svg">SVG</a> · <a href="icons/pdf/grok.pdf">PDF</a> | — |
-| **Google** | <a href="icons/svg/google-color.svg">SVG</a> · <a href="icons/pdf/google-color.pdf">PDF</a> | <a href="icons/svg/google.svg">SVG</a> · <a href="icons/pdf/google.pdf">PDF</a> | — |
-| **Meta** | <a href="icons/svg/meta-color.svg">SVG</a> · <a href="icons/pdf/meta-color.pdf">PDF</a> | <a href="icons/svg/meta.svg">SVG</a> · <a href="icons/pdf/meta.pdf">PDF</a> | — |
-| **Mistral** | <a href="icons/svg/mistral-color.svg">SVG</a> · <a href="icons/pdf/mistral-color.pdf">PDF</a> | <a href="icons/svg/mistral.svg">SVG</a> · <a href="icons/pdf/mistral.pdf">PDF</a> | — |
-| **xAI** | — | <a href="icons/svg/xai.svg">SVG</a> · <a href="icons/pdf/xai.pdf">PDF</a> | <a href="icons/svg/xai-text.svg">SVG</a> · <a href="icons/pdf/xai-text.pdf">PDF</a> |
-| **Cohere** | <a href="icons/svg/cohere-color.svg">SVG</a> · <a href="icons/pdf/cohere-color.pdf">PDF</a> | <a href="icons/svg/cohere.svg">SVG</a> · <a href="icons/pdf/cohere.pdf">PDF</a> | — |
-| **Copilot** | <a href="icons/svg/copilot-color.svg">SVG</a> · <a href="icons/pdf/copilot-color.pdf">PDF</a> | <a href="icons/svg/copilot.svg">SVG</a> · <a href="icons/pdf/copilot.pdf">PDF</a> | — |
-| **Perplexity** | <a href="icons/svg/perplexity-color.svg">SVG</a> · <a href="icons/pdf/perplexity-color.pdf">PDF</a> | <a href="icons/svg/perplexity.svg">SVG</a> · <a href="icons/pdf/perplexity.pdf">PDF</a> | — |
-| **Hugging Face** | <a href="icons/svg/huggingface-color.svg">SVG</a> · <a href="icons/pdf/huggingface-color.pdf">PDF</a> | <a href="icons/svg/huggingface.svg">SVG</a> · <a href="icons/pdf/huggingface.pdf">PDF</a> | — |
-| **Alibaba** | <a href="icons/svg/alibaba-color.svg">SVG</a> · <a href="icons/pdf/alibaba-color.pdf">PDF</a> | <a href="icons/svg/alibaba.svg">SVG</a> · <a href="icons/pdf/alibaba.pdf">PDF</a> | — |
-| **Apple** | — | <a href="icons/svg/apple.svg">SVG</a> · <a href="icons/pdf/apple.pdf">PDF</a> | — |
-| **Azure AI** | <a href="icons/svg/azureai-color.svg">SVG</a> · <a href="icons/pdf/azureai-color.pdf">PDF</a> | <a href="icons/svg/azureai.svg">SVG</a> · <a href="icons/pdf/azureai.pdf">PDF</a> | — |
-| **Baichuan** | <a href="icons/svg/baichuan-color.svg">SVG</a> · <a href="icons/pdf/baichuan-color.pdf">PDF</a> | <a href="icons/svg/baichuan.svg">SVG</a> · <a href="icons/pdf/baichuan.pdf">PDF</a> | — |
-| **Baidu** | <a href="icons/svg/baidu-color.svg">SVG</a> · <a href="icons/pdf/baidu-color.pdf">PDF</a> | <a href="icons/svg/baidu.svg">SVG</a> · <a href="icons/pdf/baidu.pdf">PDF</a> | — |
-| **Bedrock** | <a href="icons/svg/bedrock-color.svg">SVG</a> · <a href="icons/pdf/bedrock-color.pdf">PDF</a> | <a href="icons/svg/bedrock.svg">SVG</a> · <a href="icons/pdf/bedrock.pdf">PDF</a> | — |
-| **ByteDance** | <a href="icons/svg/bytedance-color.svg">SVG</a> · <a href="icons/pdf/bytedance-color.pdf">PDF</a> | <a href="icons/svg/bytedance.svg">SVG</a> · <a href="icons/pdf/bytedance.pdf">PDF</a> | — |
-| **ChatGLM** | <a href="icons/svg/chatglm-color.svg">SVG</a> · <a href="icons/pdf/chatglm-color.pdf">PDF</a> | <a href="icons/svg/chatglm.svg">SVG</a> · <a href="icons/pdf/chatglm.pdf">PDF</a> | — |
-| **Doubao** | <a href="icons/svg/doubao-color.svg">SVG</a> · <a href="icons/pdf/doubao-color.pdf">PDF</a> | <a href="icons/svg/doubao.svg">SVG</a> · <a href="icons/pdf/doubao.pdf">PDF</a> | — |
-| **Gemma** | <a href="icons/svg/gemma-color.svg">SVG</a> · <a href="icons/pdf/gemma-color.pdf">PDF</a> | <a href="icons/svg/gemma.svg">SVG</a> · <a href="icons/pdf/gemma.pdf">PDF</a> | — |
-| **Hunyuan** | <a href="icons/svg/hunyuan-color.svg">SVG</a> · <a href="icons/pdf/hunyuan-color.pdf">PDF</a> | <a href="icons/svg/hunyuan.svg">SVG</a> · <a href="icons/pdf/hunyuan.pdf">PDF</a> | — |
-| **iFLYTEK Cloud** | <a href="icons/svg/iflytekcloud-color.svg">SVG</a> · <a href="icons/pdf/iflytekcloud-color.pdf">PDF</a> | <a href="icons/svg/iflytekcloud.svg">SVG</a> · <a href="icons/pdf/iflytekcloud.pdf">PDF</a> | — |
-| **Meta AI** | <a href="icons/svg/metaai-color.svg">SVG</a> · <a href="icons/pdf/metaai-color.pdf">PDF</a> | <a href="icons/svg/metaai.svg">SVG</a> · <a href="icons/pdf/metaai.pdf">PDF</a> | — |
-| **Microsoft** | <a href="icons/svg/microsoft-color.svg">SVG</a> · <a href="icons/pdf/microsoft-color.pdf">PDF</a> | <a href="icons/svg/microsoft.svg">SVG</a> · <a href="icons/pdf/microsoft.pdf">PDF</a> | — |
-| **Midjourney** | — | <a href="icons/svg/midjourney.svg">SVG</a> · <a href="icons/pdf/midjourney.pdf">PDF</a> | — |
-| **MiniMax** | <a href="icons/svg/minimax-color.svg">SVG</a> · <a href="icons/pdf/minimax-color.pdf">PDF</a> | <a href="icons/svg/minimax.svg">SVG</a> · <a href="icons/pdf/minimax.pdf">PDF</a> | — |
-| **Moonshot AI** | — | <a href="icons/svg/moonshot.svg">SVG</a> · <a href="icons/pdf/moonshot.pdf">PDF</a> | — |
-| **NVIDIA** | <a href="icons/svg/nvidia-color.svg">SVG</a> · <a href="icons/pdf/nvidia-color.pdf">PDF</a> | <a href="icons/svg/nvidia.svg">SVG</a> · <a href="icons/pdf/nvidia.pdf">PDF</a> | — |
-| **Spark** | <a href="icons/svg/spark-color.svg">SVG</a> · <a href="icons/pdf/spark-color.pdf">PDF</a> | <a href="icons/svg/spark.svg">SVG</a> · <a href="icons/pdf/spark.pdf">PDF</a> | — |
-| **Stability** | <a href="icons/svg/stability-color.svg">SVG</a> · <a href="icons/pdf/stability-color.pdf">PDF</a> | <a href="icons/svg/stability.svg">SVG</a> · <a href="icons/pdf/stability.pdf">PDF</a> | — |
-| **StepFun** | <a href="icons/svg/stepfun-color.svg">SVG</a> · <a href="icons/pdf/stepfun-color.pdf">PDF</a> | <a href="icons/svg/stepfun.svg">SVG</a> · <a href="icons/pdf/stepfun.pdf">PDF</a> | — |
-| **Tencent** | <a href="icons/svg/tencent-color.svg">SVG</a> · <a href="icons/pdf/tencent-color.pdf">PDF</a> | <a href="icons/svg/tencent.svg">SVG</a> · <a href="icons/pdf/tencent.pdf">PDF</a> | — |
-| **Yi** | <a href="icons/svg/yi-color.svg">SVG</a> · <a href="icons/pdf/yi-color.pdf">PDF</a> | <a href="icons/svg/yi.svg">SVG</a> · <a href="icons/pdf/yi.pdf">PDF</a> | — |
-| **Zhipu** | <a href="icons/svg/zhipu-color.svg">SVG</a> · <a href="icons/pdf/zhipu-color.pdf">PDF</a> | <a href="icons/svg/zhipu.svg">SVG</a> · <a href="icons/pdf/zhipu.pdf">PDF</a> | — |
+| **OpenAI** | — | <a href="icons/svg/openai.svg">SVG</a> · <a href="icons/pdf/openai.pdf">PDF</a> |
+| **OpenAI** 字标 | — | <a href="icons/svg/openai-text.svg">SVG</a> · <a href="icons/pdf/openai-text.pdf">PDF</a> |
+| **Claude** | <a href="icons/svg/claude-color.svg">SVG</a> · <a href="icons/pdf/claude-color.pdf">PDF</a> | <a href="icons/svg/claude.svg">SVG</a> · <a href="icons/pdf/claude.pdf">PDF</a> |
+| **Gemini** | <a href="icons/svg/gemini-color.svg">SVG</a> · <a href="icons/pdf/gemini-color.pdf">PDF</a> | <a href="icons/svg/gemini.svg">SVG</a> · <a href="icons/pdf/gemini.pdf">PDF</a> |
+| **DeepSeek** | <a href="icons/svg/deepseek-color.svg">SVG</a> · <a href="icons/pdf/deepseek-color.pdf">PDF</a> | <a href="icons/svg/deepseek.svg">SVG</a> · <a href="icons/pdf/deepseek.pdf">PDF</a> |
+| **Anthropic** | — | <a href="icons/svg/anthropic.svg">SVG</a> · <a href="icons/pdf/anthropic.pdf">PDF</a> |
+| **Anthropic** 字标 | — | <a href="icons/svg/anthropic-text.svg">SVG</a> · <a href="icons/pdf/anthropic-text.pdf">PDF</a> |
+| **Qwen** | <a href="icons/svg/qwen-color.svg">SVG</a> · <a href="icons/pdf/qwen-color.pdf">PDF</a> | <a href="icons/svg/qwen.svg">SVG</a> · <a href="icons/pdf/qwen.pdf">PDF</a> |
+| **Kimi** | <a href="icons/svg/kimi-color.svg">SVG</a> · <a href="icons/pdf/kimi-color.pdf">PDF</a> | <a href="icons/svg/kimi.svg">SVG</a> · <a href="icons/pdf/kimi.pdf">PDF</a> |
+| **Grok** | — | <a href="icons/svg/grok.svg">SVG</a> · <a href="icons/pdf/grok.pdf">PDF</a> |
+| **Google** | <a href="icons/svg/google-color.svg">SVG</a> · <a href="icons/pdf/google-color.pdf">PDF</a> | <a href="icons/svg/google.svg">SVG</a> · <a href="icons/pdf/google.pdf">PDF</a> |
+| **Meta** | <a href="icons/svg/meta-color.svg">SVG</a> · <a href="icons/pdf/meta-color.pdf">PDF</a> | <a href="icons/svg/meta.svg">SVG</a> · <a href="icons/pdf/meta.pdf">PDF</a> |
+| **Mistral** | <a href="icons/svg/mistral-color.svg">SVG</a> · <a href="icons/pdf/mistral-color.pdf">PDF</a> | <a href="icons/svg/mistral.svg">SVG</a> · <a href="icons/pdf/mistral.pdf">PDF</a> |
+| **xAI** | — | <a href="icons/svg/xai.svg">SVG</a> · <a href="icons/pdf/xai.pdf">PDF</a> |
+| **xAI** 字标 | — | <a href="icons/svg/xai-text.svg">SVG</a> · <a href="icons/pdf/xai-text.pdf">PDF</a> |
+| **Cohere** | <a href="icons/svg/cohere-color.svg">SVG</a> · <a href="icons/pdf/cohere-color.pdf">PDF</a> | <a href="icons/svg/cohere.svg">SVG</a> · <a href="icons/pdf/cohere.pdf">PDF</a> |
+| **Copilot** | <a href="icons/svg/copilot-color.svg">SVG</a> · <a href="icons/pdf/copilot-color.pdf">PDF</a> | <a href="icons/svg/copilot.svg">SVG</a> · <a href="icons/pdf/copilot.pdf">PDF</a> |
+| **Perplexity** | <a href="icons/svg/perplexity-color.svg">SVG</a> · <a href="icons/pdf/perplexity-color.pdf">PDF</a> | <a href="icons/svg/perplexity.svg">SVG</a> · <a href="icons/pdf/perplexity.pdf">PDF</a> |
+| **Hugging Face** | <a href="icons/svg/huggingface-color.svg">SVG</a> · <a href="icons/pdf/huggingface-color.pdf">PDF</a> | <a href="icons/svg/huggingface.svg">SVG</a> · <a href="icons/pdf/huggingface.pdf">PDF</a> |
+| **Alibaba** | <a href="icons/svg/alibaba-color.svg">SVG</a> · <a href="icons/pdf/alibaba-color.pdf">PDF</a> | <a href="icons/svg/alibaba.svg">SVG</a> · <a href="icons/pdf/alibaba.pdf">PDF</a> |
+| **Apple** | — | <a href="icons/svg/apple.svg">SVG</a> · <a href="icons/pdf/apple.pdf">PDF</a> |
+| **Azure AI** | <a href="icons/svg/azureai-color.svg">SVG</a> · <a href="icons/pdf/azureai-color.pdf">PDF</a> | <a href="icons/svg/azureai.svg">SVG</a> · <a href="icons/pdf/azureai.pdf">PDF</a> |
+| **Baichuan** | <a href="icons/svg/baichuan-color.svg">SVG</a> · <a href="icons/pdf/baichuan-color.pdf">PDF</a> | <a href="icons/svg/baichuan.svg">SVG</a> · <a href="icons/pdf/baichuan.pdf">PDF</a> |
+| **Baidu** | <a href="icons/svg/baidu-color.svg">SVG</a> · <a href="icons/pdf/baidu-color.pdf">PDF</a> | <a href="icons/svg/baidu.svg">SVG</a> · <a href="icons/pdf/baidu.pdf">PDF</a> |
+| **Bedrock** | <a href="icons/svg/bedrock-color.svg">SVG</a> · <a href="icons/pdf/bedrock-color.pdf">PDF</a> | <a href="icons/svg/bedrock.svg">SVG</a> · <a href="icons/pdf/bedrock.pdf">PDF</a> |
+| **ByteDance** | <a href="icons/svg/bytedance-color.svg">SVG</a> · <a href="icons/pdf/bytedance-color.pdf">PDF</a> | <a href="icons/svg/bytedance.svg">SVG</a> · <a href="icons/pdf/bytedance.pdf">PDF</a> |
+| **ChatGLM** | <a href="icons/svg/chatglm-color.svg">SVG</a> · <a href="icons/pdf/chatglm-color.pdf">PDF</a> | <a href="icons/svg/chatglm.svg">SVG</a> · <a href="icons/pdf/chatglm.pdf">PDF</a> |
+| **Doubao** | <a href="icons/svg/doubao-color.svg">SVG</a> · <a href="icons/pdf/doubao-color.pdf">PDF</a> | <a href="icons/svg/doubao.svg">SVG</a> · <a href="icons/pdf/doubao.pdf">PDF</a> |
+| **Gemma** | <a href="icons/svg/gemma-color.svg">SVG</a> · <a href="icons/pdf/gemma-color.pdf">PDF</a> | <a href="icons/svg/gemma.svg">SVG</a> · <a href="icons/pdf/gemma.pdf">PDF</a> |
+| **Hunyuan** | <a href="icons/svg/hunyuan-color.svg">SVG</a> · <a href="icons/pdf/hunyuan-color.pdf">PDF</a> | <a href="icons/svg/hunyuan.svg">SVG</a> · <a href="icons/pdf/hunyuan.pdf">PDF</a> |
+| **iFLYTEK Cloud** | <a href="icons/svg/iflytekcloud-color.svg">SVG</a> · <a href="icons/pdf/iflytekcloud-color.pdf">PDF</a> | <a href="icons/svg/iflytekcloud.svg">SVG</a> · <a href="icons/pdf/iflytekcloud.pdf">PDF</a> |
+| **Meta AI** | <a href="icons/svg/metaai-color.svg">SVG</a> · <a href="icons/pdf/metaai-color.pdf">PDF</a> | <a href="icons/svg/metaai.svg">SVG</a> · <a href="icons/pdf/metaai.pdf">PDF</a> |
+| **Microsoft** | <a href="icons/svg/microsoft-color.svg">SVG</a> · <a href="icons/pdf/microsoft-color.pdf">PDF</a> | <a href="icons/svg/microsoft.svg">SVG</a> · <a href="icons/pdf/microsoft.pdf">PDF</a> |
+| **Midjourney** | — | <a href="icons/svg/midjourney.svg">SVG</a> · <a href="icons/pdf/midjourney.pdf">PDF</a> |
+| **MiniMax** | <a href="icons/svg/minimax-color.svg">SVG</a> · <a href="icons/pdf/minimax-color.pdf">PDF</a> | <a href="icons/svg/minimax.svg">SVG</a> · <a href="icons/pdf/minimax.pdf">PDF</a> |
+| **Moonshot AI** | — | <a href="icons/svg/moonshot.svg">SVG</a> · <a href="icons/pdf/moonshot.pdf">PDF</a> |
+| **NVIDIA** | <a href="icons/svg/nvidia-color.svg">SVG</a> · <a href="icons/pdf/nvidia-color.pdf">PDF</a> | <a href="icons/svg/nvidia.svg">SVG</a> · <a href="icons/pdf/nvidia.pdf">PDF</a> |
+| **Spark** | <a href="icons/svg/spark-color.svg">SVG</a> · <a href="icons/pdf/spark-color.pdf">PDF</a> | <a href="icons/svg/spark.svg">SVG</a> · <a href="icons/pdf/spark.pdf">PDF</a> |
+| **Stability** | <a href="icons/svg/stability-color.svg">SVG</a> · <a href="icons/pdf/stability-color.pdf">PDF</a> | <a href="icons/svg/stability.svg">SVG</a> · <a href="icons/pdf/stability.pdf">PDF</a> |
+| **StepFun** | <a href="icons/svg/stepfun-color.svg">SVG</a> · <a href="icons/pdf/stepfun-color.pdf">PDF</a> | <a href="icons/svg/stepfun.svg">SVG</a> · <a href="icons/pdf/stepfun.pdf">PDF</a> |
+| **Tencent** | <a href="icons/svg/tencent-color.svg">SVG</a> · <a href="icons/pdf/tencent-color.pdf">PDF</a> | <a href="icons/svg/tencent.svg">SVG</a> · <a href="icons/pdf/tencent.pdf">PDF</a> |
+| **Yi** | <a href="icons/svg/yi-color.svg">SVG</a> · <a href="icons/pdf/yi-color.pdf">PDF</a> | <a href="icons/svg/yi.svg">SVG</a> · <a href="icons/pdf/yi.pdf">PDF</a> |
+| **Zhipu** | <a href="icons/svg/zhipu-color.svg">SVG</a> · <a href="icons/pdf/zhipu-color.pdf">PDF</a> | <a href="icons/svg/zhipu.svg">SVG</a> · <a href="icons/pdf/zhipu.pdf">PDF</a> |
 
 </details>
 
