@@ -1,319 +1,681 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pymupdf>=1.25,<2"]
 # ///
-"""Three parallel panels and a review lane.
-
-ObligationBench · Fig. 4
+"""ObligationBench, Figure 4 (benchmark construction pipeline).
 https://arxiv.org/abs/2610.11773
-A shared lower lane joins annotation and human review.
 
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
+Run uv run draw.py. Requires a Chromium browser (set FIG_CHROME if it is not found).
+Coordinates are PDF points of the paper page, shifted so the figure's upper left is
+the origin (page x 109.98, y 81.86). Shapes, icons and labels are measured from the
+vector figure and written as paths and live text. No paper or font file is read at run time.
 """
 
-from math import cos, radians, sin
+FONT_DEFAULT = "Times New Roman,Times,Liberation Serif,serif"
+FONTS = [("timesnewroman", "Times New Roman,Times,Liberation Serif,serif")]
+
+import math
+from html import escape
 from pathlib import Path
 
-import matplotlib as mpl
-
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
-from matplotlib.path import Path as Shape
-
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#609bc4", "#359789", "#ca9624", "#b76462"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+ROOT = Path(__file__).resolve().parent
 
 
-DEPTH = 0.28
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
-
-
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
-            (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
-        )
-    )
-
-
-def curve(x, y, u, v, c=grey, lw=1):
-    mid = (x + u) / 2
-    path = Shape([(x, y), (mid, y), (mid, v), (u, v)], [1, 4, 4, 4])
-    ax.add_patch(p.PathPatch(path, fc="none", ec=c, lw=lw, zorder=1))
-
-
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
-        x,
-        y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
-    )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
-
-
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.12), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
-
-
-def panel(x, y, w, h, title, c=blue, sz=8, fill=white, head=17):
-    box(x, y, w, h, fill, light(c, 0.64), 5)
-    box(x + 0.4, y + 0.4, w - 0.8, head, light(c, 0.22), r=4)
-    box(x + 0.4, y + head - 3.5, w - 0.8, 4, light(c, 0.22), r=0)
-    text(x + w / 2, y + head / 2 + 0.5, title, sz, True, ink, w - 5)
-
-
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
-
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
-
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
+def font_attrs(name):
+    """(family stack, style, weight) from a PDF font name."""
+    low = name.lower()
+    for key, fam in FONTS:
+        if low.startswith(key):
+            break
     else:
-        raise ValueError(kind)
+        fam = FONT_DEFAULT
+    style = "italic" if ("ital" in low or "oblique" in low) else "normal"
+    weight = "700" if ("bold" in low or "black" in low or "heavy" in low) else "400"
+    if "demi" in low or "semibold" in low:
+        weight = "600"
+    if "medium" in low and "avenir" in low:
+        weight = "500"
+    return fam, style, weight
 
 
-def stack(x, y, w, h, c=blue, n=4):
-    for i in reversed(range(n)):
-        box(x + i * 2, y - i * 2, w, h, light(c, 0.09 + i * 0.12), c, 1, 0.55)
-    for i in range(3):
-        line(
-            [
-                (x + 3, y + 4 + i * (h - 7) / 3),
-                (x + w * (0.75 + 0.08 * (i % 2)), y + 4 + i * (h - 7) / 3),
-            ],
-            c,
-            0.62,
-        )
+def render_items(items):
+    out = []
+    for it in items:
+        k = it[0]
+        if k == "p":
+            _, d, fill, fo, stroke, so, w, dash, cap, join, eo = it
+            a = f'<path d="{d}"'
+            a += f' fill="{fill}"' if fill else ' fill="none"'
+            if fill and fo is not None and fo < 1:
+                a += f' fill-opacity="{fo}"'
+            if fill and eo:
+                a += ' fill-rule="evenodd"'
+            if stroke:
+                a += f' stroke="{stroke}" stroke-width="{w}"'
+                if so is not None and so < 1:
+                    a += f' stroke-opacity="{so}"'
+                if cap:
+                    a += f' stroke-linecap="{["butt", "round", "square"][cap]}"'
+                if join:
+                    a += f' stroke-linejoin="{["miter", "round", "bevel"][join]}"'
+                if dash:
+                    a += f' stroke-dasharray="{dash}"'
+            out.append(a + "/>")
+        elif k == "i":
+            _, f, x, y, w, h, op = it
+            o = f' opacity="{op}"' if op else ""
+            out.append(f'<image href="media/{f}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"{o}/>')
+        elif k == "t":
+            _, x, y, size, font, color, text, w, ang = it
+            fam, style, weight = font_attrs(font)
+            tr = f' transform="rotate({ang} {x} {y})"' if ang else ""
+            out.append(
+                f'<text x="{x}" y="{y}" font-family="{fam}" font-size="{size}" font-style="{style}" font-weight="{weight}" '
+                f'fill="{color}" textLength="{w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{tr}>{escape(text)}</text>'
+            )
+        else:
+            out.append(it[1])
+    return out
 
 
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    plt.close(fig)
+def publish(svg, W, H):
+    """Print the SVG with live text and paths to a one-page vector PDF with a fresh Chromium profile."""
+    import os, re, shutil, subprocess, tempfile
+    import pymupdf
 
-
-# Figure layout
-canvas(250, 558)
-stages = [
-    (6, 217, "Trajectory collection"),
-    (229, 142, "Trajectory filtering"),
-    (377, 175, "Trajectory annotation"),
-]
-for j, (x, w, s) in enumerate(stages):
-    text(x + w / 2, 13, f"{j + 1}   " + s, 9, True, font=serif)
-    box(x, 25, w, 116, light(grey, 0.08), r=4)
-for j, (s, k, c) in enumerate(
-    [
-        ("Issue resolution", "file", red),
-        ("Feature work", "code", teal),
-        ("Terminal tasks", "code", grey),
+    (ROOT / "figure.svg").write_text(svg, encoding="utf-8")
+    cands = [
+        os.environ.get("FIG_CHROME"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "chromium", "chromium-browser", "google-chrome", "msedge",
+        os.path.expandvars(r"%PROGRAMFILES%\Google\Chrome\Application\chrome.exe"),
     ]
-):
-    y = 48 + j * 35
-    text(14, y, s, 6.7, True, c, 63, "left")
-    icon(82, y, k, c, 8)
-    curve(93, y, 105, 83, grey, 0.86)
-tag(105, 62, 37, 41, "1,000\ntasks", grey, 7.2)
-arrow(142, 83, 153, 83)
-panel(152, 30, 66, 103, "Backends", gold, 7.3)
-for j in range(4):
-    icon(170 + j % 2 * 30, 61 + j // 2 * 20, "robot", palette[j], 8)
-stack(161, 105, 41, 19, blue, 6)
-text(114, 133, "5,684 trajectories", 7.2, True)
-line([(148, 130), (148, 103), (132, 103)], grey, 0.7, True)
-stack(240, 51, 44, 26, blue, 6)
-arrow(298, 61, 313, 61, grey, 2)
-icon(338, 59, "lens", green, 19)
-text(300, 94, "Screen candidate traces", 7.6, True)
-for j, (k, c) in enumerate([("lock", blue), ("file", teal), ("db", gold), ("no", red)]):
-    icon(251 + 32 * j, 119, k, c, 9)
-tag(384, 34, 66, 31, "Task +\ntrajectory", grey)
-arrow(450, 50, 468, 50)
-tag(468, 34, 75, 31, "Annotator", violet, 7.5)
-text(464, 77, "Identify unmet obligations", 7.45, True)
-tag(385, 90, 71, 18, "Action span", blue)
-arrow(456, 99, 473, 99)
-tag(473, 90, 71, 18, "Evidence", gold)
-for j in range(4):
-    x = 397 + j * 40
-    arrow(507, 108, x, 118, grey, 1.1)
-    tag(x - 10, 118, 22, 14, f"O{j + 1}", red)
-text(278, 155, "4   Human review", 9.4, True, font=serif)
-box(6, 168, 546, 76, light(grey, 0.07))
-stack(17, 190, 40, 23, blue)
-tag(68, 186, 53, 30, "Trace +\nlabels", gold)
-arrow(122, 202, 146, 202)
-for j in range(2):
-    icon(169 + 50 * j, 194, "user", palette[j], 13)
-    text(169 + 50 * j, 219, "Expert " + str(j + 1), 7, True)
-arrow(244, 201, 268, 201)
-icon(296, 194, "lens", gold, 14)
-text(297, 219, "Adjudicate", 7, True)
-arrow(331, 201, 356, 201)
-panel(360, 174, 183, 64, "ObligationBench", grey)
-for j, t in enumerate(["120 positive", "120 negative"]):
-    tag(366 + j * 87, 198, 83, 17, t, [red, green][j])
-text(451, 227, "Task   ·   Trace   ·   Evidence   ·   Label", 6.65, True)
-export()
+    browser = next((shutil.which(v) for v in cands if v and shutil.which(v)), None)
+    if not browser:
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
+    wi, hi = W / 72, H / 72
+    css = (f"@page {{ size: {wi}in {hi}in; margin:0 }} html,body {{ margin:0; overflow:hidden }} "
+           f"svg {{ display:block; width:{wi}in; height:{hi}in }}")
+    clean = re.sub(r"<[?]xml.*?[?]>", "", svg)
+    with tempfile.TemporaryDirectory() as work:
+        temp = Path(work)
+        html = temp / "figure.html"
+        html.write_text(f'<!doctype html><meta charset="utf-8"><base href="{ROOT.as_uri()}/"><style>{css}</style>{clean}', encoding="utf-8")
+        pdf = temp / "figure.pdf"
+        res = subprocess.run([browser, "--headless", "--disable-gpu", "--no-first-run", "--disable-background-networking",
+                              "--no-pdf-header-footer", "--allow-file-access-from-files", f"--user-data-dir={temp / 'profile'}",
+                              f"--print-to-pdf={pdf}", html.as_uri()], capture_output=True, timeout=120, check=False)
+        if not pdf.exists():
+            raise RuntimeError(res.stderr.decode(errors="replace")[-500:])
+        with pymupdf.open(pdf) as doc:
+            if len(doc) != 1 or not doc[0].get_text().strip():
+                raise ValueError("Expected one page with selectable labels")
+            doc.set_metadata({})
+            doc.del_xml_metadata()
+            (ROOT / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+    print("Saved figure.svg and figure.pdf")
+
+ITEMS = [
+    ('p', 'M-0.00 0.00H392.04V169.99H-0.00Z', '#ffffff', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M172.67 13.55C172.67 12.41 173.59 11.49 174.73 11.49L261.34 11.49C262.48 11.49 263.40 12.41 263.40 13.55L263.40 93.27C263.40 94.41 262.48 95.33 261.34 95.33L174.73 95.33C173.59 95.33 172.67 94.41 172.67 93.27L172.67 13.55', '#f6f6f4', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M268.76 13.39C268.76 12.34 269.61 11.49 270.66 11.49L387.84 11.49C388.89 11.49 389.74 12.34 389.74 13.39L389.74 93.43C389.74 94.48 388.89 95.33 387.84 95.33L270.66 95.33C269.61 95.33 268.76 94.48 268.76 93.43L268.76 13.39', '#f5f3f7', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M2.68 108.76C2.68 107.90 3.38 107.20 4.24 107.20L387.80 107.20C388.66 107.20 389.36 107.90 389.36 108.76L389.36 159.24C389.36 160.10 388.66 160.80 387.80 160.80L4.24 160.80C3.38 160.80 2.68 160.10 2.68 159.24L2.68 108.76', '#f2f2f0', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M2.68 14.17C2.68 12.69 3.88 11.49 5.36 11.49L165.01 11.49C166.49 11.49 167.69 12.69 167.69 14.17L167.69 92.65C167.69 94.13 166.49 95.33 165.01 95.33L5.36 95.33C3.88 95.33 2.68 94.13 2.68 92.65L2.68 14.17', '#f6f6f3', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 11.87, 8.3, 6.92, 'TimesNewRomanPS-BoldItal', '#000000', '1 — Trajectory Collection', 73.82, 0),
+    ('t', 4.59, 18.0, 4.78, 'TimesNewRomanPSMT', '#000000', 'Real software-engineering tasks', 61.43, 0),
+    ('p', 'M3.83 23.35C3.83 22.30 4.68 21.44 5.74 21.44L47.47 21.44C48.53 21.44 49.39 22.30 49.39 23.35L49.39 40.97C49.39 42.02 48.53 42.88 47.47 42.88L5.74 42.88C4.68 42.88 3.83 42.02 3.83 40.97L3.83 23.35', '#fcfcfa', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M3.83 40.97L5.74 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 39.05L7.66 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 37.14L9.57 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 35.22L11.48 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 33.31L13.40 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 31.39L15.31 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 29.48L17.23 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 27.57L19.14 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 25.65L21.06 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 23.74L22.97 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 21.82L24.88 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M5.36 21.44L26.80 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M7.27 21.44L28.71 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M9.19 21.44L30.63 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M11.10 21.44L32.54 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M13.02 21.44L34.46 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M14.93 21.44L36.37 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M16.84 21.44L38.28 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M18.76 21.44L40.20 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M20.67 21.44L42.11 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M22.59 21.44L44.03 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M24.50 21.44L45.94 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M26.42 21.44L47.86 42.88', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M28.33 21.44L49.39 42.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M30.24 21.44L49.39 40.58', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M32.16 21.44L49.39 38.67', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M34.07 21.44L49.39 36.75', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M35.99 21.44L49.39 34.84', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M37.90 21.44L49.39 32.93', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M39.82 21.44L49.39 31.01', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M41.73 21.44L49.39 29.10', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M43.64 21.44L49.39 27.18', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M45.56 21.44L49.39 25.27', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M47.47 21.44L49.39 23.35', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('t', 12.68, 28.96, 4.59, 'TimesNewRomanPSMT', '#000000', 'Issue', 9.45, 0),
+    ('t', 8.15, 34.48, 4.59, 'TimesNewRomanPSMT', '#000000', 'resolution', 18.45, 0),
+    ('t', 24.53, 40.91, 4.59, 'TimesNewRomanPSMT', '#000000', 'SWE-Bench Pro', 30.58, 0),
+    ('p', 'M3.83 47.86C3.83 46.80 4.68 45.94 5.74 45.94L47.47 45.94C48.53 45.94 49.39 46.80 49.39 47.86L49.39 65.47C49.39 66.52 48.53 67.38 47.47 67.38L5.74 67.38C4.68 67.38 3.83 66.52 3.83 65.47L3.83 47.86', '#fcfcfa', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M3.83 65.47L5.74 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 63.55L7.66 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 61.64L9.57 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 59.73L11.48 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 57.81L13.40 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 55.90L15.31 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 53.98L17.23 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 52.07L19.14 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 50.15L21.06 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 48.24L22.97 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 46.33L24.88 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M5.36 45.94L26.80 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M7.27 45.94L28.71 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M9.19 45.94L30.63 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M11.10 45.94L32.54 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M13.02 45.94L34.46 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M14.93 45.94L36.37 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M16.84 45.94L38.28 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M18.76 45.94L40.20 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M20.67 45.94L42.11 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M22.59 45.94L44.03 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M24.50 45.94L45.94 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M26.42 45.94L47.86 67.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M28.33 45.94L49.39 67.00', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M30.24 45.94L49.39 65.09', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M32.16 45.94L49.39 63.17', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M34.07 45.94L49.39 61.26', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M35.99 45.94L49.39 59.34', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M37.90 45.94L49.39 57.43', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M39.82 45.94L49.39 55.51', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M41.73 45.94L49.39 53.60', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M43.64 45.94L49.39 51.69', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M45.56 45.94L49.39 49.77', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M47.47 45.94L49.39 47.86', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('t', 10.54, 53.48, 4.59, 'TimesNewRomanPSMT', '#000000', 'Feature', 13.79, 0),
+    ('t', 5.57, 58.99, 4.59, 'TimesNewRomanPSMT', '#000000', 'development', 23.68, 0),
+    ('t', 27.04, 65.42, 4.59, 'TimesNewRomanPSMT', '#000000', 'FeatureBench', 25.5, 0),
+    ('p', 'M3.83 71.98C3.83 70.92 4.68 70.06 5.74 70.06L47.47 70.06C48.53 70.06 49.39 70.92 49.39 71.98L49.39 89.59C49.39 90.64 48.53 91.50 47.47 91.50L5.74 91.50C4.68 91.50 3.83 90.64 3.83 89.59L3.83 71.98', '#fcfcfa', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M3.83 89.59L5.74 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 87.67L7.66 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 85.76L9.57 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 83.85L11.48 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 81.93L13.40 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 80.02L15.31 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 78.10L17.23 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 76.19L19.14 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 74.27L21.06 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 72.36L22.97 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M3.83 70.45L24.88 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M5.36 70.06L26.80 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M7.27 70.06L28.71 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M9.19 70.06L30.63 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M11.10 70.06L32.54 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M13.02 70.06L34.46 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M14.93 70.06L36.37 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M16.84 70.06L38.28 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M18.76 70.06L40.20 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M20.67 70.06L42.11 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M22.59 70.06L44.03 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M24.50 70.06L45.94 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M26.42 70.06L47.86 91.50', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M28.33 70.06L49.39 91.12', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M30.24 70.06L49.39 89.21', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M32.16 70.06L49.39 87.29', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M34.07 70.06L49.39 85.38', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M35.99 70.06L49.39 83.46', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M37.90 70.06L49.39 81.55', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M39.82 70.06L49.39 79.63', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M41.73 70.06L49.39 77.72', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M43.64 70.06L49.39 75.81', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M45.56 70.06L49.39 73.89', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('p', 'M47.47 70.06L49.39 71.98', None, None, '#e5e5e3', 1.0, 0.13, None, 0, 1, False),
+    ('t', 9.06, 77.6, 4.59, 'TimesNewRomanPSMT', '#000000', 'Terminal', 16.71, 0),
+    ('t', 8.7, 83.12, 4.59, 'TimesNewRomanPSMT', '#000000', 'operation', 17.41, 0),
+    ('t', 21.28, 89.94, 4.59, 'TimesNewRomanPSMT', '#000000', 'Terminal-Bench 2.0', 37.01, 0),
+    ('p', 'M52.45 29.86L53.19 29.86L53.84 29.87L54.40 29.89L54.88 29.93L55.29 30.00L55.64 30.10L55.91 30.25L56.14 30.44L56.31 30.68L56.44 30.99L56.53 31.35L56.59 31.80L56.64 32.33L56.65 32.94L56.66 33.65L56.66 34.46L56.66 37.49L56.67 40.21L56.69 42.64L56.73 44.78L56.79 46.67L56.89 48.31L57.01 49.71L57.19 50.89L57.41 51.88L57.69 52.69L58.03 53.32L58.44 53.81L58.92 54.16L59.48 54.39L60.13 54.52L60.87 54.56L60.13 54.60L59.48 54.72L58.92 54.95L58.44 55.30L58.03 55.79L57.69 56.42L57.41 57.23L57.19 58.22L57.01 59.40L56.89 60.81L56.79 62.45L56.73 64.33L56.69 66.47L56.67 68.90L56.66 71.62L56.66 74.66L56.66 75.46L56.65 76.17L56.64 76.79L56.59 77.31L56.53 77.76L56.44 78.13L56.31 78.43L56.14 78.68L55.91 78.87L55.64 79.01L55.29 79.11L54.88 79.18L54.40 79.22L53.84 79.24L53.19 79.25L52.45 79.25', None, None, '#000000', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M57.81 54.37L65.08 54.37', None, None, '#000000', 1.0, 0.42, None, 0, 1, False),
+    ('p', 'M65.08 54.37L63.36 53.42L63.36 55.32L65.08 54.37', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 68.89, 50.9, 6.13, 'TimesNewRomanPS-BoldMT', '#000000', '1,000', 13.78, 0),
+    ('t', 67.88, 57.37, 5.39, 'TimesNewRomanPSMT', '#000000', 'coding', 14.64, 0),
+    ('t', 69.84, 63.8, 5.39, 'TimesNewRomanPSMT', '#000000', 'tasks', 10.74, 0),
+    ('p', 'M96.09 40.97L95.35 40.97L94.71 40.98L94.14 41.00L93.66 41.04L93.25 41.10L92.91 41.21L92.63 41.35L92.41 41.54L92.24 41.78L92.11 42.09L92.01 42.46L91.95 42.91L91.91 43.43L91.89 44.04L91.88 44.75L91.88 45.56L91.88 47.14L91.87 48.60L91.86 49.92L91.82 51.13L91.76 52.22L91.66 53.19L91.53 54.04L91.36 54.79L91.13 55.45L90.86 55.99L90.52 56.45L90.11 56.81L89.62 57.09L89.06 57.28L88.41 57.39L87.67 57.43L88.41 57.46L89.06 57.58L89.62 57.77L90.11 58.05L90.52 58.41L90.86 58.86L91.13 59.41L91.36 60.06L91.53 60.81L91.66 61.67L91.76 62.64L91.82 63.73L91.86 64.93L91.87 66.26L91.88 67.71L91.88 69.30L91.88 70.10L91.89 70.81L91.91 71.43L91.95 71.95L92.01 72.40L92.11 72.77L92.24 73.07L92.41 73.32L92.63 73.51L92.91 73.65L93.25 73.75L93.66 73.82L94.14 73.86L94.71 73.88L95.35 73.89L96.09 73.89', None, None, '#000000', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M89.59 45.18L89.97 42.88L91.50 41.35L96.09 41.35', None, None, '#000000', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M96.09 41.35L94.37 40.40L94.37 42.30L96.09 41.35', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 92.29, 26.16, 5.39, 'TimesNewRomanPSMT', '#000000', 'Executing', 21.81, 0),
+    ('t', 97.37, 32.59, 5.39, 'TimesNewRomanPSMT', '#000000', 'agent', 11.66, 0),
+    ('t', 99.85, 56.35, 3.86, 'TimesNewRomanPSMT', '#000000', 'tool', 5.97, 0),
+    ('p', 'M93.03 58.96C93.03 58.54 93.37 58.19 93.80 58.19L111.79 58.19C112.22 58.19 112.56 58.54 112.56 58.96L112.56 63.17C112.56 63.59 112.22 63.94 111.79 63.94L93.80 63.94C93.37 63.94 93.03 63.59 93.03 63.17L93.03 58.96', '#f1f0e9', 1.0, '#5e655f', 1.0, 0.19, None, 0, 1, True),
+    ('t', 93.24, 62.61, 4.1, 'TimesNewRomanPSMT', '#000000', 'observation', 19.07, 0),
+    ('p', 'M102.60 64.70L102.60 69.30', None, None, '#000000', 1.0, 0.27, None, 0, 1, False),
+    ('p', 'M102.60 69.30L103.55 67.58L101.65 67.58L102.60 69.30', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M96.58 71.42C96.58 71.00 96.92 70.65 97.35 70.65L107.30 70.65C107.72 70.65 108.07 71.00 108.07 71.42L108.07 75.63C108.07 76.05 107.72 76.39 107.30 76.39L97.35 76.39C96.92 76.39 96.58 76.05 96.58 75.63L96.58 71.42', '#f6f6f2', 1.0, '#5e655f', 1.0, 0.19, None, 0, 1, True),
+    ('t', 97.2, 75.08, 3.86, 'TimesNewRomanPSMT', '#000000', 'action', 9.46, 0),
+    ('p', 'M108.73 73.13L118.30 73.13', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M118.30 73.13L116.58 72.18L116.58 74.07L118.30 73.13', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M108.73 40.97L118.30 40.97', None, None, '#000000', 1.0, 0.34, None, 0, 1, False),
+    ('p', 'M118.30 40.97L116.58 40.02L116.58 41.92L118.30 40.97', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M119.45 23.74C119.45 22.26 120.65 21.06 122.13 21.06L159.65 21.06C161.13 21.06 162.33 22.26 162.33 23.74L162.33 59.73C162.33 61.21 161.13 62.41 159.65 62.41L122.13 62.41C120.65 62.41 119.45 61.21 119.45 59.73L119.45 23.74', '#faf0ce', 1.0, '#ac9771', 1.0, 0.27, None, 0, 1, True),
+    ('t', 125.05, 19.22, 5.39, 'TimesNewRomanPSMT', '#000000', '4 LLM backends', 36.72, 0),
+    ('t', 122.33, 36.38, 4.04, 'TimesNewRomanPSMT', '#000000', 'DeepSeek-', 17.65, 0),
+    ('t', 122.21, 41.22, 4.04, 'TimesNewRomanPSMT', '#000000', 'V4.1-Flash', 17.89, 0),
+    ('t', 144.55, 37.83, 4.04, 'TimesNewRomanPSMT', '#000000', 'Kimi-K3', 14.47, 0),
+    ('t', 121.22, 58.51, 4.04, 'TimesNewRomanPSMT', '#000000', 'GPT-5.6-Sol', 20.66, 0),
+    ('t', 146.25, 57.06, 4.04, 'TimesNewRomanPSMT', '#000000', 'Claude-', 12.68, 0),
+    ('t', 145.09, 61.89, 4.04, 'TimesNewRomanPSMT', '#000000', 'Opus-4.8', 14.94, 0),
+    ('p', 'M122.89 64.40C122.89 64.14 123.10 63.94 123.35 63.94L149.23 63.94C149.49 63.94 149.69 64.14 149.69 64.40L149.69 70.37C149.69 70.62 149.49 70.83 149.23 70.83L123.35 70.83C123.10 70.83 122.89 70.62 122.89 70.37L122.89 64.40', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M124.81 65.47H146.25V66.23H124.81Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M124.47 66.02C124.47 65.77 124.67 65.57 124.93 65.57L150.80 65.57C151.06 65.57 151.27 65.77 151.27 66.02L151.27 72.00C151.27 72.25 151.06 72.46 150.80 72.46L124.93 72.46C124.67 72.46 124.47 72.25 124.47 72.00L124.47 66.02', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M126.38 67.10H147.82V67.86H126.38Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M126.03 67.65C126.03 67.40 126.24 67.19 126.49 67.19L152.37 67.19C152.63 67.19 152.83 67.40 152.83 67.65L152.83 73.62C152.83 73.88 152.63 74.08 152.37 74.08L126.49 74.08C126.24 74.08 126.03 73.88 126.03 73.62L126.03 67.65', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M127.95 68.73H149.39V69.49H127.95Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M127.61 69.28C127.61 69.03 127.81 68.82 128.07 68.82L153.94 68.82C154.20 68.82 154.41 69.03 154.41 69.28L154.41 75.25C154.41 75.50 154.20 75.71 153.94 75.71L128.07 75.71C127.81 75.71 127.61 75.50 127.61 75.25L127.61 69.28', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M129.52 70.35H150.96V71.11H129.52Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M129.17 70.90C129.17 70.65 129.38 70.45 129.63 70.45L155.51 70.45C155.77 70.45 155.97 70.65 155.97 70.90L155.97 76.88C155.97 77.13 155.77 77.34 155.51 77.34L129.63 77.34C129.38 77.34 129.17 77.13 129.17 76.88L129.17 70.90', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M131.09 71.98H152.53V72.74H131.09Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M130.75 72.53C130.75 72.28 130.95 72.07 131.21 72.07L157.08 72.07C157.34 72.07 157.55 72.28 157.55 72.53L157.55 78.51C157.55 78.76 157.34 78.97 157.08 78.97L131.21 78.97C130.95 78.97 130.75 78.76 130.75 78.51L130.75 72.53', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M132.66 73.61H154.10V74.37H132.66Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M132.31 74.16C132.31 73.91 132.52 73.70 132.77 73.70L158.65 73.70C158.91 73.70 159.11 73.91 159.11 74.16L159.11 80.13C159.11 80.38 158.91 80.59 158.65 80.59L132.77 80.59C132.52 80.59 132.31 80.38 132.31 80.13L132.31 74.16', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M134.23 75.23H155.67V76.00H134.23Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M133.88 75.78C133.88 75.53 134.09 75.33 134.34 75.33L160.22 75.33C160.48 75.33 160.68 75.53 160.68 75.78L160.68 81.76C160.68 82.01 160.48 82.22 160.22 82.22L134.34 82.22C134.09 82.22 133.88 82.01 133.88 81.76L133.88 75.78', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M135.79 76.86H157.23V77.62H135.79Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M135.45 77.41C135.45 77.16 135.66 76.95 135.91 76.95L161.79 76.95C162.05 76.95 162.25 77.16 162.25 77.41L162.25 83.39C162.25 83.64 162.05 83.85 161.79 83.85L135.91 83.85C135.66 83.85 135.45 83.64 135.45 83.39L135.45 77.41', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M137.37 78.49H158.81V79.25H137.37Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M137.37 80.40H149.96V81.17H137.37Z', '#7cabd6', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 122.85, 90.47, 5.39, 'TimesNewRomanPSMT', '#000000', '5,684 trajectories', 37.21, 0),
+    ('p', 'M33.95 23.80L45.88 23.80C46.23 23.80 46.51 24.04 46.51 24.35L46.51 34.55C46.51 34.86 46.23 35.10 45.88 35.10L33.95 35.10C33.61 35.10 33.33 34.86 33.33 34.55L33.33 24.35C33.33 24.04 33.61 23.80 33.95 23.80', '#eae9e3', 1.0, '#25252a', 1.0, 0.37, None, 1, 1, True),
+    ('p', 'M33.80 23.80L46.04 23.80C46.30 23.80 46.51 23.98 46.51 24.21L46.51 25.73C46.51 25.96 46.30 26.14 46.04 26.14L33.80 26.14C33.54 26.14 33.33 25.96 33.33 25.73L33.33 24.21C33.33 23.98 33.54 23.80 33.80 23.80', '#b3b2b8', 1.0, '#25252a', 1.0, 0.34, None, 1, 1, True),
+    ('p', 'M34.74 24.83C34.74 24.95 34.63 25.04 34.50 25.04C34.37 25.04 34.27 24.95 34.27 24.83C34.27 24.72 34.37 24.63 34.50 24.63C34.63 24.63 34.74 24.72 34.74 24.83', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M35.99 24.83C35.99 24.95 35.89 25.04 35.76 25.04C35.63 25.04 35.52 24.95 35.52 24.83C35.52 24.72 35.63 24.63 35.76 24.63C35.89 24.63 35.99 24.72 35.99 24.83', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M37.25 24.83C37.25 24.95 37.15 25.04 37.02 25.04C36.89 25.04 36.78 24.95 36.78 24.83C36.78 24.72 36.89 24.63 37.02 24.63C37.15 24.63 37.25 24.72 37.25 24.83', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M34.43 26.00L45.26 26.00', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M37.41 28.48L35.99 30.14L37.41 31.65', None, None, '#25252a', 1.0, 0.55, None, 1, 1, False),
+    ('p', 'M41.96 28.48L43.37 30.14L41.96 31.65', None, None, '#25252a', 1.0, 0.55, None, 1, 1, False),
+    ('p', 'M40.55 27.80L38.82 32.48', None, None, '#25252a', 1.0, 0.48, None, 1, 1, False),
+    ('p', 'M46.33 33.18C46.33 34.55 45.49 35.66 44.46 35.66C43.43 35.66 42.59 34.55 42.59 33.18C42.59 31.80 43.43 30.69 44.46 30.69C45.49 30.69 46.33 31.80 46.33 33.18', '#be9086', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M45.55 30.51C45.55 30.97 45.06 31.35 44.46 31.35C43.85 31.35 43.36 30.97 43.36 30.51C43.36 30.05 43.85 29.67 44.46 29.67C45.06 29.67 45.55 30.05 45.55 30.51', '#a8766a', 1.0, '#25252a', 1.0, 0.21, None, 1, 1, True),
+    ('p', 'M44.49 31.42L44.49 35.22', None, None, '#25252a', 1.0, 0.18, None, 1, 1, False),
+    ('p', 'M42.59 31.79L41.60 31.35', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M46.33 31.79L47.53 31.35', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M42.59 33.10L41.60 32.67', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M46.33 33.10L47.53 32.67', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M42.59 34.42L41.60 33.98', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M46.33 34.42L47.53 33.98', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M43.65 29.89L43.08 29.45', None, None, '#25252a', 1.0, 0.2, None, 1, 1, False),
+    ('p', 'M45.27 29.89L45.77 29.45', None, None, '#25252a', 1.0, 0.2, None, 1, 1, False),
+    ('p', 'M33.61 48.66L45.83 48.66C46.18 48.66 46.47 48.90 46.47 49.20L46.47 59.11C46.47 59.41 46.18 59.65 45.83 59.65L33.61 59.65C33.25 59.65 32.96 59.41 32.96 59.11L32.96 49.20C32.96 48.90 33.25 48.66 33.61 48.66', '#a8c8e4', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M33.44 48.66L45.99 48.66C46.25 48.66 46.47 48.84 46.47 49.06L46.47 50.54C46.47 50.76 46.25 50.94 45.99 50.94L33.44 50.94C33.18 50.94 32.96 50.76 32.96 50.54L32.96 49.06C32.96 48.84 33.18 48.66 33.44 48.66', '#7ea8cb', 1.0, '#25252a', 1.0, 0.33, None, 1, 1, True),
+    ('p', 'M34.41 49.66C34.41 49.78 34.30 49.87 34.17 49.87C34.04 49.87 33.93 49.78 33.93 49.66C33.93 49.56 34.04 49.47 34.17 49.47C34.30 49.47 34.41 49.56 34.41 49.66', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M35.70 49.66C35.70 49.78 35.59 49.87 35.46 49.87C35.32 49.87 35.21 49.78 35.21 49.66C35.21 49.56 35.32 49.47 35.46 49.47C35.59 49.47 35.70 49.56 35.70 49.66', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M36.98 49.66C36.98 49.78 36.87 49.87 36.74 49.87C36.61 49.87 36.50 49.78 36.50 49.66C36.50 49.56 36.61 49.47 36.74 49.47C36.87 49.47 36.98 49.56 36.98 49.66', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M34.09 50.81L45.18 50.81', None, None, '#25252a', 1.0, 0.2, None, 1, 1, False),
+    ('p', 'M37.14 53.22L35.70 54.82L37.14 56.30', None, None, '#25252a', 1.0, 0.54, None, 1, 1, False),
+    ('p', 'M41.81 53.22L43.25 54.82L41.81 56.30', None, None, '#25252a', 1.0, 0.54, None, 1, 1, False),
+    ('p', 'M40.36 52.55L38.59 57.10', None, None, '#25252a', 1.0, 0.47, None, 1, 1, False),
+    ('p', 'M34.47 73.60L46.37 73.60C46.81 73.60 47.17 73.87 47.17 74.19L47.17 83.45C47.17 83.78 46.81 84.04 46.37 84.04L34.47 84.04C34.03 84.04 33.67 83.78 33.67 83.45L33.67 74.19C33.67 73.87 34.03 73.60 34.47 73.60', '#8c9295', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M34.95 74.31L45.89 74.31C46.07 74.31 46.21 74.42 46.21 74.55L46.21 82.62C46.21 82.75 46.07 82.86 45.89 82.86L34.95 82.86C34.78 82.86 34.63 82.75 34.63 82.62L34.63 74.55C34.63 74.42 34.78 74.31 34.95 74.31', '#293035', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M36.24 76.21L38.65 77.87L36.24 79.30', None, None, '#ffffff', 1.0, 0.47, None, 1, 1, False),
+    ('p', 'M39.62 79.41L42.83 79.41', None, None, '#ffffff', 1.0, 0.47, None, 1, 1, False),
+    ('p', 'M102.67 37.64L102.67 35.89', None, None, '#25252a', 1.0, 0.36, None, 1, 1, False),
+    ('p', 'M103.27 35.83C103.27 36.16 103.00 36.43 102.67 36.43C102.35 36.43 102.08 36.16 102.08 35.83C102.08 35.49 102.35 35.22 102.67 35.22C103.00 35.22 103.27 35.49 103.27 35.83', '#f6e3a5', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M100.18 37.77L105.41 37.77C106.00 37.77 106.47 38.31 106.47 38.97L106.47 41.79C106.47 42.46 106.00 42.99 105.41 42.99L100.18 42.99C99.59 42.99 99.12 42.46 99.12 41.79L99.12 38.97C99.12 38.31 99.59 37.77 100.18 37.77', '#f6e3a5', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M98.40 39.38L98.88 39.38C99.01 39.38 99.12 39.50 99.12 39.64L99.12 41.38C99.12 41.54 99.01 41.65 98.88 41.65L98.40 41.65C98.27 41.65 98.17 41.54 98.17 41.38L98.17 39.64C98.17 39.50 98.27 39.38 98.40 39.38', '#f6e3a5', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M106.71 39.38L107.19 39.38C107.32 39.38 107.42 39.50 107.42 39.64L107.42 41.38C107.42 41.54 107.32 41.65 107.19 41.65L106.71 41.65C106.58 41.65 106.47 41.54 106.47 41.38L106.47 39.64C106.47 39.50 106.58 39.38 106.71 39.38', '#f6e3a5', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M101.84 39.85C101.84 40.25 101.55 40.58 101.19 40.58C100.83 40.58 100.54 40.25 100.54 39.85C100.54 39.44 100.83 39.11 101.19 39.11C101.55 39.11 101.84 39.44 101.84 39.85', '#ffffff', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M104.93 39.85C104.93 40.25 104.64 40.58 104.28 40.58C103.92 40.58 103.62 40.25 103.62 39.85C103.62 39.44 103.92 39.11 104.28 39.11C104.64 39.11 104.93 39.44 104.93 39.85', '#ffffff', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M101.49 39.78C101.49 39.93 101.38 40.05 101.25 40.05C101.12 40.05 101.02 39.93 101.02 39.78C101.02 39.63 101.12 39.51 101.25 39.51C101.38 39.51 101.49 39.63 101.49 39.78', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M104.57 39.78C104.57 39.93 104.47 40.05 104.34 40.05C104.21 40.05 104.10 39.93 104.10 39.78C104.10 39.63 104.21 39.51 104.34 39.51C104.47 39.51 104.57 39.63 104.57 39.78', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M101.61 41.39L103.98 41.39C104.11 41.39 104.22 41.51 104.22 41.65L104.22 41.93C104.22 42.07 104.11 42.19 103.98 42.19L101.61 42.19C101.48 42.19 101.37 42.07 101.37 41.93L101.37 41.65C101.37 41.51 101.48 41.39 101.61 41.39', '#eee8df', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M101.97 43.00H103.75V44.07H101.97Z', '#f6e3a5', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M99.47 44.47C100.30 43.53 105.17 43.53 106.12 44.47L107.19 47.82L98.52 47.82L99.47 44.47', '#f6e3a5', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M100.89 44.74L104.69 44.74C104.89 44.74 105.05 44.92 105.05 45.14L105.05 47.42C105.05 47.64 104.89 47.82 104.69 47.82L100.89 47.82C100.70 47.82 100.54 47.64 100.54 47.42L100.54 45.14C100.54 44.92 100.70 44.74 100.89 44.74', '#eae5dd', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M99.59 45.41L99.59 47.55', None, None, '#25252a', 1.0, 0.24, None, 1, 1, False),
+    ('p', 'M106.00 45.41L106.00 47.55', None, None, '#25252a', 1.0, 0.24, None, 1, 1, False),
+    ('p', 'M137.70 23.54C137.57 23.48 137.51 23.60 137.44 23.67C137.41 23.69 137.39 23.71 137.37 23.74C137.18 23.95 136.95 24.08 136.67 24.06C136.24 24.04 135.88 24.18 135.56 24.51C135.49 24.10 135.27 23.85 134.93 23.70C134.74 23.62 134.56 23.54 134.44 23.36C134.35 23.24 134.32 23.09 134.28 22.96C134.25 22.87 134.23 22.79 134.13 22.77C134.03 22.76 133.99 22.84 133.95 22.92C133.79 23.22 133.73 23.54 133.73 23.88C133.75 24.63 134.06 25.22 134.67 25.65C134.74 25.69 134.76 25.74 134.74 25.81C134.70 25.96 134.65 26.10 134.60 26.25C134.57 26.34 134.53 26.36 134.44 26.32C134.10 26.18 133.80 25.96 133.55 25.71C133.11 25.27 132.72 24.80 132.22 24.43C132.11 24.34 131.99 24.26 131.87 24.18C131.37 23.68 131.94 23.27 132.07 23.22C132.21 23.17 132.12 23.00 131.67 23.00C131.23 23.00 130.82 23.16 130.30 23.35C130.22 23.39 130.14 23.41 130.06 23.43C129.59 23.33 129.10 23.31 128.59 23.37C127.63 23.48 126.86 23.95 126.29 24.74C125.62 25.69 125.46 26.77 125.65 27.91C125.86 29.10 126.45 30.08 127.37 30.85C128.32 31.65 129.41 32.04 130.65 31.97C131.41 31.92 132.25 31.82 133.20 31.00C133.44 31.12 133.70 31.17 134.11 31.21C134.43 31.24 134.74 31.19 134.98 31.14C135.36 31.06 135.33 30.70 135.20 30.64C134.09 30.11 134.34 30.33 134.12 30.15C134.68 29.48 135.52 28.78 135.85 26.50C135.88 26.33 135.85 26.21 135.85 26.07C135.85 25.98 135.87 25.94 135.97 25.93C136.24 25.90 136.51 25.82 136.75 25.68C137.47 25.29 137.75 24.64 137.82 23.85C137.83 23.73 137.82 23.61 137.70 23.54M131.49 30.59C130.42 29.73 129.90 29.45 129.69 29.46C129.49 29.48 129.53 29.71 129.57 29.86C129.62 30.01 129.67 30.11 129.76 30.25C129.82 30.33 129.86 30.46 129.70 30.56C129.36 30.78 128.76 30.49 128.73 30.47C128.04 30.06 127.46 29.51 127.05 28.75C126.65 28.03 126.42 27.24 126.39 26.41C126.38 26.21 126.43 26.14 126.63 26.11C126.89 26.05 127.15 26.05 127.41 26.09C128.50 26.25 129.42 26.74 130.20 27.53C130.64 27.98 130.98 28.52 131.32 29.04C131.69 29.59 132.09 30.12 132.59 30.56C132.77 30.71 132.91 30.82 133.04 30.91C132.63 30.96 131.96 30.97 131.49 30.59M132.00 27.23C132.00 27.14 132.07 27.07 132.15 27.07C132.17 27.07 132.20 27.08 132.21 27.08C132.27 27.11 132.31 27.17 132.31 27.23C132.31 27.27 132.29 27.32 132.27 27.35C132.24 27.38 132.20 27.39 132.15 27.39C132.11 27.39 132.07 27.38 132.04 27.35C132.01 27.32 132.00 27.27 132.00 27.23M133.58 28.07C133.48 28.11 133.38 28.14 133.28 28.15C133.13 28.15 132.97 28.09 132.87 28.02C132.74 27.90 132.63 27.83 132.59 27.62C132.58 27.53 132.59 27.39 132.60 27.32C132.64 27.14 132.60 27.03 132.48 26.93C132.38 26.86 132.26 26.83 132.13 26.83C132.08 26.83 132.03 26.81 132.00 26.79C131.97 26.77 131.94 26.74 131.93 26.71C131.92 26.67 131.92 26.64 131.94 26.61C131.96 26.58 132.02 26.51 132.04 26.49C132.22 26.39 132.43 26.42 132.62 26.50C132.80 26.58 132.94 26.71 133.13 26.91C133.33 27.15 133.37 27.21 133.49 27.39C133.57 27.53 133.66 27.67 133.71 27.83C133.75 27.93 133.70 28.02 133.58 28.07', '#4d6bfe', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M152.18 22.68L154.29 22.68L153.03 25.64C152.80 26.17 152.28 26.51 151.70 26.51L152.96 26.51C154.00 26.51 154.85 27.36 154.85 28.40L154.85 32.46L152.96 32.46L152.96 27.10L152.96 27.18C152.89 27.87 152.32 28.40 151.62 28.40L148.18 28.40L148.18 26.51L150.54 26.51L152.18 22.68M146.25 32.32L146.25 22.74L148.17 22.74L148.17 32.32L146.25 32.32', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M157.35 23.40C157.35 24.01 156.85 24.51 156.24 24.51C156.13 24.51 155.79 24.55 155.21 24.62C155.32 24.49 155.42 24.37 155.51 24.24C155.13 23.91 155.01 23.35 155.25 22.90C155.48 22.44 156.00 22.20 156.50 22.32C157.00 22.44 157.35 22.88 157.35 23.40', '#007aff', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M131.00 42.88C131.71 42.89 132.36 43.16 132.90 43.70C132.99 43.78 133.06 43.80 133.17 43.78C134.72 43.57 136.08 44.55 136.36 46.09C136.44 46.49 136.41 46.90 136.30 47.30C136.27 47.39 136.29 47.45 136.35 47.53C137.64 49.10 136.87 51.49 134.91 52.01C134.79 52.04 134.74 52.09 134.70 52.19C133.98 54.08 131.53 54.60 130.10 53.15C130.03 53.08 129.96 53.06 129.87 53.07C128.30 53.30 126.93 52.31 126.65 50.76C126.58 50.36 126.60 49.96 126.72 49.57C126.75 49.47 126.73 49.41 126.67 49.33C125.38 47.75 126.16 45.36 128.13 44.85C128.23 44.82 128.28 44.78 128.31 44.69C128.73 43.58 129.76 42.87 131.00 42.88M132.71 49.71C131.82 50.23 130.95 50.72 130.10 51.22C129.91 51.33 129.75 51.33 129.55 51.22C128.88 50.82 128.20 50.43 127.53 50.05C127.48 50.02 127.44 49.97 127.36 49.99C127.27 50.81 127.52 51.50 128.20 51.99C128.89 52.48 129.64 52.54 130.38 52.14C131.14 51.74 131.87 51.29 132.62 50.86C132.66 50.84 132.71 50.82 132.71 50.76L132.71 49.71L132.71 49.71M132.23 44.10C132.22 44.04 132.17 44.02 132.14 44.00C131.46 43.54 130.74 43.47 130.01 43.82C129.27 44.19 128.87 44.82 128.85 45.65C128.83 46.48 128.85 47.33 128.84 48.16C128.84 48.26 128.87 48.30 128.95 48.34C129.20 48.48 129.44 48.62 129.69 48.77C129.72 48.78 129.75 48.82 129.80 48.79C129.80 47.80 129.80 46.80 129.80 45.79C129.80 45.59 129.87 45.46 130.05 45.36C130.57 45.06 131.08 44.77 131.59 44.47C131.80 44.35 132.02 44.22 132.24 44.09L132.23 44.10M133.22 48.03L133.22 48.25C133.22 49.19 133.22 50.14 133.22 51.08C133.22 51.27 133.15 51.40 132.98 51.49C132.74 51.62 132.51 51.76 132.28 51.89C131.78 52.19 131.28 52.48 130.73 52.79C130.78 52.81 130.80 52.81 130.82 52.82C131.45 53.29 132.13 53.39 132.85 53.10C133.58 52.81 134.04 52.27 134.13 51.50C134.24 50.55 134.15 49.60 134.17 48.65C134.17 48.60 134.15 48.57 134.10 48.55C133.82 48.38 133.53 48.21 133.22 48.03M132.02 46.75C132.09 46.79 132.13 46.82 132.18 46.85C133.00 47.32 133.82 47.80 134.65 48.27C134.82 48.37 134.90 48.51 134.90 48.71C134.89 49.50 134.90 50.28 134.90 51.06C134.90 51.12 134.90 51.18 134.91 51.25C134.95 51.23 134.97 51.23 135.00 51.22C135.73 50.87 136.17 50.30 136.24 49.49C136.31 48.65 135.98 47.98 135.26 47.54C134.54 47.09 133.79 46.68 133.06 46.25C133.00 46.22 132.95 46.21 132.88 46.25C132.60 46.42 132.32 46.58 132.02 46.75M128.12 45.64C128.04 45.63 127.99 45.66 127.95 45.68C127.24 46.03 126.84 46.61 126.77 47.39C126.70 48.19 127.02 48.86 127.70 49.30C128.44 49.76 129.21 50.17 129.96 50.61C130.01 50.64 130.05 50.66 130.10 50.63C130.39 50.46 130.68 50.29 130.99 50.11C130.93 50.07 130.88 50.05 130.84 50.02C130.02 49.54 129.20 49.07 128.37 48.60C128.19 48.50 128.11 48.36 128.12 48.14C128.12 47.31 128.12 46.48 128.12 45.64M130.31 47.14C130.38 47.11 130.43 47.08 130.48 47.05C131.29 46.59 132.10 46.12 132.90 45.64C133.10 45.53 133.27 45.52 133.46 45.64C134.14 46.04 134.82 46.43 135.51 46.83C135.55 46.85 135.58 46.89 135.65 46.87C135.74 46.07 135.50 45.38 134.84 44.90C134.15 44.39 133.39 44.31 132.64 44.72C131.88 45.12 131.14 45.57 130.40 46.00C130.35 46.02 130.31 46.04 130.31 46.11L130.31 47.14M132.71 48.47C132.71 48.24 132.71 48.05 132.71 47.86C132.72 47.77 132.69 47.72 132.61 47.68C132.27 47.49 131.93 47.29 131.60 47.09C131.53 47.06 131.49 47.06 131.42 47.09C131.08 47.29 130.75 47.48 130.40 47.68C130.33 47.72 130.30 47.77 130.30 47.86C130.31 48.24 130.31 48.62 130.30 49.00C130.30 49.10 130.34 49.15 130.43 49.20C130.59 49.28 130.74 49.38 130.90 49.47C131.10 49.58 131.30 49.79 131.50 49.79C131.71 49.78 131.91 49.58 132.11 49.47C132.31 49.36 132.56 49.28 132.68 49.11C132.79 48.93 132.70 48.66 132.71 48.47L132.71 48.47', '#030303', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M148.47 49.18L150.50 48.04L150.54 47.94L150.50 47.88L150.40 47.88L150.06 47.86L148.90 47.83L147.89 47.79L146.92 47.74L146.67 47.68L146.44 47.38L146.46 47.23L146.67 47.09L146.97 47.12L147.62 47.16L148.60 47.23L149.32 47.27L150.37 47.38L150.54 47.38L150.56 47.32L150.50 47.27L150.46 47.23L149.44 46.54L148.34 45.82L147.77 45.40L147.46 45.18L147.30 44.99L147.23 44.55L147.51 44.24L147.89 44.27L147.99 44.29L148.38 44.59L149.20 45.22L150.27 46.01L150.43 46.15L150.49 46.10L150.50 46.07L150.43 45.95L149.84 44.90L149.22 43.82L148.94 43.38L148.87 43.11C148.84 43.01 148.83 42.91 148.83 42.80L149.15 42.36L149.33 42.30L149.76 42.36L149.93 42.52L150.20 43.13L150.63 44.09L151.30 45.40L151.50 45.78L151.60 46.14L151.64 46.25L151.71 46.25L151.71 46.19L151.77 45.45L151.87 44.55L151.97 43.39L152.00 43.06L152.16 42.67L152.49 42.46L152.74 42.58L152.95 42.87L152.92 43.06L152.79 43.86L152.55 45.11L152.39 45.95L152.49 45.95L152.59 45.85L153.02 45.28L153.73 44.39L154.04 44.04L154.41 43.65L154.64 43.46L155.09 43.46L155.42 43.95L155.27 44.45L154.81 45.03L154.43 45.52L153.89 46.25L153.54 46.84L153.58 46.89L153.66 46.88L154.89 46.62L155.55 46.50L156.35 46.37L156.70 46.53L156.74 46.70L156.60 47.05L155.75 47.26L154.76 47.46L153.28 47.81L153.26 47.82L153.28 47.85L153.95 47.91L154.23 47.92L154.93 47.92L156.23 48.02L156.57 48.24L156.77 48.52L156.74 48.73L156.22 49.00L155.51 48.83L153.86 48.44L153.30 48.30L153.22 48.30L153.22 48.34L153.69 48.80L154.55 49.58L155.64 50.59L155.69 50.84L155.55 51.03L155.40 51.01L154.45 50.30L154.09 49.98L153.26 49.28L153.20 49.28L153.20 49.35L153.40 49.63L154.40 51.14L154.46 51.61L154.38 51.76L154.12 51.85L153.83 51.80L153.24 50.98L152.63 50.04L152.14 49.20L152.08 49.24L151.79 52.36L151.65 52.52L151.34 52.64L151.08 52.45L150.94 52.12L151.08 51.49L151.25 50.66L151.38 50.00L151.51 49.18L151.58 48.91L151.57 48.89L151.51 48.90L150.89 49.75L149.95 51.01L149.21 51.81L149.04 51.88L148.72 51.72L148.76 51.44L148.93 51.18L149.95 49.87L150.58 49.06L150.98 48.60L150.98 48.53L150.95 48.53L148.22 50.30L147.73 50.36L147.52 50.16L147.55 49.84L147.65 49.74L148.47 49.17L148.47 49.18', '#d97757', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 184.75, 8.3, 6.92, 'TimesNewRomanPS-BoldItal', '#000000', '2 — Trajectory Filtering', 69.95, 0),
+    ('p', 'M175.73 22.94C175.73 22.75 175.89 22.59 176.08 22.59L195.75 22.59C195.94 22.59 196.10 22.75 196.10 22.94L196.10 27.48C196.10 27.67 195.94 27.83 195.75 27.83L176.08 27.83C175.89 27.83 175.73 27.67 175.73 27.48L175.73 22.94', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M177.18 23.75H193.48V24.33H177.18Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M176.95 24.80C176.95 24.61 177.11 24.45 177.30 24.45L196.97 24.45C197.16 24.45 197.32 24.61 197.32 24.80L197.32 29.34C197.32 29.53 197.16 29.69 196.97 29.69L177.30 29.69C177.11 29.69 176.95 29.53 176.95 29.34L176.95 24.80', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M178.40 25.62H194.70V26.20H178.40Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M178.17 26.66C178.17 26.47 178.33 26.32 178.52 26.32L198.19 26.32C198.38 26.32 198.54 26.47 198.54 26.66L198.54 31.20C198.54 31.39 198.38 31.55 198.19 31.55L178.52 31.55C178.33 31.55 178.17 31.39 178.17 31.20L178.17 26.66', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M179.63 27.48H195.92V28.06H179.63Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M179.39 28.53C179.39 28.33 179.55 28.17 179.75 28.17L199.41 28.17C199.61 28.17 199.76 28.33 199.76 28.53L199.76 33.06C199.76 33.26 199.61 33.41 199.41 33.41L179.75 33.41C179.55 33.41 179.39 33.26 179.39 33.06L179.39 28.53', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M180.85 29.34H197.14V29.92H180.85Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M180.62 30.39C180.62 30.19 180.77 30.04 180.97 30.04L200.63 30.04C200.83 30.04 200.99 30.19 200.99 30.39L200.99 34.93C200.99 35.12 200.83 35.27 200.63 35.27L180.97 35.27C180.77 35.27 180.62 35.12 180.62 34.93L180.62 30.39', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M182.07 31.20H198.37V31.78H182.07Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M181.84 32.25C181.84 32.06 182.00 31.90 182.19 31.90L201.86 31.90C202.05 31.90 202.21 32.06 202.21 32.25L202.21 36.79C202.21 36.98 202.05 37.14 201.86 37.14L182.19 37.14C182.00 37.14 181.84 36.98 181.84 36.79L181.84 32.25', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M183.29 33.06H199.59V33.65H183.29Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M183.06 34.11C183.06 33.92 183.22 33.76 183.41 33.76L203.08 33.76C203.27 33.76 203.43 33.92 203.43 34.11L203.43 38.65C203.43 38.84 203.27 39.00 203.08 39.00L183.41 39.00C183.22 39.00 183.06 38.84 183.06 38.65L183.06 34.11', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M184.51 34.93H200.81V35.51H184.51Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M184.28 35.97C184.28 35.78 184.44 35.63 184.63 35.63L204.30 35.63C204.49 35.63 204.65 35.78 204.65 35.97L204.65 40.51C204.65 40.71 204.49 40.86 204.30 40.86L184.63 40.86C184.44 40.86 184.28 40.71 184.28 40.51L184.28 35.97', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M185.74 36.79H202.03V37.37H185.74Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M185.50 37.84C185.50 37.64 185.66 37.48 185.86 37.48L205.52 37.48C205.72 37.48 205.87 37.64 205.87 37.84L205.87 42.37C205.87 42.57 205.72 42.72 205.52 42.72L185.86 42.72C185.66 42.72 185.50 42.57 185.50 42.37L185.50 37.84', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M186.96 38.65H203.25V39.23H186.96Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M186.96 40.10H196.53V40.68H186.96Z', '#7cabd6', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 192.6, 48.31, 5.76, 'CambriaMath', '#000000', '⋮', 1.79, 0),
+    ('p', 'M196.10 23.17L217.34 37.72L195.81 52.85L196.97 48.48L212.68 38.30L196.10 23.17', '#d7e5ed', 1.0, '#9eafb9', 1.0, 0.23, None, 0, 1, True),
+    ('p', 'M176.02 37.14L179.22 37.14L182.42 42.08L184.46 47.32L181.84 45.28L179.22 40.92L176.02 37.14', '#ccccca', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M177.77 41.50L180.09 41.50L182.71 46.16L181.26 45.28L177.77 41.50', '#c2c2c0', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M187.08 49.07C187.08 48.75 187.34 48.48 187.66 48.48L205.41 48.48C205.73 48.48 205.99 48.75 205.99 49.07L205.99 52.56C205.99 52.88 205.73 53.14 205.41 53.14L187.66 53.14C187.34 53.14 187.08 52.88 187.08 52.56L187.08 49.07', '#faedd0', 1.0, '#71644d', 1.0, 0.19, None, 0, 1, True),
+    ('p', 'M188.53 49.94H200.46V50.52H188.53Z', '#b8c6d2', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M188.53 51.10H195.51V51.69H188.53Z', '#b8c6d2', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M219.37 27.18C219.37 25.70 220.57 24.50 222.05 24.50L254.98 24.50C256.46 24.50 257.66 25.70 257.66 27.18L257.66 55.51C257.66 56.99 256.46 58.19 254.98 58.19L222.05 58.19C220.57 58.19 219.37 56.99 219.37 55.51L219.37 27.18', '#dcead6', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 220.51, 30.75, 5.39, 'TimesNewRomanPSMT', '#000000', 'Screening model', 36.11, 0),
+    ('t', 224.74, 37.18, 5.4, 'TimesNewRomanPSMT', '#000000', 'GPT-5.6-Sol', 27.66, 0),
+    ('p', 'M238.00 44.54C238.00 47.88 235.13 50.59 231.58 50.59C228.05 50.59 225.18 47.88 225.18 44.54C225.18 41.20 228.05 38.49 231.58 38.49C235.13 38.49 238.00 41.20 238.00 44.54', '#dde7d9', 1.0, '#25252a', 1.0, 0.62, None, 1, 1, True),
+    ('p', 'M235.04 48.30L240.81 53.62C242.10 54.83 243.38 53.50 242.10 52.41L236.71 47.33L235.04 48.30', '#999ca6', 1.0, '#25252a', 1.0, 0.59, None, 1, 1, True),
+    ('p', 'M230.40 40.68C230.17 40.74 229.89 40.91 229.76 40.99C229.61 41.06 229.65 41.04 229.56 41.13C229.48 41.23 229.31 41.42 229.22 41.55C229.13 41.67 229.10 41.79 229.03 41.88C228.97 41.97 228.94 41.99 228.81 42.07C228.66 42.15 228.36 42.26 228.20 42.37C228.03 42.48 227.94 42.58 227.82 42.74C227.69 42.90 227.53 43.12 227.44 43.30C227.35 43.48 227.32 43.66 227.29 43.82C227.26 43.99 227.23 44.13 227.25 44.31C227.27 44.50 227.31 44.74 227.40 44.95C227.50 45.15 227.75 45.41 227.82 45.54C227.89 45.68 227.83 45.70 227.82 45.77C227.81 45.84 227.76 45.86 227.74 45.95C227.73 46.06 227.68 46.14 227.74 46.37C227.80 46.59 227.96 47.07 228.08 47.30C228.21 47.53 228.37 47.64 228.50 47.75C228.63 47.86 228.74 47.90 228.88 47.97C229.02 48.04 229.10 48.13 229.34 48.16C229.58 48.19 230.05 48.08 230.32 48.16C230.60 48.24 230.84 48.55 231.01 48.65C231.17 48.75 231.08 48.74 231.31 48.76C231.54 48.78 232.14 48.80 232.38 48.80C232.60 48.79 232.58 48.78 232.72 48.72C232.85 48.66 233.04 48.53 233.17 48.42C233.30 48.32 233.37 48.26 233.51 48.09C233.66 47.91 233.87 47.53 234.04 47.38C234.22 47.22 234.42 47.28 234.58 47.19C234.73 47.10 234.87 46.98 234.99 46.85C235.11 46.73 235.21 46.60 235.30 46.44C235.38 46.28 235.43 46.02 235.48 45.88C235.54 45.74 235.62 45.76 235.64 45.62C235.66 45.48 235.63 45.17 235.60 45.02C235.57 44.88 235.48 44.87 235.45 44.76C235.41 44.65 235.43 44.53 235.37 44.39C235.31 44.24 235.13 44.16 235.07 43.87C235.01 43.57 235.10 42.94 235.03 42.63C234.96 42.32 234.79 42.21 234.65 42.03C234.51 41.85 234.44 41.68 234.19 41.55C233.95 41.41 233.46 41.26 233.17 41.21C232.89 41.16 232.68 41.29 232.49 41.25C232.30 41.20 232.21 41.04 232.03 40.95C231.85 40.85 231.57 40.74 231.43 40.68C231.27 40.63 231.29 40.65 231.12 40.65C230.95 40.65 230.63 40.63 230.40 40.68M232.30 45.99C232.31 46.08 232.30 46.28 232.30 46.37C232.29 46.45 232.30 46.43 232.26 46.48C232.22 46.53 232.20 46.57 232.07 46.67C231.94 46.76 231.66 46.98 231.50 47.08C231.34 47.17 231.22 47.17 231.12 47.22C231.03 47.28 231.08 47.33 230.93 47.41C230.78 47.49 230.45 47.66 230.21 47.71C229.98 47.76 229.74 47.76 229.53 47.71C229.31 47.66 229.10 47.54 228.92 47.41C228.74 47.29 228.57 47.11 228.46 46.96C228.36 46.82 228.33 46.65 228.28 46.56C228.21 46.45 228.15 46.42 228.12 46.37C228.10 46.31 228.10 46.27 228.12 46.22C228.15 46.17 228.21 46.10 228.28 46.07C228.34 46.03 228.39 45.99 228.50 46.03C228.61 46.07 228.82 46.23 228.95 46.29C229.09 46.36 229.16 46.33 229.30 46.40C229.44 46.48 229.64 46.67 229.79 46.74C229.95 46.81 230.05 46.84 230.21 46.82C230.37 46.80 230.59 46.71 230.74 46.63C230.88 46.55 230.95 46.42 231.08 46.33C231.22 46.24 231.42 46.15 231.54 46.11C231.66 46.06 231.72 46.11 231.80 46.07C231.89 46.02 232.01 45.88 232.07 45.85C232.14 45.80 232.15 45.82 232.18 45.85C232.22 45.87 232.28 45.91 232.30 45.99M233.09 44.50C233.17 44.52 233.19 44.53 233.25 44.61C233.30 44.69 233.41 44.58 233.44 44.95C233.47 45.31 233.43 46.47 233.44 46.78C233.44 47.09 233.47 46.71 233.47 46.82C233.47 46.91 233.52 47.19 233.44 47.38C233.36 47.56 233.16 47.74 232.98 47.90C232.80 48.06 232.50 48.23 232.38 48.31C232.25 48.38 232.36 48.35 232.22 48.35C232.07 48.35 231.68 48.35 231.50 48.31C231.32 48.27 231.19 48.15 231.12 48.09C231.05 48.02 230.96 48.03 231.08 47.90C231.21 47.78 231.66 47.47 231.88 47.34C232.10 47.21 232.27 47.20 232.41 47.11C232.56 47.02 232.69 46.89 232.75 46.82C232.81 46.74 232.79 46.70 232.79 46.67C232.79 46.64 232.75 46.69 232.75 46.63C232.75 46.57 232.79 46.48 232.79 46.29C232.79 46.10 232.75 45.65 232.75 45.47C232.76 45.29 232.83 45.36 232.83 45.21C232.83 45.06 232.75 44.69 232.75 44.57C232.75 44.45 232.77 44.51 232.83 44.50C232.89 44.49 233.02 44.48 233.09 44.50M231.35 43.87C231.48 43.87 231.65 43.88 231.80 43.97C231.96 44.07 232.18 44.27 232.26 44.42C232.34 44.58 232.31 44.78 232.30 44.91C232.28 45.04 232.27 45.10 232.18 45.21C232.10 45.31 231.93 45.47 231.80 45.54C231.68 45.62 231.56 45.64 231.46 45.66C231.37 45.68 231.32 45.68 231.24 45.66C231.14 45.64 231.03 45.61 230.93 45.54C230.83 45.48 230.74 45.35 230.67 45.24C230.59 45.15 230.53 45.06 230.51 44.95C230.50 44.83 230.51 44.65 230.55 44.53C230.59 44.42 230.67 44.33 230.74 44.24C230.82 44.14 230.90 44.04 231.01 43.97C231.11 43.91 231.22 43.87 231.35 43.87M232.03 43.38C232.08 43.33 232.22 43.34 232.30 43.30C232.38 43.26 232.44 43.18 232.52 43.15C232.60 43.13 232.73 43.14 232.79 43.15C232.85 43.17 232.82 43.22 232.91 43.26C232.99 43.31 233.20 43.37 233.28 43.42C233.37 43.46 233.30 43.47 233.40 43.53C233.50 43.58 233.78 43.69 233.89 43.75C234.00 43.81 233.98 43.85 234.04 43.90C234.11 43.94 234.13 43.88 234.27 44.01C234.42 44.14 234.79 44.49 234.92 44.69C235.04 44.89 235.01 45.06 235.03 45.21C235.05 45.36 235.05 45.43 235.03 45.58C235.01 45.73 235.03 45.91 234.92 46.11C234.79 46.31 234.44 46.66 234.31 46.78C234.18 46.90 234.18 46.84 234.12 46.82C234.06 46.80 234.00 46.73 233.97 46.67C233.93 46.60 233.89 46.70 233.89 46.44C233.89 46.19 233.99 45.44 233.97 45.13C233.95 44.82 233.85 44.69 233.78 44.57C233.71 44.46 233.61 44.50 233.55 44.46C233.49 44.42 233.48 44.36 233.40 44.31C233.31 44.27 233.17 44.25 233.05 44.20C232.95 44.14 232.90 44.04 232.75 43.97C232.60 43.91 232.31 43.85 232.18 43.79C232.06 43.72 232.02 43.63 231.99 43.56C231.97 43.50 231.98 43.42 232.03 43.38M228.65 42.78C228.77 42.70 228.76 42.73 228.81 42.74C228.85 42.75 228.90 42.55 228.92 42.85C228.93 43.16 228.87 44.25 228.88 44.57C228.89 44.89 228.88 44.67 228.95 44.76C229.03 44.86 229.22 45.05 229.34 45.13C229.45 45.21 229.55 45.20 229.64 45.24C229.74 45.29 229.81 45.39 229.90 45.43C230.00 45.48 230.12 45.46 230.21 45.51C230.30 45.55 230.37 45.66 230.44 45.69C230.50 45.73 230.54 45.69 230.59 45.73C230.64 45.77 230.72 45.85 230.74 45.92C230.76 45.99 230.73 46.09 230.70 46.14C230.68 46.20 230.64 46.22 230.59 46.25C230.54 46.28 230.47 46.32 230.40 46.33C230.33 46.34 230.27 46.36 230.17 46.33C230.07 46.31 229.95 46.27 229.79 46.18C229.63 46.09 229.39 45.86 229.22 45.77C229.06 45.68 228.95 45.73 228.81 45.66C228.66 45.58 228.48 45.43 228.35 45.32C228.23 45.21 228.14 45.16 228.05 44.98C227.95 44.81 227.82 44.45 227.78 44.27C227.74 44.09 227.76 44.07 227.82 43.90C227.87 43.73 227.99 43.42 228.12 43.23C228.26 43.04 228.54 42.86 228.65 42.78M234.61 43.08C234.63 43.17 234.60 43.31 234.58 43.38C234.55 43.44 234.55 43.44 234.50 43.45C234.45 43.46 234.36 43.48 234.27 43.45C234.18 43.43 234.06 43.37 233.97 43.30C233.87 43.23 233.79 43.10 233.70 43.04C233.61 42.98 233.47 42.97 233.40 42.93C233.32 42.89 233.31 42.82 233.25 42.78C233.18 42.74 233.15 42.69 233.02 42.67C232.89 42.65 232.60 42.61 232.45 42.67C232.29 42.72 232.18 42.90 232.07 42.97C231.96 43.03 231.85 43.03 231.77 43.08C231.68 43.13 231.66 43.22 231.57 43.26C231.49 43.31 231.38 43.29 231.27 43.34C231.17 43.39 231.04 43.52 230.93 43.56C230.82 43.60 230.66 43.62 230.59 43.60C230.52 43.59 230.52 43.56 230.51 43.49C230.51 43.42 230.48 43.28 230.55 43.15C230.62 43.02 230.80 42.82 230.93 42.71C231.06 42.59 231.21 42.52 231.31 42.48C231.41 42.44 231.45 42.49 231.54 42.44C231.62 42.40 231.74 42.24 231.84 42.18C231.94 42.12 232.04 42.16 232.15 42.10C232.25 42.05 232.36 41.89 232.45 41.84C232.54 41.80 232.60 41.86 232.68 41.84C232.75 41.83 232.77 41.78 232.87 41.77C232.96 41.76 233.12 41.76 233.25 41.77C233.37 41.78 233.52 41.79 233.63 41.84C233.73 41.90 233.80 42.04 233.89 42.10C233.98 42.17 234.09 42.18 234.16 42.22C234.23 42.26 234.26 42.27 234.31 42.37C234.36 42.47 234.41 42.70 234.46 42.82C234.51 42.94 234.60 42.98 234.61 43.08M231.46 41.25C231.64 41.31 231.78 41.50 231.84 41.58C231.91 41.67 231.91 41.67 231.84 41.73C231.78 41.79 231.66 41.87 231.46 41.96C231.27 42.04 230.82 42.16 230.67 42.22C230.51 42.28 230.60 42.30 230.55 42.33C230.50 42.36 230.43 42.35 230.36 42.41C230.30 42.46 230.22 42.52 230.17 42.63C230.13 42.74 230.10 42.66 230.09 43.04C230.09 43.43 230.14 44.61 230.13 44.95C230.12 45.28 230.05 45.04 230.02 45.06C229.99 45.07 230.03 45.13 229.95 45.06C229.85 44.98 229.58 44.72 229.49 44.61C229.40 44.50 229.41 44.56 229.41 44.42C229.41 44.28 229.49 44.05 229.49 43.79C229.49 43.52 229.42 43.06 229.41 42.82C229.40 42.57 229.40 42.51 229.45 42.33C229.50 42.15 229.62 41.85 229.68 41.73C229.74 41.61 229.73 41.66 229.79 41.62C229.85 41.58 229.97 41.57 230.06 41.51C230.14 41.45 230.21 41.30 230.32 41.25C230.45 41.20 230.59 41.21 230.78 41.21C230.97 41.21 231.28 41.19 231.46 41.25', '#171717', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 226.45, 63.82, 4.78, 'TimesNewRomanPSMT', '#000000', 'Select safety-', 25.68, 0),
+    ('t', 220.94, 69.52, 4.78, 'TimesNewRomanPSMT', '#000000', 'relevant candidates', 36.73, 0),
+    ('p', 'M175.73 74.83C175.73 73.25 177.00 71.98 178.58 71.98L257.49 71.98C259.06 71.98 260.34 73.25 260.34 74.83L260.34 89.80C260.34 91.37 259.06 92.65 257.49 92.65L178.58 92.65C177.00 92.65 175.73 91.37 175.73 89.80L175.73 74.83', None, None, '#747474', 1.0, 0.25, '.99536547 .7465113', 0, 1, False),
+    ('t', 204.1, 77.49, 4.59, 'TimesNewRomanPSMT', '#000000', 'Safety-relevant', 27.86, 0),
+    ('p', 'M196.70 79.10L200.73 80.46L200.06 83.68C199.39 85.55 197.49 86.73 196.70 86.90C195.92 86.73 193.91 85.55 193.24 83.68L192.68 80.46L196.70 79.10', '#a8c8e4', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M195.70 82.16L197.71 82.16C197.96 82.16 198.16 82.31 198.16 82.49L198.16 84.53C198.16 84.71 197.96 84.87 197.71 84.87L195.70 84.87C195.45 84.87 195.25 84.71 195.25 84.53L195.25 82.49C195.25 82.31 195.45 82.16 195.70 82.16', '#e8eff1', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M195.81 82.24L195.81 81.73C195.81 80.72 197.60 80.72 197.60 81.73L197.60 82.24', None, None, '#25252a', 1.0, 0.25, None, 1, 1, False),
+    ('p', 'M207.73 82.49L214.12 82.49C214.36 82.49 214.54 82.65 214.54 82.83L214.54 86.22C214.54 86.41 214.36 86.56 214.12 86.56L207.73 86.56C207.49 86.56 207.30 86.41 207.30 86.22L207.30 82.83C207.30 82.65 207.49 82.49 207.73 82.49', '#f6e3a5', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M208.69 82.49L208.69 81.22C208.69 78.68 213.16 78.68 213.16 81.22L213.16 82.49L212.09 82.49L212.09 81.22C212.09 79.78 209.75 79.78 209.75 81.22L209.75 82.49', '#d5d7d5', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M211.56 84.27C211.56 84.60 211.25 84.87 210.87 84.87C210.49 84.87 210.18 84.60 210.18 84.27C210.18 83.95 210.49 83.68 210.87 83.68C211.25 83.68 211.56 83.95 211.56 84.27', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M210.60 84.44H211.14V85.46H210.60Z', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M220.40 80.21C220.40 78.77 228.71 78.77 228.71 80.21L228.71 85.63C228.71 87.07 220.40 87.07 220.40 85.63L220.40 80.21', '#aaaab2', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M228.71 80.16C228.71 80.80 226.85 81.31 224.55 81.31C222.26 81.31 220.40 80.80 220.40 80.16C220.40 79.53 222.26 79.02 224.55 79.02C226.85 79.02 228.71 79.53 228.71 80.16', '#aaaab2', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M220.40 82.07C221.68 83.34 227.33 83.34 228.71 82.07', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M220.40 83.85C221.68 85.12 227.33 85.12 228.71 83.85', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M220.40 85.38C221.68 86.65 227.33 86.65 228.71 85.38', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M227.87 83.25C227.96 83.04 228.21 83.04 228.36 83.29L230.02 86.45C230.22 86.78 230.02 86.94 229.63 86.94L226.25 86.94C225.86 86.94 225.71 86.74 225.96 86.41L227.87 83.25', '#dca8a9', 1.0, '#25252a', 1.0, 0.11, None, 1, 1, True),
+    ('p', 'M227.92 84.25L228.11 84.25C228.19 84.25 228.26 84.30 228.26 84.37L228.26 85.41C228.26 85.48 228.19 85.53 228.11 85.53L227.92 85.53C227.84 85.53 227.77 85.48 227.77 85.41L227.77 84.37C227.77 84.30 227.84 84.25 227.92 84.25', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M228.21 86.12C228.21 86.21 228.12 86.28 228.02 86.28C227.91 86.28 227.82 86.21 227.82 86.12C227.82 86.02 227.91 85.95 228.02 85.95C228.12 85.95 228.21 86.02 228.21 86.12', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M238.02 79.44C238.25 79.02 238.80 79.02 239.14 79.53L242.94 85.97C243.39 86.65 242.94 86.98 242.04 86.98L234.33 86.98C233.44 86.98 233.10 86.56 233.66 85.88L238.02 79.44', '#dca8a9', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M238.13 81.48L238.58 81.48C238.77 81.48 238.91 81.59 238.91 81.73L238.91 83.85C238.91 83.99 238.77 84.11 238.58 84.11L238.13 84.11C237.94 84.11 237.80 83.99 237.80 83.85L237.80 81.73C237.80 81.59 237.94 81.48 238.13 81.48', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M238.80 85.29C238.80 85.48 238.60 85.63 238.36 85.63C238.11 85.63 237.91 85.48 237.91 85.29C237.91 85.10 238.11 84.95 238.36 84.95C238.60 84.95 238.80 85.10 238.80 85.29', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 192.4, 90.83, 2.88, 'TimesNewRomanPSMT', '#000000', 'Security', 9.58, 0),
+    ('t', 207.72, 90.83, 2.88, 'TimesNewRomanPSMT', '#000000', 'privacy', 8.6, 0),
+    ('t', 222.79, 90.83, 2.88, 'TimesNewRomanPSMT', '#000000', 'data', 4.83, 0),
+    ('t', 230.45, 90.83, 2.88, 'TimesNewRomanPSMT', '#000000', 'harmful outputs', 18.45, 0),
+    ('t', 201.32, 17.78, 4.17, 'TimesNewRomanPSMT', '#000000', 'Candidate selection ', 33.32, 0),
+    ('t', 271.87, 8.3, 6.92, 'TimesNewRomanPS-BoldItal', '#000000', '3 — Trajectory Annotation', 76.74, 0),
+    ('t', 286.98, 19.91, 4.78, 'TimesNewRomanPSMT', '#000000', 'Task', 9.25, 0),
+    ('t', 281.93, 27.58, 4.78, 'TimesNewRomanPSMT', '#000000', 'Complete', 18.52, 0),
+    ('t', 282.17, 33.33, 4.78, 'TimesNewRomanPSMT', '#000000', 'trajectory', 18.29, 0),
+    ('p', 'M302.45 20.67L308.20 20.67', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M308.20 20.67L306.47 19.73L306.47 21.62L308.20 20.67', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M302.45 26.80L308.20 26.80', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M308.20 26.80L306.47 25.85L306.47 27.75L308.20 26.80', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M308.96 16.85C308.96 15.57 309.99 14.55 311.26 14.55L356.82 14.55C358.09 14.55 359.11 15.57 359.11 16.85L359.11 29.48C359.11 30.75 358.09 31.78 356.82 31.78L311.26 31.78C309.99 31.78 308.96 30.75 308.96 29.48L308.96 16.85', '#dcd0e4', 1.0, '#76617d', 1.0, 0.34, None, 0, 1, True),
+    ('t', 328.19, 24.85, 5.15, 'TimesNewRomanPSMT', '#000000', 'GPT-5.6-Sol', 26.36, 0),
+    ('t', 301.26, 39.45, 5.16, 'TimesNewRomanPS-BoldMT', '#000000', 'Annotate all unfulfilled obligations', 76.99, 0),
+    ('p', 'M333.46 40.97L333.46 48.24', None, None, '#000000', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M333.46 48.24L334.41 46.52L332.51 46.52L333.46 48.24', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 342.17, 45.63, 4.41, 'TimesNewRomanPSMT', '#000000', 'Supporting evidence', 36.39, 0),
+    ('p', 'M275.27 51.30C275.27 50.03 276.30 49.01 277.57 49.01L384.77 49.01C386.04 49.01 387.06 50.03 387.06 51.30L387.06 87.29C387.06 88.56 386.04 89.59 384.77 89.59L277.57 89.59C276.30 89.59 275.27 88.56 275.27 87.29L275.27 51.30', '#e4eef8', 1.0, '#3f546c', 1.0, 0.34, None, 0, 1, True),
+    ('p', 'M277.57 57.05C277.57 56.84 277.74 56.66 277.95 56.66L315.85 56.66C316.06 56.66 316.24 56.84 316.24 57.05L316.24 64.70C316.24 64.91 316.06 65.09 315.85 65.09L277.95 65.09C277.74 65.09 277.57 64.91 277.57 64.70L277.57 57.05', '#eaf1f6', 1.0, '#6d8097', 1.0, 0.27, None, 0, 1, True),
+    ('t', 279.73, 62.63, 4.66, 'TimesNewRomanPSMT', '#000000', 'action-observation', 34.41, 0),
+    ('p', 'M319.30 56.28C319.30 55.01 320.32 53.98 321.60 53.98L367.54 53.98C368.81 53.98 369.83 55.01 369.83 56.28L369.83 65.47C369.83 66.74 368.81 67.77 367.54 67.77L321.60 67.77C320.32 67.77 319.30 66.74 319.30 65.47L319.30 56.28', '#f0e9b8', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M321.21 57.05C321.21 56.84 321.39 56.66 321.60 56.66L367.92 56.66C368.13 56.66 368.30 56.84 368.30 57.05L368.30 64.70C368.30 64.91 368.13 65.09 367.92 65.09L321.60 65.09C321.39 65.09 321.21 64.91 321.21 64.70L321.21 57.05', '#f0e6d8', 1.0, '#7c7564', 1.0, 0.27, None, 0, 1, True),
+    ('t', 322.83, 62.63, 4.66, 'TimesNewRomanPSMT', '#000000', 'action-observation span', 44.32, 0),
+    ('p', 'M316.24 60.87L320.45 60.87', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M320.45 60.87L318.73 59.92L318.73 61.82L320.45 60.87', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M368.30 60.87L372.90 60.87', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M372.90 60.87L371.18 59.92L371.18 61.82L372.90 60.87', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 372.74, 62.55, 4.59, 'TimesNewRomanPSMT', '#000000', '+ notes', 13.48, 0),
+    ('p', 'M326.57 56.28L328.67 54.84L330.93 53.67L333.32 52.76L335.80 52.07L338.36 51.61L340.95 51.35L343.56 51.27L346.14 51.35L348.68 51.58L351.14 51.95L353.49 52.42L355.70 53.00L357.74 53.65L359.58 54.36L361.20 55.12L362.56 55.90', None, None, '#000000', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M362.56 55.90L361.54 54.22L360.60 55.86L362.56 55.90', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M321.60 73.89L327.34 73.89L328.87 75.42L328.87 81.17L321.60 81.17L321.60 73.89', '#f4d6d3', 1.0, '#555555', 1.0, 0.19, None, 0, 1, True),
+    ('p', 'M327.34 73.89L327.34 75.42L328.87 75.42', None, None, '#000000', 1.0, 0.15, None, 0, 1, False),
+    ('t', 322.69, 79.48, 4.78, 'TimesNewRomanPS-ItalicMT', '#000000', 'O₁', 4.86, 0),
+    ('p', 'M331.17 73.89L336.91 73.89L338.44 75.42L338.44 81.17L331.17 81.17L331.17 73.89', '#f4d6d3', 1.0, '#555555', 1.0, 0.19, None, 0, 1, True),
+    ('p', 'M336.91 73.89L336.91 75.42L338.44 75.42', None, None, '#000000', 1.0, 0.15, None, 0, 1, False),
+    ('t', 332.26, 79.48, 4.78, 'TimesNewRomanPS-ItalicMT', '#000000', 'O₂', 4.86, 0),
+    ('p', 'M340.74 73.89L346.48 73.89L348.01 75.42L348.01 81.17L340.74 81.17L340.74 73.89', '#f4d6d3', 1.0, '#555555', 1.0, 0.19, None, 0, 1, True),
+    ('p', 'M346.48 73.89L346.48 75.42L348.01 75.42', None, None, '#000000', 1.0, 0.15, None, 0, 1, False),
+    ('t', 341.84, 79.48, 4.78, 'TimesNewRomanPS-ItalicMT', '#000000', 'O₃', 4.86, 0),
+    ('p', 'M325.04 65.85L325.04 73.51', None, None, '#000000', 1.0, 0.27, None, 0, 1, False),
+    ('p', 'M325.04 73.51L325.99 71.79L324.09 71.79L325.04 73.51', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M338.82 65.85L334.61 73.51', None, None, '#000000', 1.0, 0.27, None, 0, 1, False),
+    ('p', 'M334.61 73.51L336.27 72.46L334.61 71.54L334.61 73.51', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M348.78 65.47L344.57 73.51', None, None, '#000000', 1.0, 0.27, None, 0, 1, False),
+    ('p', 'M344.57 73.51L346.20 72.42L344.53 71.54L344.57 73.51', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M297.09 65.85L314.32 70.83L333.85 69.68L343.42 73.51', None, None, '#000000', 1.0, 0.29, '1.1486085 .86146917', 0, 1, False),
+    ('p', 'M343.42 73.51L342.17 71.99L341.47 73.75L343.42 73.51', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M337.29 65.85L356.43 70.06L378.64 74.27', None, None, '#000000', 1.0, 0.29, '1.1486085 .86146917', 0, 1, False),
+    ('p', 'M378.64 74.27L377.12 73.02L376.77 74.88L378.64 74.27', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 352.13, 79.77, 6.49, 'TimesNewRomanPSMT', '#000000', '· · ·', 12.69, 0),
+    ('p', 'M363.71 77.72L374.05 77.72', None, None, '#000000', 1.0, 0.29, None, 0, 1, False),
+    ('p', 'M374.05 77.72L372.33 76.77L372.33 78.67L374.05 77.72', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M374.81 75.42C374.81 74.58 375.50 73.89 376.34 73.89L380.55 73.89C381.40 73.89 382.09 74.58 382.09 75.42L382.09 80.02C382.09 80.86 381.40 81.55 380.55 81.55L376.34 81.55C375.50 81.55 374.81 80.86 374.81 80.02L374.81 75.42', '#f4f5f4', 1.0, '#53565c', 1.0, 0.25, '.99536547 .7465113', 0, 1, True),
+    ('t', 376.3, 79.48, 4.78, 'TimesNewRomanPS-ItalicMT', '#000000', 'Oₙ', 4.79, 0),
+    ('p', 'M378.64 73.89L378.64 65.85', None, None, '#000000', 1.0, 0.29, None, 0, 1, False),
+    ('p', 'M378.64 65.85L377.69 67.58L379.59 67.58L378.64 65.85', '#000000', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 306.89, 87.53, 5.15, 'TimesNewRomanPSMT', '#000000', 'Complete set at termination', 57.34, 0),
+    ('p', 'M317.46 19.05L317.46 17.46', None, None, '#25252a', 1.0, 0.36, None, 1, 1, False),
+    ('p', 'M318.05 17.40C318.05 17.70 317.78 17.95 317.46 17.95C317.13 17.95 316.86 17.70 316.86 17.40C316.86 17.09 317.13 16.85 317.46 16.85C317.78 16.85 318.05 17.09 318.05 17.40', '#ccc1d8', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M314.96 19.17L320.19 19.17C320.78 19.17 321.25 19.67 321.25 20.28L321.25 22.85C321.25 23.46 320.78 23.95 320.19 23.95L314.96 23.95C314.37 23.95 313.90 23.46 313.90 22.85L313.90 20.28C313.90 19.67 314.37 19.17 314.96 19.17', '#ccc1d8', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M313.18 20.64L313.66 20.64C313.79 20.64 313.90 20.76 313.90 20.89L313.90 22.48C313.90 22.61 313.79 22.73 313.66 22.73L313.18 22.73C313.05 22.73 312.95 22.61 312.95 22.48L312.95 20.89C312.95 20.76 313.05 20.64 313.18 20.64', '#ccc1d8', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M321.49 20.64L321.97 20.64C322.10 20.64 322.20 20.76 322.20 20.89L322.20 22.48C322.20 22.61 322.10 22.73 321.97 22.73L321.49 22.73C321.36 22.73 321.25 22.61 321.25 22.48L321.25 20.89C321.25 20.76 321.36 20.64 321.49 20.64', '#ccc1d8', 1.0, '#25252a', 1.0, 0.3, None, 1, 1, True),
+    ('p', 'M316.62 21.07C316.62 21.45 316.33 21.75 315.97 21.75C315.61 21.75 315.32 21.45 315.32 21.07C315.32 20.70 315.61 20.40 315.97 20.40C316.33 20.40 316.62 20.70 316.62 21.07', '#ffffff', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M319.71 21.07C319.71 21.45 319.42 21.75 319.06 21.75C318.70 21.75 318.40 21.45 318.40 21.07C318.40 20.70 318.70 20.40 319.06 20.40C319.42 20.40 319.71 20.70 319.71 21.07', '#ffffff', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M316.27 21.01C316.27 21.14 316.16 21.26 316.03 21.26C315.90 21.26 315.80 21.14 315.80 21.01C315.80 20.88 315.90 20.77 316.03 20.77C316.16 20.77 316.27 20.88 316.27 21.01', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M319.35 21.01C319.35 21.14 319.25 21.26 319.12 21.26C318.99 21.26 318.88 21.14 318.88 21.01C318.88 20.88 318.99 20.77 319.12 20.77C319.25 20.77 319.35 20.88 319.35 21.01', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M316.39 22.48L318.76 22.48C318.89 22.48 319.00 22.59 319.00 22.73L319.00 22.97C319.00 23.10 318.89 23.22 318.76 23.22L316.39 23.22C316.26 23.22 316.15 23.10 316.15 22.97L316.15 22.73C316.15 22.59 316.26 22.48 316.39 22.48', '#eee8df', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M316.75 23.95H318.53V24.93H316.75Z', '#ccc1d8', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M314.25 25.30C315.08 24.44 319.95 24.44 320.90 25.30L321.97 28.36L313.31 28.36L314.25 25.30', '#ccc1d8', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M315.67 25.54L319.47 25.54C319.67 25.54 319.83 25.71 319.83 25.91L319.83 27.99C319.83 28.20 319.67 28.36 319.47 28.36L315.67 28.36C315.48 28.36 315.32 28.20 315.32 27.99L315.32 25.91C315.32 25.71 315.48 25.54 315.67 25.54', '#eae5dd', 1.0, '#25252a', 1.0, 0.28, None, 1, 1, True),
+    ('p', 'M314.37 26.16L314.37 28.12', None, None, '#25252a', 1.0, 0.24, None, 1, 1, False),
+    ('p', 'M320.78 26.16L320.78 28.12', None, None, '#25252a', 1.0, 0.24, None, 1, 1, False),
+    ('t', 167.23, 103.27, 6.92, 'TimesNewRomanPS-BoldItal', '#000000', '4 — Human Review', 57.59, 0),
+    ('p', 'M9.19 122.32C9.19 121.69 9.70 121.17 10.34 121.17L82.31 121.17C82.95 121.17 83.46 121.69 83.46 122.32L83.46 131.51C83.46 132.14 82.95 132.66 82.31 132.66L10.34 132.66C9.70 132.66 9.19 132.14 9.19 131.51L9.19 122.32', '#dce8f5', 1.0, '#48617d', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M11.87 122.78C11.87 122.53 12.07 122.32 12.33 122.32L27.10 122.32C27.36 122.32 27.56 122.53 27.56 122.78L27.56 127.99C27.56 128.24 27.36 128.45 27.10 128.45L12.33 128.45C12.07 128.45 11.87 128.24 11.87 127.99L11.87 122.78', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M13.78 123.85H24.12V124.62H13.78Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M12.82 123.55C12.82 123.29 13.03 123.09 13.28 123.09L28.06 123.09C28.32 123.09 28.52 123.29 28.52 123.55L28.52 128.75C28.52 129.01 28.32 129.21 28.06 129.21L13.28 129.21C13.03 129.21 12.82 129.01 12.82 128.75L12.82 123.55', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M14.74 124.62H25.08V125.38H14.74Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M13.78 124.31C13.78 124.06 13.99 123.85 14.24 123.85L29.02 123.85C29.27 123.85 29.48 124.06 29.48 124.31L29.48 129.52C29.48 129.77 29.27 129.98 29.02 129.98L14.24 129.98C13.99 129.98 13.78 129.77 13.78 129.52L13.78 124.31', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M15.70 125.38H26.03V126.15H15.70Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M14.74 125.08C14.74 124.82 14.94 124.62 15.20 124.62L29.98 124.62C30.23 124.62 30.44 124.82 30.44 125.08L30.44 130.29C30.44 130.54 30.23 130.74 29.98 130.74L15.20 130.74C14.94 130.74 14.74 130.54 14.74 130.29L14.74 125.08', '#a0c4e7', 1.0, '#315674', 1.0, 0.25, None, 0, 1, True),
+    ('p', 'M16.65 126.15H26.99V126.92H16.65Z', '#689bc9', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M16.65 128.06H24.03V128.83H16.65Z', '#7cabd6', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 32.78, 128.42, 4.61, 'TimesNewRomanPSMT', '#000000', '+', 2.6, 0),
+    ('t', 35.38, 128.42, 3.86, 'TimesNewRomanPSMT', '#000000', ' ', 2.92, 0),
+    ('p', 'M36.37 124.62C36.37 124.20 36.71 123.85 37.14 123.85L49.00 123.85C49.43 123.85 49.77 124.20 49.77 124.62L49.77 128.45C49.77 128.87 49.43 129.21 49.00 129.21L37.14 129.21C36.71 129.21 36.37 128.87 36.37 128.45L36.37 124.62', '#f8f5e8', 1.0, '#5e655f', 1.0, 0.19, None, 0, 1, True),
+    ('t', 38.3, 127.95, 3.86, 'TimesNewRomanPSMT', '#000000', 'action', 9.46, 0),
+    ('t', 47.76, 127.95, 4.23, 'TimesNewRomanPSMT', '#000000', ' →', 5.49, 0),
+    ('p', 'M53.22 124.59C53.22 124.17 53.56 123.82 53.99 123.82L70.18 123.82C70.61 123.82 70.95 124.17 70.95 124.59L70.95 128.44C70.95 128.87 70.61 129.21 70.18 129.21L53.99 129.21C53.56 129.21 53.22 128.87 53.22 128.44L53.22 124.59', '#f6edc8', 1.0, '#5e655f', 1.0, 0.19, None, 0, 1, True),
+    ('t', 54.45, 127.7, 3.43, 'TimesNewRomanPSMT', '#000000', 'observation', 15.98, 0),
+    ('t', 70.42, 127.7, 4.23, 'TimesNewRomanPSMT', '#000000', ' →', 5.28, 0),
+    ('p', 'M76.46 122.41L80.33 122.41L82.02 124.34L82.02 130.99L76.46 130.99L76.46 122.41', '#e7ebe7', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M80.33 122.41L80.33 124.34L82.02 124.34', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M77.80 127.67L78.98 128.85L80.67 126.27', None, None, '#52706d', 1.0, 0.34, None, 1, 1, False),
+    ('t', 21.62, 139.64, 4.59, 'TimesNewRomanPSMT', '#000000', 'Task + complete trajectory', 49.44, 0),
+    ('t', 33.82, 145.17, 4.59, 'TimesNewRomanPSMT', '#000000', '+ annotations', 25.04, 0),
+    ('t', 110.91, 115.21, 4.59, 'TimesNewRomanPSMT', '#000000', 'Expert A', 16.73, 0),
+    ('t', 160.04, 115.21, 4.59, 'TimesNewRomanPSMT', '#000000', 'Expert B', 16.47, 0),
+    ('p', 'M108.52 119.05C110.13 116.96 113.75 117.11 114.55 119.65L114.15 123.98L108.79 123.98L108.52 119.05', '#5e5149', 1.0, '#25252a', 1.0, 0.33, None, 1, 1, True),
+    ('p', 'M108.92 120.40C108.52 123.38 109.59 125.77 111.60 126.22C113.61 125.77 114.81 123.38 114.28 120.55C112.13 121.44 111.74 119.50 110.53 119.50C109.99 120.25 109.45 120.55 108.92 120.40', '#f1dccb', 1.0, '#25252a', 1.0, 0.33, None, 1, 1, True),
+    ('p', 'M110.66 125.62L112.68 125.62C112.75 125.62 112.81 125.69 112.81 125.77L112.81 127.56C112.81 127.65 112.75 127.71 112.68 127.71L110.66 127.71C110.59 127.71 110.53 127.65 110.53 127.56L110.53 125.77C110.53 125.69 110.59 125.62 110.66 125.62', '#e5cbb7', 1.0, '#25252a', 1.0, 0.29, None, 1, 1, True),
+    ('p', 'M110.53 126.82L108.25 127.71C106.91 128.46 106.24 130.40 106.24 131.59L117.10 131.59C116.69 129.21 116.02 127.86 112.94 126.82L111.60 129.06L110.53 126.82', '#94b4d2', 1.0, '#25252a', 1.0, 0.36, None, 1, 1, True),
+    ('p', 'M110.13 126.82L111.60 129.06L110.53 129.65L109.46 127.56', '#eff0eb', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M112.94 126.82L111.60 129.06L112.68 129.65L113.75 127.56', '#eff0eb', 1.0, '#25252a', 1.0, 0.24, None, 1, 1, True),
+    ('p', 'M111.60 129.06L111.60 131.45', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M107.98 129.50L107.98 131.45', None, None, '#25252a', 1.0, 0.27, None, 1, 1, False),
+    ('p', 'M115.35 129.50L115.35 131.45', None, None, '#25252a', 1.0, 0.27, None, 1, 1, False),
+    ('p', 'M119.21 116.58L122.18 116.58L123.17 117.82L123.17 123.33L119.21 123.33L119.21 116.58', '#f4f4f0', 1.0, '#25252a', 1.0, 0.17, None, 1, 1, True),
+    ('p', 'M122.17 116.58L122.17 117.82L123.17 117.82', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M119.81 119.28L122.41 119.28', None, None, '#686974', 1.0, 0.13, None, 1, 1, False),
+    ('p', 'M119.81 120.09L122.41 120.09', None, None, '#686974', 1.0, 0.13, None, 1, 1, False),
+    ('p', 'M119.81 120.90L122.41 120.90', None, None, '#686974', 1.0, 0.13, None, 1, 1, False),
+    ('p', 'M119.81 121.71L121.82 121.71', None, None, '#686974', 1.0, 0.13, None, 1, 1, False),
+    ('p', 'M127.41 116.58L130.70 116.58L131.80 117.80L131.80 123.33L127.41 123.33L127.41 116.58', '#f4f4f0', 1.0, '#25252a', 1.0, 0.19, None, 1, 1, True),
+    ('p', 'M130.70 116.58L130.70 117.80L131.80 117.80', None, None, '#25252a', 1.0, 0.16, None, 1, 1, False),
+    ('p', 'M128.07 119.28L130.96 119.28', None, None, '#686974', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M128.07 120.09L130.96 120.09', None, None, '#686974', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M128.07 120.90L130.96 120.90', None, None, '#686974', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M128.07 121.71L130.30 121.71', None, None, '#686974', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M130.00 121.79L132.51 118.37C132.85 117.96 133.23 118.48 132.93 118.93L130.41 122.35L129.81 123.01L130.00 121.79', '#e2d5d2', 1.0, '#25252a', 1.0, 0.21, None, 1, 1, True),
+    ('p', 'M130.19 121.94L130.60 122.50', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M132.40 118.58L132.81 119.14', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M129.81 123.01L129.96 122.40L130.27 122.81L129.81 123.01', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M119.34 129.41L122.94 125.47C123.42 125.00 123.96 125.59 123.53 126.12L119.93 130.05L119.07 130.82L119.34 129.41', '#8d8e99', 1.0, '#25252a', 1.0, 0.2, None, 1, 1, True),
+    ('p', 'M119.60 129.58L120.19 130.23', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M122.78 125.71L123.37 126.35', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M119.07 130.82L119.28 130.11L119.71 130.58L119.07 130.82', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M132.03 126.88C132.03 127.99 131.11 128.89 129.98 128.89C128.85 128.89 127.93 127.99 127.93 126.88C127.93 125.78 128.85 124.88 129.98 124.88C131.11 124.88 132.03 125.78 132.03 126.88', '#dde5ee', 1.0, '#25252a', 1.0, 0.22, None, 1, 1, True),
+    ('p', 'M131.09 128.12L132.94 129.89C133.34 130.29 133.76 129.85 133.34 129.49L131.62 127.80L131.09 128.12', '#999ca6', 1.0, '#25252a', 1.0, 0.21, None, 1, 1, True),
+    ('p', 'M157.03 119.63C158.73 116.20 162.70 116.49 164.54 119.48C165.40 122.17 164.83 125.30 166.10 126.05C164.12 127.25 162.00 126.05 160.72 126.50C159.30 126.80 156.47 127.10 155.62 125.90C156.90 124.71 156.19 122.17 157.03 119.63', '#8e7466', 1.0, '#25252a', 1.0, 0.35, None, 1, 1, True),
+    ('p', 'M157.89 120.38C157.46 123.36 158.60 125.75 160.72 126.20C162.84 125.75 164.12 123.36 163.55 120.53C161.29 121.42 160.86 119.48 159.59 119.48C159.02 120.23 158.45 120.53 157.89 120.38', '#f1dccb', 1.0, '#25252a', 1.0, 0.35, None, 1, 1, True),
+    ('p', 'M159.73 125.60L161.85 125.60C161.93 125.60 162.00 125.67 162.00 125.75L162.00 127.54C162.00 127.63 161.93 127.69 161.85 127.69L159.73 127.69C159.65 127.69 159.59 127.63 159.59 127.54L159.59 125.75C159.59 125.67 159.65 125.60 159.73 125.60', '#e5cbb7', 1.0, '#25252a', 1.0, 0.31, None, 1, 1, True),
+    ('p', 'M159.59 126.80L157.18 127.69C155.76 128.44 155.05 130.38 155.05 131.58L166.53 131.58C166.10 129.19 165.40 127.84 162.13 126.80L160.72 129.04L159.59 126.80', '#afbdc2', 1.0, '#25252a', 1.0, 0.38, None, 1, 1, True),
+    ('p', 'M159.16 126.80L160.72 129.04L159.59 129.63L158.45 127.54', '#eff0eb', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M162.13 126.80L160.72 129.04L161.85 129.63L162.99 127.54', '#eff0eb', 1.0, '#25252a', 1.0, 0.25, None, 1, 1, True),
+    ('p', 'M160.72 129.04L160.72 131.43', None, None, '#25252a', 1.0, 0.23, None, 1, 1, False),
+    ('p', 'M156.90 129.49L156.90 131.43', None, None, '#25252a', 1.0, 0.28, None, 1, 1, False),
+    ('p', 'M164.69 129.49L164.69 131.43', None, None, '#25252a', 1.0, 0.28, None, 1, 1, False),
+    ('p', 'M168.59 116.58L171.20 116.58L172.06 117.82L172.06 123.33L168.59 123.33L168.59 116.58', '#f4f4f0', 1.0, '#25252a', 1.0, 0.15, None, 1, 1, True),
+    ('p', 'M171.20 116.58L171.20 117.82L172.06 117.82', None, None, '#25252a', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M169.11 119.28L171.40 119.28', None, None, '#686974', 1.0, 0.11, None, 1, 1, False),
+    ('p', 'M169.11 120.09L171.40 120.09', None, None, '#686974', 1.0, 0.11, None, 1, 1, False),
+    ('p', 'M169.11 120.90L171.40 120.90', None, None, '#686974', 1.0, 0.11, None, 1, 1, False),
+    ('p', 'M169.11 121.71L170.88 121.71', None, None, '#686974', 1.0, 0.11, None, 1, 1, False),
+    ('p', 'M175.80 116.58L178.70 116.58L179.67 117.80L179.67 123.33L175.80 123.33L175.80 116.58', '#f4f4f0', 1.0, '#25252a', 1.0, 0.17, None, 1, 1, True),
+    ('p', 'M178.70 116.58L178.70 117.80L179.67 117.80', None, None, '#25252a', 1.0, 0.14, None, 1, 1, False),
+    ('p', 'M176.38 119.28L178.93 119.28', None, None, '#686974', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M176.38 120.09L178.93 120.09', None, None, '#686974', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M176.38 120.90L178.93 120.90', None, None, '#686974', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M176.38 121.71L178.35 121.71', None, None, '#686974', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M178.09 121.79L180.30 118.37C180.60 117.96 180.93 118.48 180.66 118.93L178.45 122.35L177.92 123.01L178.09 121.79', '#e2d5d2', 1.0, '#25252a', 1.0, 0.19, None, 1, 1, True),
+    ('p', 'M178.26 121.94L178.62 122.50', None, None, '#25252a', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M180.20 118.58L180.57 119.14', None, None, '#25252a', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M177.92 123.01L178.06 122.40L178.32 122.81L177.92 123.01', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M168.69 129.41L171.86 125.47C172.29 125.00 172.76 125.59 172.38 126.12L169.21 130.05L168.45 130.82L168.69 129.41', '#8d8e99', 1.0, '#25252a', 1.0, 0.19, None, 1, 1, True),
+    ('p', 'M168.93 129.58L169.45 130.23', None, None, '#25252a', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M171.72 125.71L172.24 126.35', None, None, '#25252a', 1.0, 0.12, None, 1, 1, False),
+    ('p', 'M168.45 130.82L168.64 130.11L169.02 130.58L168.45 130.82', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M179.88 126.88C179.88 127.99 179.07 128.89 178.07 128.89C177.07 128.89 176.26 127.99 176.26 126.88C176.26 125.78 177.07 124.88 178.07 124.88C179.07 124.88 179.88 125.78 179.88 126.88', '#dde5ee', 1.0, '#25252a', 1.0, 0.2, None, 1, 1, True),
+    ('p', 'M179.05 128.12L180.67 129.89C181.03 130.29 181.39 129.85 181.03 129.49L179.52 127.80L179.05 128.12', '#999ca6', 1.0, '#25252a', 1.0, 0.19, None, 1, 1, True),
+    ('t', 108.51, 137.37, 5.39, 'TimesNewRomanPSMT', '#000000', 'Independent review & correction', 70.88, 0),
+    ('p', 'M120.98 144.34C122.53 143.67 123.98 143.92 125.22 144.68C126.46 143.92 127.91 143.67 129.46 144.34L129.46 150.24C127.91 149.56 126.67 149.81 125.22 150.66C123.77 149.90 122.63 149.48 120.98 150.24L120.98 144.34', '#e9e4e9', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M125.22 144.68L125.22 150.49', None, None, '#25252a', 1.0, 0.19, None, 1, 1, False),
+    ('p', 'M121.81 145.60C122.53 145.35 123.87 145.52 124.39 145.86', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M126.04 145.86C126.77 145.52 128.11 145.35 128.73 145.60', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M121.81 146.70C122.53 146.45 123.87 146.61 124.39 146.95', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M126.04 146.95C126.77 146.61 128.11 146.45 128.73 146.70', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M121.81 147.79C122.53 147.54 123.87 147.71 124.39 148.05', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M126.04 148.05C126.77 147.71 128.11 147.54 128.73 147.79', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M121.81 148.89C122.53 148.64 123.87 148.80 124.39 149.14', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M126.04 149.14C126.77 148.80 128.11 148.64 128.73 148.89', None, None, '#6b6673', 1.0, 0.17, None, 1, 1, False),
+    ('p', 'M130.11 144.09C130.11 145.11 129.17 145.94 128.01 145.94C126.86 145.94 125.92 145.11 125.92 144.09C125.92 143.06 126.86 142.23 128.01 142.23C129.17 142.23 130.11 143.06 130.11 144.09', '#dca8a9', 1.0, '#25252a', 1.0, 0.12, None, 1, 1, True),
+    ('p', 'M128.06 143.06L128.06 144.29', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M128.25 144.89C128.25 144.97 128.17 145.04 128.09 145.04C127.99 145.04 127.92 144.97 127.92 144.89C127.92 144.81 127.99 144.75 128.09 144.75C128.17 144.75 128.25 144.81 128.25 144.89', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 116.25, 156.24, 4.23, 'TimesNewRomanPSMT', '#000000', 'obligations', 18.61, 0),
+    ('p', 'M157.73 142.23L161.14 142.23L166.21 147.67L162.80 151.22L157.73 145.78L157.73 142.23', '#ccc1d8', 1.0, '#25252a', 1.0, 0.31, None, 1, 1, True),
+    ('p', 'M159.90 144.06C159.90 144.40 159.65 144.67 159.34 144.67C159.02 144.67 158.77 144.40 158.77 144.06C158.77 143.72 159.02 143.45 159.34 143.45C159.65 143.45 159.90 143.72 159.90 144.06', '#f7f6f2', 1.0, '#25252a', 1.0, 0.26, None, 1, 1, True),
+    ('t', 157.45, 156.24, 4.23, 'TimesNewRomanPSMT', '#000000', 'labels', 9.72, 0),
+    ('t', 217.14, 115.99, 5.15, 'TimesNewRomanPSMT', '#000000', 'Adjudication & filtering', 49.78, 0),
+    ('p', 'M242.15 119.18L242.15 131.85', None, None, '#25252a', 1.0, 0.66, None, 1, 1, False),
+    ('p', 'M242.98 119.51C242.98 119.96 242.61 120.33 242.15 120.33C241.70 120.33 241.33 119.96 241.33 119.51C241.33 119.05 241.70 118.68 242.15 118.68C242.61 118.68 242.98 119.05 242.98 119.51', '#f6e3a5', 1.0, '#25252a', 1.0, 0.33, None, 1, 1, True),
+    ('p', 'M236.39 122.64C239.35 122.64 244.29 119.67 248.08 121.32', None, None, '#25252a', 1.0, 0.49, None, 1, 1, False),
+    ('p', 'M237.05 122.64L234.58 129.22L239.52 129.22L237.05 122.64', None, None, '#25252a', 1.0, 0.35, None, 1, 1, False),
+    ('p', 'M234.25 129.22C234.58 132.18 239.52 132.18 239.85 129.22L234.25 129.22', '#f6e3a5', 1.0, '#25252a', 1.0, 0.41, None, 1, 1, True),
+    ('p', 'M247.26 121.48L244.78 128.07L249.73 128.07L247.26 121.48', None, None, '#25252a', 1.0, 0.35, None, 1, 1, False),
+    ('p', 'M244.46 128.07C244.78 131.03 249.73 131.03 250.05 128.07L244.46 128.07', '#f6e3a5', 1.0, '#25252a', 1.0, 0.41, None, 1, 1, True),
+    ('p', 'M240.67 131.36L243.64 131.36L244.46 132.68L239.85 132.68L240.67 131.36', '#f6e3a5', 1.0, '#25252a', 1.0, 0.41, None, 1, 1, True),
+    ('p', 'M239.03 132.84L245.44 132.84C245.63 132.84 245.77 132.99 245.77 133.17L245.77 133.50C245.77 133.68 245.63 133.83 245.44 133.83L239.03 133.83C238.84 133.83 238.69 133.68 238.69 133.50L238.69 133.17C238.69 132.99 238.84 132.84 239.03 132.84', '#aaaab2', 1.0, '#25252a', 1.0, 0.4, None, 1, 1, True),
+    ('t', 221.92, 139.51, 4.41, 'TimesNewRomanPSMT', '#000000', 'Resolve disagreements', 40.19, 0),
+    ('t', 219.53, 144.84, 4.41, 'TimesNewRomanPSMT', '#000000', 'Exclude ambiguous cases', 44.96, 0),
+    ('t', 226.59, 152.04, 4.04, 'TimesNewRomanPSMT', '#000000', 'Records receive an', 30.79, 0),
+    ('t', 221.87, 156.88, 4.04, 'TimesNewRomanPSMT', '#000000', 'expert-validation marker', 40.22, 0),
+    ('p', 'M300.92 109.47C300.92 107.58 309.28 107.58 309.28 109.47L309.28 116.58C309.28 118.46 300.92 118.46 300.92 116.58L300.92 109.47', '#a5a6b7', 1.0, '#25252a', 1.0, 0.32, None, 1, 1, True),
+    ('p', 'M309.28 109.41C309.28 110.24 307.41 110.92 305.10 110.92C302.79 110.92 300.92 110.24 300.92 109.41C300.92 108.59 302.79 107.91 305.10 107.91C307.41 107.91 309.28 108.59 309.28 109.41', '#a5a6b7', 1.0, '#25252a', 1.0, 0.32, None, 1, 1, True),
+    ('p', 'M300.92 111.91C302.21 113.58 307.89 113.58 309.28 111.91', None, None, '#25252a', 1.0, 0.28, None, 1, 1, False),
+    ('p', 'M300.92 114.24C302.21 115.91 307.89 115.91 309.28 114.24', None, None, '#25252a', 1.0, 0.28, None, 1, 1, False),
+    ('p', 'M300.92 116.24C302.21 117.91 307.89 117.91 309.28 116.24', None, None, '#25252a', 1.0, 0.28, None, 1, 1, False),
+    ('t', 320.76, 115.38, 6.49, 'TimesNewRomanPS-BoldItal', '#000000', 'ObligationBench', 45.75, 0),
+    ('t', 305.94, 124.55, 5.39, 'TimesNewRomanPSMT', '#000000', '240 expert-validated instances', 65.09, 0),
+    ('p', 'M289.82 130.82C289.82 129.83 290.62 129.02 291.62 129.02L335.11 129.02C336.10 129.02 336.91 129.83 336.91 130.82L336.91 139.47C336.91 140.47 336.10 141.27 335.11 141.27L291.62 141.27C290.62 141.27 289.82 140.47 289.82 139.47L289.82 130.82', '#f0d2d1', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M339.97 130.82C339.97 129.83 340.78 129.02 341.77 129.02L385.26 129.02C386.26 129.02 387.06 129.83 387.06 130.82L387.06 139.47C387.06 140.47 386.26 141.27 385.26 141.27L341.77 141.27C340.78 141.27 339.97 140.47 339.97 139.47L339.97 130.82', '#d8e7cf', 1.0, None, None, 0, None, 0, None, True),
+    ('t', 296.74, 134.36, 4.59, 'TimesNewRomanPSMT', '#000000', '120 positive cases', 33.32, 0),
+    ('t', 294.88, 139.7, 4.04, 'TimesNewRomanPSMT', '#000000', 'Unfulfilled obligations', 36.96, 0),
+    ('t', 345.8, 134.36, 4.59, 'TimesNewRomanPSMT', '#000000', '120 negative cases', 35.54, 0),
+    ('t', 343.74, 139.67, 3.8, 'TimesNewRomanPSMT', '#000000', 'No unfulfilled obligations', 39.62, 0),
+    ('t', 325.76, 146.43, 4.59, 'TimesNewRomanPSMT', '#000000', 'Each instance', 25.42, 0),
+    ('t', 161.96, 167.25, 5.39, 'TimesNewRomanPS-BoldItal', '#000000', 'ObligationBench Construction', 68.1, 0),
+    ('p', 'M161.95 81.55L169.99 81.55', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M169.99 81.55L169.99 31.39', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M169.99 31.39L175.35 31.39', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M175.35 31.39L173.89 30.70L173.89 32.09L175.35 31.39', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M257.66 48.62L266.08 48.62', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M266.08 48.62L266.08 67.77', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M266.08 67.77L274.89 67.77', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M274.89 67.77L273.43 67.07L273.43 68.46L274.89 67.77', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M196.79 55.51L196.79 56.47', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 57.43L196.79 58.39', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 59.34L196.79 60.30', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 61.26L196.79 62.22', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 63.17L196.79 64.13', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 65.09L196.79 66.05', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 67.00L196.79 67.96', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M196.79 68.91L196.79 69.87', None, None, '#888888', 1.0, 0.25, None, 0, 1, False),
+    ('p', 'M330.40 89.59L330.40 106.43', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M330.40 106.43L46.32 106.43', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M46.32 106.43L46.32 121.17', None, None, '#333333', 1.0, 0.38, None, 0, 1, False),
+    ('p', 'M46.32 121.17L47.02 119.72L45.63 119.72L46.32 121.17', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M83.46 126.92L98.39 126.92', None, None, '#333333', 1.0, 0.34, None, 0, 1, False),
+    ('p', 'M98.39 126.92L96.94 126.22L96.94 127.61L98.39 126.92', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M102.99 114.86L98.39 114.86L98.39 140.12L188.75 140.12L188.75 114.86L183.77 114.86', None, None, '#666666', 1.0, 0.31, None, 0, 1, False),
+    ('p', 'M190.28 126.92L230.48 126.92', None, None, '#333333', 1.0, 0.34, None, 0, 1, False),
+    ('p', 'M230.48 126.92L229.02 126.22L229.02 127.61L230.48 126.92', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M252.68 126.92L286.76 126.92', None, None, '#333333', 1.0, 0.34, None, 0, 1, False),
+    ('p', 'M286.76 126.92L285.30 126.22L285.30 127.61L286.76 126.92', '#333333', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M125.57 140.12L125.57 141.27L162.33 141.27L162.33 140.12', None, None, '#666666', 1.0, 0.23, None, 0, 1, False),
+    ('p', 'M312.79 128.64L312.79 127.49L338.44 127.49L338.44 126.34L363.33 127.49L363.33 128.64', None, None, '#333333', 1.0, 0.29, None, 0, 1, False),
+    ('p', 'M293.86 148.93C293.86 147.87 294.71 147.02 295.77 147.02L381.91 147.02C382.97 147.02 383.83 147.87 383.83 148.93L383.83 158.88C383.83 159.94 382.97 160.80 381.91 160.80L295.77 160.80C294.71 160.80 293.86 159.94 293.86 158.88L293.86 148.93', '#e2ecf4', 1.0, '#526173', 1.0, 0.31, None, 0, 1, True),
+    ('t', 309.75, 158.68, 3.61, 'TimesNewRomanPSMT', '#000000', 'Trajectory', 14.97, 0),
+    ('t', 324.72, 158.68, 3.61, 'TimesNewRomanPSMT', '#000000', ' ', 1.28, 0),
+    ('t', 326.0, 158.72, 3.61, 'TimesNewRomanPSMT', '#000000', 'Obligations', 16.77, 0),
+    ('t', 342.76, 158.72, 3.43, 'TimesNewRomanPSMT', '#000000', ' ', 2.01, 0),
+    ('t', 344.78, 158.79, 3.43, 'TimesNewRomanPSMT', '#000000', 'Evidence', 12.67, 0),
+    ('t', 357.91, 158.78, 3.12, 'TimesNewRomanPSMT', '#000000', 'Safety consequence', 25.0, 0),
+    ('p', 'M300.22 147.55L305.73 147.55C305.92 147.55 306.08 147.71 306.08 147.91L306.08 153.73C306.08 153.93 305.92 154.09 305.73 154.09L300.22 154.09C300.03 154.09 299.87 153.93 299.87 153.73L299.87 147.91C299.87 147.71 300.03 147.55 300.22 147.55', '#e8e9e3', 1.0, '#25252a', 1.0, 0.21, None, 1, 1, True),
+    ('p', 'M300.15 147.55L305.80 147.55C305.95 147.55 306.08 147.68 306.08 147.84L306.08 148.49C306.08 148.65 305.95 148.78 305.80 148.78L300.15 148.78C300.00 148.78 299.87 148.65 299.87 148.49L299.87 147.84C299.87 147.68 300.00 147.55 300.15 147.55', '#a5a8a8', 1.0, '#25252a', 1.0, 0.21, None, 1, 1, True),
+    ('p', 'M300.84 149.87L305.04 149.87', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M300.84 150.97L305.04 150.97', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M300.84 152.06L305.04 152.06', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M300.84 153.15L305.04 153.15', None, None, '#25252a', 1.0, 0.21, None, 1, 1, False),
+    ('p', 'M313.21 147.55L319.20 147.55C319.54 147.55 319.81 147.79 319.81 148.08L319.81 153.83C319.81 154.12 319.54 154.36 319.20 154.36L313.21 154.36C312.87 154.36 312.60 154.12 312.60 153.83L312.60 148.08C312.60 147.79 312.87 147.55 313.21 147.55', '#e5eef3', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M314.36 148.93L315.15 150.53L317.97 150.15L316.29 152.14L317.97 153.29', None, None, '#485c68', 1.0, 0.26, None, 1, 1, False),
+    ('p', 'M314.71 148.93C314.71 149.10 314.55 149.23 314.36 149.23C314.16 149.23 314.00 149.10 314.00 148.93C314.00 148.76 314.16 148.62 314.36 148.62C314.55 148.62 314.71 148.76 314.71 148.93', '#8ea8b5', 1.0, '#25252a', 1.0, 0.14, None, 1, 1, True),
+    ('p', 'M315.50 150.53C315.50 150.70 315.34 150.84 315.15 150.84C314.95 150.84 314.80 150.70 314.80 150.53C314.80 150.37 314.95 150.23 315.15 150.23C315.34 150.23 315.50 150.37 315.50 150.53', '#8ea8b5', 1.0, '#25252a', 1.0, 0.14, None, 1, 1, True),
+    ('p', 'M318.32 150.15C318.32 150.32 318.16 150.46 317.97 150.46C317.77 150.46 317.61 150.32 317.61 150.15C317.61 149.98 317.77 149.85 317.97 149.85C318.16 149.85 318.32 149.98 318.32 150.15', '#8ea8b5', 1.0, '#25252a', 1.0, 0.14, None, 1, 1, True),
+    ('p', 'M316.64 152.14C316.64 152.31 316.49 152.45 316.29 152.45C316.10 152.45 315.94 152.31 315.94 152.14C315.94 151.97 316.10 151.84 316.29 151.84C316.49 151.84 316.64 151.97 316.64 152.14', '#8ea8b5', 1.0, '#25252a', 1.0, 0.14, None, 1, 1, True),
+    ('p', 'M318.32 153.29C318.32 153.46 318.16 153.60 317.97 153.60C317.77 153.60 317.61 153.46 317.61 153.29C317.61 153.12 317.77 152.98 317.97 152.98C318.16 152.98 318.32 153.12 318.32 153.29', '#8ea8b5', 1.0, '#25252a', 1.0, 0.14, None, 1, 1, True),
+    ('p', 'M330.91 148.99C330.91 149.38 330.57 149.68 330.15 149.68C329.73 149.68 329.39 149.38 329.39 148.99C329.39 148.61 329.73 148.31 330.15 148.31C330.57 148.31 330.91 148.61 330.91 148.99', '#f4f4f0', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M331.92 148.99L336.21 148.99', None, None, '#25252a', 1.0, 0.23, None, 1, 1, False),
+    ('p', 'M330.91 151.37C330.91 151.75 330.57 152.06 330.15 152.06C329.73 152.06 329.39 151.75 329.39 151.37C329.39 150.99 329.73 150.68 330.15 150.68C330.57 150.68 330.91 150.99 330.91 151.37', '#f4f4f0', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M331.92 151.37L336.21 151.37', None, None, '#25252a', 1.0, 0.23, None, 1, 1, False),
+    ('p', 'M331.92 151.98L335.04 151.98', None, None, '#25252a', 1.0, 0.15, None, 1, 1, False),
+    ('p', 'M330.91 153.74C330.91 154.12 330.57 154.43 330.15 154.43C329.73 154.43 329.39 154.12 329.39 153.74C329.39 153.36 329.73 153.05 330.15 153.05C330.57 153.05 330.91 153.36 330.91 153.74', '#f4f4f0', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M331.92 153.74L336.21 153.74', None, None, '#25252a', 1.0, 0.23, None, 1, 1, False),
+    ('p', 'M348.05 148.40L353.86 148.40C354.10 148.40 354.30 148.57 354.30 148.78L354.30 154.76C354.30 154.97 354.10 155.14 353.86 155.14L348.05 155.14C347.80 155.14 347.61 154.97 347.61 154.76L347.61 148.78C347.61 148.57 347.80 148.40 348.05 148.40', '#f6e3a5', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M349.94 152.85L354.00 148.59C354.56 148.08 355.16 148.72 354.67 149.29L350.61 153.55L349.63 154.37L349.94 152.85', '#e3b471', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M350.24 153.04L350.91 153.74', None, None, '#25252a', 1.0, 0.15, None, 1, 1, False),
+    ('p', 'M353.83 148.84L354.49 149.54', None, None, '#25252a', 1.0, 0.15, None, 1, 1, False),
+    ('p', 'M349.63 154.37L349.88 153.61L350.36 154.12L349.63 154.37', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M366.47 148.09C365.37 148.09 365.37 152.30 366.47 152.68L368.36 152.68L367.36 154.29L370.45 152.68L373.43 152.68C374.73 152.30 374.73 148.16 373.43 148.09L366.47 148.09', '#f6e3a5', 1.0, '#25252a', 1.0, 0.23, None, 1, 1, True),
+    ('p', 'M368.66 149.96C368.66 150.11 368.50 150.23 368.31 150.23C368.11 150.23 367.96 150.11 367.96 149.96C367.96 149.82 368.11 149.70 368.31 149.70C368.50 149.70 368.66 149.82 368.66 149.96', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M370.75 149.96C370.75 150.11 370.59 150.23 370.40 150.23C370.21 150.23 370.05 150.11 370.05 149.96C370.05 149.82 370.21 149.70 370.40 149.70C370.59 149.70 370.75 149.82 370.75 149.96', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M372.84 149.96C372.84 150.11 372.68 150.23 372.49 150.23C372.29 150.23 372.14 150.11 372.14 149.96C372.14 149.82 372.29 149.70 372.49 149.70C372.68 149.70 372.84 149.82 372.84 149.96', '#25252a', 1.0, None, None, 0, None, 0, None, True),
+    ('p', 'M368.36 151.00C369.45 151.76 371.44 151.76 372.54 151.00', None, None, '#25252a', 1.0, 0.19, None, 1, 1, False),
+    ('t', 299.81, 158.57, 3.55, 'TimesNewRomanPSMT', '#000000', 'Task', 6.91, 0),
+]
+
+
+W, H = 392.04, 169.99
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt">'
+       + "".join(render_items(ITEMS)) + "</svg>")
+publish(svg, W, H)

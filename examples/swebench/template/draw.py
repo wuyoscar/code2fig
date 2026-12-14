@@ -1,290 +1,236 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pymupdf>=1.25,<2"]
 # ///
-"""Issue, generated patch and tests.
-
-SWE-bench · Fig. 1
+"""Jimenez et al., SWE-bench: Can Language Models Resolve Real-World GitHub Issues?, Figure 1.
 https://arxiv.org/abs/2310.06770
-A fictional repository and illustrative test outcomes replace the original text.
 
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
+Run uv run draw.py. Requires a Chromium browser (set FIG_CHROME if it is not found).
+Coordinates are PDF points of the paper page, relative to the figure's upper left
+(108.0, 536.97). Icons (GitHub mark, folders, files, pull request, checklist, check, cross,
+robot face) are vector path data measured from the paper's page. No paper, image or font
+file is read.
 """
 
-from math import cos, radians, sin
 from pathlib import Path
 
-import matplotlib as mpl
+root = Path(__file__).resolve().parent
+W, H = 396.0, 93.07
+SANS = "Inter,'Helvetica Neue',Arial,'Liberation Sans',sans-serif"
+MONO = "'Roboto Mono','SF Mono',Menlo,'DejaVu Sans Mono',monospace"
+INK, WHITE = "#000000", "#ffffff"
+DARK, ARROW = "#22272e", "#1c2128"
+BLUE, BLUE_BG = "#0c69da", "#e6f1ff"
+CARD, EDGE = "#f6f8fa", "#d7dee4"
+GREEN, RED, AMBER, GREY = "#3bae4c", "#f85149", "#d29923", "#d9d9d9"
 
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
+# icon outlines, each relative to its own upper left corner
+ICON = {
+    "ring": ('M3.96 0C5 0 6.01 0.42 6.75 1.16C7.49 1.9 7.91 2.91 7.91 3.96C7.91 5 7.49 6.01 6.75 6.75C6.01 7.49 5 7.91 3.96 7.91C2.91 7.91 1.9 7.49 1.16 6.75C0.42 6.01 0 5 0 3.96C0 2.91 0.42 1.9 1.16 1.16C1.9 0.42 2.91 0 3.96 0ZM0.74 3.96C0.74 4.81 1.08 5.62 1.68 6.23C2.29 6.83 3.1 7.17 3.96 7.17C4.81 7.17 5.62 6.83 6.23 6.23C6.83 5.62 7.17 4.81 7.17 3.96C7.17 3.1 6.83 2.29 6.23 1.68C5.62 1.08 4.81 0.74 3.96 0.74C3.1 0.74 2.29 1.08 1.68 1.68C1.08 2.29 0.74 3.1 0.74 3.96Z', False),
+    "dot": ('M0.74 1.48C0.94 1.48 1.13 1.41 1.27 1.27C1.41 1.13 1.48 0.94 1.48 0.74C1.48 0.54 1.41 0.36 1.27 0.22C1.13 0.08 0.94 0 0.74 0C0.54 0 0.36 0.08 0.22 0.22C0.08 0.36 0 0.54 0 0.74C0 0.94 0.08 1.13 0.22 1.27C0.36 1.41 0.54 1.48 0.74 1.48Z', False),
+    "octocat": ('M3.96 0C1.77 0 0 1.81 0 4.06C0 5.85 1.13 7.37 2.71 7.9C2.9 7.94 2.98 7.82 2.98 7.71C2.98 7.61 2.97 7.29 2.97 6.96C1.87 7.2 1.64 6.47 1.64 6.47C1.46 6 1.2 5.88 1.2 5.88C0.84 5.63 1.23 5.63 1.23 5.63C1.63 5.66 1.84 6.05 1.84 6.05C2.19 6.67 2.76 6.49 2.99 6.39C3.02 6.12 3.13 5.94 3.24 5.84C2.36 5.75 1.44 5.4 1.44 3.84C1.44 3.4 1.59 3.03 1.84 2.75C1.8 2.65 1.66 2.24 1.88 1.68C1.88 1.68 2.22 1.57 2.97 2.09C3.29 2.01 3.62 1.96 3.96 1.96C4.29 1.96 4.63 2.01 4.95 2.09C5.7 1.57 6.04 1.68 6.04 1.68C6.25 2.24 6.11 2.65 6.08 2.75C6.33 3.03 6.48 3.4 6.48 3.84C6.48 5.4 5.56 5.74 4.67 5.84C4.82 5.97 4.94 6.21 4.94 6.59C4.94 7.14 4.94 7.57 4.94 7.71C4.94 7.82 5.01 7.94 5.2 7.9C6.78 7.37 7.91 5.85 7.91 4.06C7.92 1.81 6.14 0 3.96 0Z', True),
+    "folder": ('M0.73 0C0.53 0 0.35 0.08 0.21 0.21C0.08 0.35 0 0.53 0 0.73L0 5.09C0 5.49 0.33 5.82 0.73 5.82L5.92 5.82C6.11 5.82 6.3 5.74 6.43 5.6C6.57 5.47 6.65 5.28 6.65 5.09L6.65 1.56C6.65 1.37 6.57 1.18 6.43 1.04C6.3 0.91 6.11 0.83 5.92 0.83L3.12 0.83C3.1 0.83 3.08 0.83 3.07 0.82C3.06 0.81 3.04 0.8 3.03 0.79L2.66 0.29C2.52 0.11 2.31 0 2.08 0L0.73 0Z', False),
+    "file": ('M0 0.64C0 0.29 0.29 0 0.64 0L3.03 0C3.2 0 3.36 0.07 3.48 0.19L4.54 1.25C4.66 1.37 4.73 1.53 4.73 1.7L4.73 5.18C4.73 5.35 4.66 5.51 4.54 5.63C4.42 5.75 4.26 5.82 4.09 5.82L0.64 5.82C0.47 5.82 0.31 5.75 0.19 5.63C0.07 5.51 0 5.35 0 5.18L0 0.64ZM0.64 0.55C0.61 0.55 0.59 0.55 0.57 0.57C0.55 0.59 0.55 0.61 0.55 0.64L0.55 5.18C0.55 5.23 0.59 5.27 0.64 5.27L4.09 5.27C4.11 5.27 4.14 5.26 4.15 5.24C4.17 5.23 4.18 5.2 4.18 5.18L4.18 2.18L3.18 2.18C3.01 2.18 2.85 2.11 2.73 1.99C2.61 1.88 2.54 1.71 2.54 1.55L2.54 0.55L0.64 0.55ZM3.09 0.57L3.09 1.55C3.09 1.6 3.13 1.64 3.18 1.64L4.16 1.64L4.15 1.63L3.09 0.57L3.09 0.57Z', False),
+    "pr": ('M0.03 1.17C0.03 0.99 0.08 0.81 0.17 0.66C0.27 0.5 0.4 0.37 0.56 0.29C0.73 0.21 0.91 0.17 1.09 0.18C1.27 0.19 1.45 0.26 1.6 0.36C1.74 0.47 1.86 0.61 1.93 0.78C2.01 0.94 2.03 1.13 2.01 1.31C1.98 1.49 1.91 1.66 1.79 1.8C1.68 1.94 1.52 2.05 1.35 2.11L1.35 4.43C1.57 4.51 1.76 4.67 1.88 4.87C2 5.07 2.04 5.31 2 5.54C1.96 5.77 1.84 5.98 1.66 6.13C1.48 6.29 1.26 6.37 1.02 6.37C0.79 6.37 0.56 6.29 0.38 6.13C0.2 5.98 0.08 5.77 0.04 5.54C0 5.31 0.04 5.07 0.16 4.87C0.28 4.67 0.47 4.51 0.69 4.43L0.69 2.11C0.5 2.04 0.33 1.91 0.21 1.75C0.09 1.58 0.03 1.38 0.03 1.17ZM2.54 1.09L3.6 0.03C3.61 0.02 3.63 0.01 3.65 0C3.67 0 3.7 0 3.72 0.01C3.74 0.02 3.75 0.03 3.77 0.05C3.78 0.07 3.78 0.09 3.78 0.11L3.78 0.84L4.23 0.84C4.52 0.84 4.8 0.96 5.01 1.16C5.22 1.37 5.33 1.65 5.33 1.95L5.33 4.43C5.55 4.51 5.74 4.67 5.86 4.87C5.98 5.07 6.02 5.31 5.98 5.54C5.94 5.77 5.82 5.98 5.64 6.13C5.46 6.29 5.24 6.37 5 6.37C4.77 6.37 4.54 6.29 4.36 6.13C4.18 5.98 4.06 5.77 4.02 5.54C3.98 5.31 4.02 5.07 4.14 4.87C4.26 4.67 4.45 4.51 4.67 4.43L4.67 1.95C4.67 1.83 4.62 1.72 4.54 1.63C4.46 1.55 4.34 1.5 4.23 1.5L3.78 1.5L3.78 2.23C3.78 2.25 3.78 2.28 3.77 2.29C3.75 2.31 3.74 2.33 3.72 2.33C3.7 2.34 3.67 2.34 3.65 2.34C3.63 2.34 3.61 2.33 3.6 2.31L2.54 1.25C2.53 1.24 2.52 1.23 2.51 1.21C2.51 1.2 2.5 1.19 2.5 1.17C2.5 1.16 2.51 1.14 2.51 1.13C2.52 1.12 2.53 1.1 2.54 1.09ZM1.02 0.84C0.93 0.84 0.85 0.88 0.79 0.94C0.72 1 0.69 1.08 0.69 1.17C0.69 1.26 0.72 1.34 0.79 1.41C0.85 1.47 0.93 1.5 1.02 1.5C1.11 1.5 1.19 1.47 1.26 1.41C1.32 1.34 1.35 1.26 1.35 1.17C1.35 1.08 1.32 1 1.26 0.94C1.19 0.88 1.11 0.84 1.02 0.84ZM1.02 5.04C0.93 5.04 0.85 5.08 0.79 5.14C0.72 5.2 0.69 5.29 0.69 5.37C0.69 5.46 0.72 5.55 0.79 5.61C0.85 5.67 0.93 5.7 1.02 5.7C1.11 5.7 1.19 5.67 1.26 5.61C1.32 5.55 1.35 5.46 1.35 5.37C1.35 5.29 1.32 5.2 1.26 5.14C1.19 5.08 1.11 5.04 1.02 5.04ZM4.67 5.37C4.67 5.46 4.7 5.55 4.77 5.61C4.83 5.67 4.91 5.7 5 5.7C5.09 5.7 5.17 5.67 5.23 5.61C5.3 5.55 5.33 5.46 5.33 5.37C5.33 5.29 5.3 5.2 5.23 5.14C5.17 5.08 5.09 5.04 5 5.04C4.91 5.04 4.83 5.08 4.77 5.14C4.7 5.2 4.67 5.29 4.67 5.37Z', False),
+    "checklist": ('M0.76 0.89L0.76 6.74C0.76 6.81 0.82 6.87 0.89 6.87L2.5 6.87C2.61 6.87 2.7 6.91 2.77 6.98C2.85 7.05 2.89 7.15 2.89 7.25C2.89 7.35 2.85 7.45 2.77 7.52C2.7 7.59 2.61 7.63 2.5 7.63L0.89 7.63C0.65 7.63 0.43 7.54 0.26 7.37C0.09 7.21 0 6.98 0 6.74L0 0.89C0 0.4 0.4 0 0.89 0L5.22 0C5.71 0 6.11 0.4 6.11 0.89L6.11 4.83C6.11 4.93 6.07 5.03 6 5.1C5.92 5.17 5.83 5.21 5.73 5.21C5.62 5.21 5.53 5.17 5.46 5.1C5.38 5.03 5.34 4.93 5.34 4.83L5.34 0.89C5.34 0.86 5.33 0.82 5.31 0.8C5.28 0.78 5.25 0.76 5.22 0.76L0.89 0.76C0.86 0.76 0.82 0.78 0.8 0.8C0.78 0.82 0.76 0.86 0.76 0.89ZM7.52 5.74L5.2 8.01C5.13 8.08 5.03 8.12 4.93 8.12C4.83 8.12 4.73 8.08 4.66 8L3.67 7.01C3.61 6.94 3.57 6.84 3.57 6.75C3.57 6.65 3.61 6.55 3.68 6.48C3.75 6.41 3.85 6.37 3.95 6.37C4.05 6.37 4.14 6.41 4.21 6.47L4.94 7.2L6.99 5.2C7.06 5.13 7.16 5.09 7.26 5.09C7.36 5.09 7.46 5.13 7.53 5.2C7.6 5.28 7.64 5.37 7.63 5.48C7.63 5.58 7.59 5.67 7.52 5.74ZM1.91 2.04L4.2 2.04C4.3 2.04 4.4 2.08 4.47 2.15C4.54 2.22 4.58 2.32 4.58 2.42C4.58 2.52 4.54 2.62 4.47 2.69C4.4 2.76 4.3 2.8 4.2 2.8L1.91 2.8C1.81 2.8 1.71 2.76 1.64 2.69C1.57 2.62 1.53 2.52 1.53 2.42C1.53 2.32 1.57 2.22 1.64 2.15C1.71 2.08 1.81 2.04 1.91 2.04ZM1.53 3.94C1.53 3.84 1.57 3.75 1.64 3.67C1.71 3.6 1.81 3.56 1.91 3.56L2.93 3.56C3.03 3.56 3.12 3.6 3.2 3.67C3.27 3.75 3.31 3.84 3.31 3.94C3.31 4.05 3.27 4.14 3.2 4.21C3.12 4.29 3.03 4.33 2.93 4.33L1.91 4.33C1.81 4.33 1.71 4.29 1.64 4.21C1.57 4.14 1.53 4.05 1.53 3.94Z', False),
+    "check": ('M5.63 0.1C5.7 0.17 5.74 0.26 5.74 0.36C5.74 0.45 5.7 0.55 5.63 0.61L2.16 4.08C2.09 4.15 2 4.19 1.91 4.19C1.81 4.19 1.72 4.15 1.65 4.08L0.1 2.53C0.03 2.46 0 2.37 0 2.28C0 2.18 0.04 2.09 0.11 2.03C0.17 1.96 0.26 1.93 0.35 1.92C0.45 1.92 0.54 1.96 0.61 2.02L1.91 3.32L5.12 0.1C5.19 0.04 5.28 0 5.38 0C5.47 0 5.56 0.04 5.63 0.1Z', False),
+    "cross": ('M0.1 0.12C0.17 0.05 0.26 0.01 0.35 0.01C0.44 0.01 0.53 0.05 0.59 0.12L2.08 1.61L3.58 0.12C3.62 0.07 3.67 0.04 3.73 0.02C3.79 0 3.86 0 3.92 0.02C3.98 0.03 4.03 0.06 4.08 0.11C4.12 0.15 4.15 0.21 4.17 0.27C4.18 0.33 4.18 0.39 4.16 0.45C4.15 0.51 4.11 0.56 4.07 0.61L2.58 2.1L4.07 3.59C4.11 3.63 4.15 3.69 4.16 3.75C4.18 3.81 4.18 3.87 4.17 3.93C4.15 3.99 4.12 4.05 4.08 4.09C4.03 4.14 3.98 4.17 3.92 4.18C3.86 4.2 3.79 4.2 3.73 4.18C3.67 4.16 3.62 4.13 3.58 4.08L2.08 2.59L0.59 4.08C0.53 4.14 0.44 4.18 0.35 4.18C0.26 4.17 0.17 4.14 0.11 4.07C0.05 4.01 0.01 3.92 0.01 3.83C0.01 3.74 0.04 3.66 0.1 3.59L1.59 2.1L0.1 0.61C0.04 0.54 0 0.45 0 0.36C0 0.27 0.04 0.18 0.1 0.12Z', False),
+    "arrow": ('M6.1 3.33C6.26 3.17 6.26 2.91 6.1 2.75L3.51 0.16C3.35 0 3.1 0 2.94 0.16C2.78 0.32 2.78 0.58 2.94 0.73L5.24 3.04L2.94 5.34C2.78 5.5 2.78 5.76 2.94 5.92C3.1 6.08 3.35 6.08 3.51 5.92L6.1 3.33ZM0 3.45L5.82 3.45L5.82 2.63L0 2.63L0 3.45Z', False),
+    "down": ('M2.75 6.1C2.91 6.26 3.17 6.26 3.33 6.1L5.92 3.51C6.08 3.35 6.08 3.1 5.92 2.94C5.76 2.78 5.5 2.78 5.34 2.94L3.04 5.24L0.73 2.94C0.58 2.78 0.32 2.78 0.16 2.94C0 3.1 0 3.35 0.16 3.51L2.75 6.1ZM2.63 0L2.63 5.82L3.45 5.82L3.45 0L2.63 0Z', False),
+}
+# robot-face emoji: (fill, path in figure coordinates, even-odd), painted in this order
+ROBOT = [
+    ('#f4900c', 'M162.52 8.09C162.87 8.09 163.15 7.7 163.15 7.22C163.15 6.74 162.87 6.35 162.52 6.35C162.18 6.35 161.9 6.74 161.9 7.22C161.9 7.7 162.18 8.09 162.52 8.09ZM154.79 8.09C155.14 8.09 155.42 7.7 155.42 7.22C155.42 6.74 155.14 6.35 154.79 6.35C154.45 6.35 154.17 6.74 154.17 7.22C154.17 7.7 154.45 8.09 154.79 8.09Z', False),
+    ('#ffac33', 'M162.65 8.34C162.65 8.41 162.62 8.47 162.57 8.52C162.53 8.57 162.46 8.59 162.4 8.59L161.65 8.59C161.58 8.59 161.52 8.57 161.47 8.52C161.43 8.47 161.4 8.41 161.4 8.34L161.4 6.1C161.4 6.03 161.43 5.97 161.47 5.92C161.52 5.88 161.58 5.85 161.65 5.85L162.4 5.85C162.46 5.85 162.53 5.88 162.57 5.92C162.62 5.97 162.65 6.03 162.65 6.1L162.65 8.34ZM155.92 8.34C155.92 8.41 155.89 8.47 155.84 8.52C155.8 8.57 155.73 8.59 155.67 8.59L154.92 8.59C154.85 8.59 154.79 8.57 154.74 8.52C154.7 8.47 154.67 8.41 154.67 8.34L154.67 6.1C154.67 6.03 154.7 5.97 154.74 5.92C154.79 5.88 154.85 5.85 154.92 5.85L155.67 5.85C155.73 5.85 155.8 5.88 155.84 5.92C155.89 5.97 155.92 6.03 155.92 6.1L155.92 8.34Z', False),
+    ('#ffcc4d', 'M161.15 4.85C161.15 5.54 160.03 5.85 158.66 5.85C157.28 5.85 156.17 5.54 156.17 4.85C156.17 4.17 157.28 3.61 158.66 3.61C160.03 3.61 161.15 4.17 161.15 4.85Z', False),
+    ('#f4900c', 'M160.4 4.63C160.4 5.03 159.62 5.35 158.66 5.35C157.69 5.35 156.91 5.03 156.91 4.63C156.91 4.22 157.69 3.9 158.66 3.9C159.62 3.9 160.4 4.22 160.4 4.63Z', False),
+    ('#226699', 'M161.65 4.98C161.65 5.32 161.37 5.35 161.03 5.35L156.29 5.35C155.95 5.35 155.67 5.32 155.67 4.98C155.67 4.63 155.95 4.36 156.29 4.36L161.03 4.36C161.19 4.36 161.35 4.42 161.47 4.54C161.58 4.65 161.65 4.81 161.65 4.98Z', False),
+    ('#55acee', 'M161.65 5.1L155.67 5.1C155.53 5.1 155.41 5.16 155.31 5.25C155.22 5.34 155.17 5.47 155.17 5.6L155.17 12.08L162.15 12.08L162.15 5.6C162.15 5.47 162.1 5.34 162 5.25C161.91 5.16 161.78 5.1 161.65 5.1Z', False),
+    ('#3b88c3', 'M162.9 11.83L162.9 11.58C162.9 11.45 162.84 11.33 162.75 11.23C162.66 11.14 162.53 11.09 162.4 11.09L159.67 11.09L158.83 11.92C158.81 11.95 158.78 11.97 158.75 11.98C158.72 11.99 158.69 12 158.66 12C158.63 12 158.59 11.99 158.56 11.98C158.53 11.97 158.5 11.95 158.48 11.92L157.64 11.09L154.92 11.09C154.79 11.09 154.66 11.14 154.57 11.23C154.47 11.33 154.42 11.45 154.42 11.58L154.42 11.83C154.42 12.11 154.39 12.33 154.67 12.33L162.65 12.33C162.92 12.33 162.9 12.11 162.9 11.83Z', False),
+    ('#ffffff', 'M160.28 8.34C160.9 8.34 161.4 7.84 161.4 7.22C161.4 6.6 160.9 6.1 160.28 6.1C159.66 6.1 159.16 6.6 159.16 7.22C159.16 7.84 159.66 8.34 160.28 8.34Z', False),
+    ('#dd2e44', 'M160.28 7.9C160.65 7.9 160.96 7.6 160.96 7.22C160.96 6.85 160.65 6.54 160.28 6.54C159.9 6.54 159.6 6.85 159.6 7.22C159.6 7.6 159.9 7.9 160.28 7.9Z', False),
+    ('#ffffff', 'M157.04 8.34C157.66 8.34 158.16 7.84 158.16 7.22C158.16 6.6 157.66 6.1 157.04 6.1C156.42 6.1 155.92 6.6 155.92 7.22C155.92 7.84 156.42 8.34 157.04 8.34Z', False),
+    ('#f5f8fa', 'M161.4 9.96C161.4 10.13 161.33 10.29 161.22 10.4C161.1 10.52 160.94 10.59 160.78 10.59L156.54 10.59C156.37 10.59 156.22 10.52 156.1 10.4C155.98 10.29 155.92 10.13 155.92 9.96C155.92 9.8 155.98 9.64 156.1 9.52C156.22 9.41 156.37 9.34 156.54 9.34L160.78 9.34C160.94 9.34 161.1 9.41 161.22 9.52C161.33 9.64 161.4 9.8 161.4 9.96Z', False),
+    ('#ccd6dd', 'M158.41 9.34L158.91 9.34L158.91 10.59L158.41 10.59L158.41 9.34ZM157.16 9.34L157.66 9.34L157.66 10.59L157.16 10.59L157.16 9.34ZM159.66 9.34L160.15 9.34L160.15 10.59L159.66 10.59L159.66 9.34ZM155.92 9.96C155.92 10.11 155.97 10.25 156.06 10.36C156.15 10.47 156.27 10.55 156.41 10.57L156.41 9.35C156.27 9.38 156.15 9.46 156.06 9.57C155.97 9.68 155.92 9.82 155.92 9.96ZM160.9 9.35L160.9 10.57C161.04 10.55 161.17 10.47 161.26 10.36C161.35 10.25 161.4 10.11 161.4 9.96C161.4 9.82 161.35 9.68 161.26 9.57C161.17 9.46 161.04 9.38 160.9 9.35Z', False),
+    ('#dd2e44', 'M157.04 7.9C157.41 7.9 157.72 7.6 157.72 7.22C157.72 6.85 157.41 6.54 157.04 6.54C156.66 6.54 156.36 6.85 156.36 7.22C156.36 7.6 156.66 7.9 157.04 7.9Z', False),
 
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#0871cd", "#278064", "#dfaa38", "#cc3735"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+]
 
-
-DEPTH = 0
-
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
-        )
-
-
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
-
-
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
+def publish(svg, W, H, root):
+    """Write figure.svg and print it to a one-page vector figure.pdf with headless Chrome."""
+    import os, re, shutil, subprocess, tempfile
+    from pathlib import Path
+    import pymupdf
+    (root / "figure.svg").write_text(svg, encoding="utf-8")
+    candidates = [
+        os.environ.get("FIG_CHROME"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "chromium", "chromium-browser", "google-chrome", "msedge",
+        os.path.expandvars(r"%PROGRAMFILES%\Google\Chrome\Application\chrome.exe"),
+    ]
+    browser = next((shutil.which(v) for v in candidates if v and shutil.which(v)), None)
+    if not browser:
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
+    width, height = W / 72, H / 72
+    css = (f"@page {{ size: {width}in {height}in; margin:0 }}"
+           "html,body { margin:0; overflow:hidden }"
+           f"svg {{ display:block; width:{width}in; height:{height}in }}")
+    clean = re.sub(r"<[?]xml.*?[?]>", "", svg)
+    with tempfile.TemporaryDirectory() as work:
+        temp = Path(work)
+        html = temp / "figure.html"
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style>{clean}', encoding="utf-8")
+        pdf = temp / "figure.pdf"
+        result = subprocess.run(
+            [browser, "--headless", "--disable-gpu", "--no-first-run",
+             "--disable-background-networking", "--no-pdf-header-footer",
+             f"--user-data-dir={temp / 'profile'}", f"--print-to-pdf={pdf}", html.as_uri()],
+            capture_output=True, timeout=90, check=False)
+        if not pdf.exists():
+            raise RuntimeError(result.stderr.decode(errors="replace")[-500:])
+        with pymupdf.open(pdf) as doc:
+            if len(doc) != 1 or not doc[0].get_text().strip():
+                raise ValueError("Expected one page with selectable labels")
+            doc.set_metadata({})
+            doc.del_xml_metadata()
+            (root / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+    print("Saved figure.svg and figure.pdf")
 
 
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
-            (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
-        )
-    )
+parts = []
+add = parts.append
 
 
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
-        x,
-        y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
-    )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.12), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
+def card(x0, y0, x1, y1, r, fill, edge, ring):
+    """Fill box (x0, y0, x1, y1) with an outline `ring` points wide drawn just outside it."""
+    h = ring / 2
+    add(f'<rect x="{x0 - h:.2f}" y="{y0 - h:.2f}" width="{x1 - x0 + ring:.2f}" height="{y1 - y0 + ring:.2f}" '
+        f'rx="{r + h:.2f}" fill="{fill}" stroke="{edge}" stroke-width="{ring}"/>')
 
 
-def panel(x, y, w, h, title, c=blue, sz=8, fill=white, head=17):
-    box(x, y, w, h, fill, light(c, 0.64), 5)
-    box(x + 0.4, y + 0.4, w - 0.8, head, light(c, 0.22), r=4)
-    box(x + 0.4, y + head - 3.5, w - 0.8, 4, light(c, 0.22), r=0)
-    text(x + w / 2, y + head / 2 + 0.5, title, sz, True, ink, w - 5)
+def icon(name, x, y, fill, op=None, stroke=None, fop=None):
+    d, eo = ICON[name]
+    rule = ' fill-rule="evenodd"' if eo else ""
+    extra = f' stroke="{fill}" stroke-width="{stroke}" stroke-linejoin="round"' if stroke else ""
+    o = f' opacity="{op}"' if op else ""
+    o += f' fill-opacity="{fop}"' if fop else ""
+    add(f'<path transform="translate({x} {y})" d="{d}" fill="{fill}"{rule}{extra}{o}/>')
 
 
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
+def text(x, y, w, s, size, fill=INK, weight=400, family=SANS, italic=False, opacity=None):
+    st = ' font-style="italic"' if italic else ""
+    st += f' fill-opacity="{opacity}"' if opacity else ""
+    add(f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}"{st} '
+        f'fill="{fill}" textLength="{w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{esc(s)}</text>')
 
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
 
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
+# ---- three cards -------------------------------------------------------------------------
+card(0, 0, 111.68, 93.07, 5.82, DARK, DARK, 0.58)  # issue + codebase
+card(125.87, 0, 253.83, 17.45, 5.82, BLUE_BG, BLUE, 1.16)  # language model
+card(125.87, 31.18, 253.83, 93.07, 2.32, CARD, EDGE, 0.58)  # generated PR
+card(268.02, 0, 395.99, 93.07, 5.82, CARD, EDGE, 0.58)  # unit tests
+
+# ---- issue and codebase ------------------------------------------------------------------
+icon("ring", 6.28, 6.86, WHITE)
+icon("dot", 9.5, 10.08, WHITE)
+text(17.33, 13.5, 19.93, "Issue", 7.91, WHITE, 600)
+for y, w, s in ((23.38, 94.83, "data leak in GBDT due to warm"), (31.88, 86.93, "start (This is about the non-"),
+                (40.37, 89.45, "histogram-based version of...")):
+    text(10.47, y, w, s, 6.51, WHITE, 400, italic=True)
+icon("octocat", 6.28, 48.86, WHITE)
+text(17.33, 55.49, 39.12, "Codebase", 7.91, WHITE, 600)
+icon("folder", 10.47, 61.66, WHITE)
+text(20.01, 66.19, 22.07, "sklearn/", 5.58, WHITE, 600)
+icon("folder", 10.47, 70.96, WHITE)
+text(20.01, 75.62, 28.38, "examples/", 5.58, WHITE, 600)
+icon("file", 11.52, 80.27, WHITE)
+text(20.01, 85.62, 31.5, "README.rst", 5.58, WHITE, 600)
+for y, ty, w, s in ((61.42, 66.77, 21.25, "reqs.txt"), (71.08, 76.43, 25.26, "setup.cfg"), (80.39, 85.74, 23.67, "setup.py")):
+    icon("file", 59.68, y, WHITE)
+    text(68.17, ty, w, s, 5.58, WHITE, 600)
+
+# ---- arrows between the cards ------------------------------------------------------------
+icon("arrow", 115.86, 6.04, ARROW)
+icon("arrow", 258.02, 56.64, ARROW)
+icon("down", 186.81, 21.41, BLUE)
+
+# ---- language model ----------------------------------------------------------------------
+for fill, d, eo in ROBOT:
+    rule = ' fill-rule="evenodd"' if eo else ""
+    add(f'<path d="{d}" fill="{fill}"{rule}/>')
+text(166.94, 10.94, 58.55, "Language Model", 7.91, BLUE, 700)
+
+# ---- generated PR ------------------------------------------------------------------------
+icon("pr", 131.04, 37.38, INK)
+text(139.01, 43.39, 40.64, "Generated", 7.91, BLUE, 600)
+text(182.05, 43.39, 9.39, "PR", 7.91, INK, 600)
+text(203.23, 46.65, 9.45, "+20", 5.23, GREEN, 700, MONO)
+text(213.95, 46.65, 9.45, "-12", 5.23, RED, 700, MONO)
+for x, c in ((225.68, GREEN), (230.33, GREEN), (234.99, RED), (239.64, RED), (244.29, GREY)):
+    add(f'<rect x="{x}" y="42.81" width="4.07" height="4.07" fill="{c}"/>')
+card(130.41, 48.51, 249.41, 88.88, 1.74, WHITE, EDGE, 0.58)
+icon("folder", 137.5, 51.54, INK)
+text(147.04, 56.54, 23.45, "sklearn", 5.58, INK, 400, MONO)
+icon("file", 147.74, 61.42, INK)
+text(156.35, 66.08, 67.01, "gradient_boosting.py", 5.58, INK, 400, MONO)
+icon("file", 147.74, 70.61, INK)
+text(156.35, 75.62, 30.15, "helper.py", 5.58, INK, 400, MONO)
+icon("folder", 137.97, 80.15, INK)
+text(147.51, 85.15, 16.75, "utils", 5.58, INK, 400, MONO)
+# diff markers: square outline with a plus, a dot or a minus
+for y, c, kind in ((60.38, GREEN, "plus"), (69.57, AMBER, "dot"), (79.22, RED, "minus")):
+    add(f'<rect x="{234.99 + 0.48:.2f}" y="{y + 0.48:.2f}" width="6.83" height="6.83" rx="0.9" '
+        f'fill="none" stroke="{c}" stroke-width="0.96"/>')
+    cx, cy = 238.885, y + 3.895
+    if kind == "plus":
+        add(f'<path d="M{cx - 1.9} {cy}H{cx + 1.9}M{cx} {cy - 1.9}V{cy + 1.9}" stroke="{c}" stroke-width="0.8" '
+            'stroke-linecap="round" fill="none"/>')
+    elif kind == "dot":
+        add(f'<circle cx="{cx}" cy="{cy}" r="0.88" fill="{c}"/>')
     else:
-        raise ValueError(kind)
+        add(f'<rect x="237.2" y="{y + 3.49:.2f}" width="3.39" height="0.82" fill="{c}"/>')
 
-
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    plt.close(fig)
-
-
-# Figure layout
-canvas(154, 563)
-dark = "#21262e"
-box(5, 6, 159, 142, dark, r=8)
-dot(21, 21, 5.5, "none", white, 1.2)
-dot(21, 21, 1.8, white)
-text(34, 21, "Issue", 10, True, white, align="left")
-text(
-    17,
-    53,
-    "A warm restart reuses stale\nstate after the input changes.\nAdd a regression test.",
-    8.4,
-    False,
-    white,
-    align="left",
-)
-text(16, 89, "Codebase", 9.5, True, white, align="left")
-for i, s in enumerate(["src/", "tests/", "README.md", "model.py", "setup.py", "utils.py"]):
-    x = 16 + 73 * (i // 3)
-    y = 106 + i % 3 * 15
-    if i < 2:
-        box(x, y - 4, 10, 7, white, r=0.8)
-        box(x, y - 5, 5, 3, white, r=0.5)
+# ---- unit tests --------------------------------------------------------------------------
+icon("checklist", 274.35, 8.26, INK)
+text(283.61, 14.66, 37.73, "Unit Tests", 7.91, INK, 600)
+X0, X1 = 273.84, 390.17
+ROW_BOX = [(74.80, 86.43), (64.33, 75.96), (53.86, 65.49), (43.39, 55.03), (32.92, 44.56), (21.29, 34.09)]
+HW = 0.29  # half of the 0.58 cell outline, which sits outside the white fill
+for k, (ya, yb) in enumerate(ROW_BOX):
+    xa, xb, ya_, yb_ = X0 - HW, X1 + HW, ya - HW, yb + HW
+    if k == 0:  # last row: rounded lower corners
+        r = 5.82 + HW
+        d = f"M{xa} {ya_}H{xb}V{yb_ - r}A{r} {r} 0 0 1 {xb - r} {yb_}H{xa + r}A{r} {r} 0 0 1 {xa} {yb_ - r}Z"
+    elif k == 5:  # header row: rounded upper corners
+        r = 5.82 + HW
+        d = f"M{xa} {yb_}V{ya_ + r}A{r} {r} 0 0 1 {xa + r} {ya_}H{xb - r}A{r} {r} 0 0 1 {xb} {ya_ + r}V{yb_}Z"
     else:
-        icon(x + 4, y, "file", grey, 4.4)
-    text(x + 15, y, s, 7.4, c=white, align="left", font=mono)
-arrow(169, 21, 189, 21, ink, 2)
-tag(193, 6, 174, 27, "Language model", blue, 10.8)
-icon(216, 19, "robot", blue, 9)
-arrow(280, 34, 280, 51, blue, 2)
-panel(188, 52, 188, 96, "Generated patch", blue, 9.4, "#f3f6f9", 22)
-for k in range(5):
-    box(327 + 8 * k, 60, 6, 6, green if k < 3 else red, r=0)
-for i, (s, c) in enumerate(
-    [("src/", grey), ("model.py", green), ("utils.py", gold), ("tests/test_fit.py", green)]
-):
-    x = 202 + (13 if i in (1, 2) else 0)
-    y = 87 + i * 16
-    icon(x, y, "file", c, 5)
-    text(x + 11, y, s, 8, True, align="left", font=mono)
-    if i:
-        tag(351, y - 5, 13, 11, ["", "+", "−", "+"][i], c, 8.1, True, True, 1)
-arrow(378, 102, 394, 102, ink, 2)
-panel(397, 6, 161, 142, "Unit tests", grey, 10, white, 25)
-for j, (x, s) in enumerate([(420, "Before"), (457, "After"), (515, "Test")]):
-    text(x, 43, s, 7.5, True)
-for j, s in enumerate(["join", "refit", "stack", "transform", "distance"]):
-    y = 60 + j * 18
-    line([(402, y - 9), (553, y - 9)], light(grey, 0.42), 0.65)
-    icon(420, y, "no" if j < 3 else "yes", red if j < 3 else green, 6)
-    icon(457, y, "yes", green, 6)
-    text(484, y, s, 7.6, True, align="left", font=mono)
-for x in (439, 476):
-    line([(x, 34), (x, 142)], light(grey, 0.45), 0.6)
-export()
+        d = f"M{xa} {ya_}H{xb}V{yb_}H{xa}Z"
+    add(f'<path d="{d}" fill="{WHITE}" stroke="{EDGE}" stroke-width="0.58"/>')
+for x in (300.31, 326.83):
+    add(f'<path d="M{x} 21.29V85.97" stroke="{EDGE}" stroke-width="0.58"/>')
+for x, w, s in ((278.73, 18.51, "Pre PR"), (302.81, 21.7, "Post PR"), (332.01, 15.45, "Tests")):
+    text(x, 29.55, w, s, 6.05, INK, 500, opacity=0.7 if s == "Pre PR" else None)
+TESTS = ((40.95, 45.52, "join_struct_col", "x"), (51.19, 54.35, "vstack_struct_col", "x"),
+         (61.66, 55.07, "dstack_struct_col", "x"), (72.13, 52.26, "matrix_transform", "ok"),
+         (82.60, 42.86, "euclidean_diff", "ok"))
+for base, w, s, pre in TESTS:
+    text(332.01, base, w, s, 6.05, INK, 500)
+    top = base - 4.19  # glyph box top of a 4.19 pt mark whose lower edge sits on the baseline
+    add('<g opacity="0.5">')
+    if pre == "x":
+        icon("cross", 285.94, round(base - 4.19, 2), RED, stroke=0.93, fop=0.45)
+    else:
+        icon("check", 285.12, round(base - 4.19, 2), GREEN, stroke=0.93, fop=0.45)
+    add("</g>")
+    icon("check", 310.83, round(base - 4.19, 2), GREEN, stroke=0.4)
+
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}pt" height="{H}pt">'
+       '<rect width="100%" height="100%" fill="#ffffff"/>' + "".join(parts) + "</svg>")
+
+publish(svg, W, H, root)

@@ -8,45 +8,17 @@
 </tr>
 </table>
 
-## Portable PDF
+## Code redraw
 
-[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/gmai)
-
-Unzip, open the `gmai/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
-
-```sh
-uv run draw.py
-```
-
-Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
-
-<details>
-<summary>Layers, typography and assets</summary>
-
-1 drawing group · 48 paths · 21 image placements
-
-- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold
-- Measured sizes in PDF points · 6.28, 6.3, 6.53, 6.55, 6.59
-- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
-- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
-
-</details>
-
-## Editable drawing source
-
-Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
+An independent redraw measured from the paper PDF: coordinates, text, colours and line widths are data in the script, text stays live and shapes stay vector. Keep [media/](media/) beside the script.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gmai/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
-## Run
-
 ```sh
 uv run draw.py
 ```
 
-Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
-
-The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Chrome or Chromium to print the PDF (set `FIG_CHROME` if it is not found). The script writes `figure.svg` and `figure.pdf` beside itself.
 
 ## Source and citation
 
@@ -68,6 +40,8 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 ## Differences from the original
 
-The anatomy illustration and 20 image details come from the paper. The callouts use shortened annotations and different spacing.
+- The paper embeds this figure as one bitmap, so boxes, text lines and highlights are measured from pixels.
+- Panels, frames, titles, all question lines and highlights are redrawn; the 16 thumbnails and the body illustration are cropped from the paper.
+- Calibri falls back to Carlito or Helvetica Neue, with widths pinned.
 
 [All figures](../../README.md#gallery)

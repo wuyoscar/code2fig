@@ -28,15 +28,15 @@ The [gallery](../README.md#gallery) labels source-dependent previews as **Layer 
 
 | Template | Detail to inspect | Remaining difference |
 |---|---|---|
-| [OSWorld](../examples/osworld/) | JavaScript, layered SVG desktops, dashed pointer paths | Illustrated screens and shortened text |
+| [OSWorld](../examples/osworld/) | Measured SVG redraw, dashed pointer paths | Screenshots and icons cropped from the paper; substitute fonts |
 | [Flow-GRPO](../examples/flow-grpo/template/tikz.pdf) | Native TeX indices, return arc, vector flame and ice | TeX substitutes for the original font |
 | [AgentOccam](../examples/agentoccam/) | Dual observation paths and action chips | Redrawn robot, browsers and shortened text |
 | [Website atlas](../examples/site-atlas/) | Nested sectors and six linked site examples | Fictional pages and category labels |
 | [SAFE-PRO 2](../examples/safepro-stages/) | Six cards, alternating direction and paired replies | Condensed labels and redrawn icons |
 | [SAFE-PRO 4](../examples/safepro-loops/) | Threshold branches, sampling tree, equations and return arrows | Redrawn tree and substitute type |
-| [MMJailBench](../examples/mmjailbench/) | Four construction groups and five evaluation groups | Shortened examples and redrawn icons |
+| [MMJailBench](../examples/mmjailbench/) | Four construction groups and five evaluation groups | Measured from a bitmap original; icons and photos cropped |
 | [TextGrad](../examples/textgrad/) | Seven panels, gradient arrows and aligned code changes | Shortened excerpts and redrawn molecular geometry |
-| [GMAI-MMBench](../examples/gmai/) | Two banks of eight callouts and 20 media slots | Shorter annotations and different type metrics |
+| [GMAI-MMBench](../examples/gmai/) | Two banks of eight callouts and 20 media slots | Measured from a bitmap original; thumbnails and body cropped |
 
 ## Reproduction trial
 

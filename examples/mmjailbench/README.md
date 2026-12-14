@@ -8,45 +8,17 @@
 </tr>
 </table>
 
-## Portable PDF
+## Code redraw
 
-[**Download ZIP**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/mmjailbench)
-
-Unzip, open the `mmjailbench/` folder and run the command below. [uv](https://docs.astral.sh/uv/) may download Python dependencies once. The drawing needs no paper, browser or system font installation.
-
-```sh
-uv run draw.py
-```
-
-Output: `figure.pdf`. This package rebuilds the gallery drawing. Its differences from the paper remain.
-
-<details>
-<summary>Layers, typography and assets</summary>
-
-1 drawing group · 638 paths · 5 image placements
-
-- Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold
-- Measured sizes in PDF points · 6.25, 6.6, 7.4
-- `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
-- `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
-
-</details>
-
-## Editable drawing source
-
-Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
+An independent redraw measured from the paper PDF: coordinates, text, colours and line widths are data in the script, text stays live and shapes stay vector. Keep [media/](media/) beside the script.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
-## Run
-
 ```sh
 uv run draw.py
 ```
 
-Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
-
-Run the script to write `figure.svg` and `figure.pdf` beside it. The 1200 × 585 grid starts at the upper left. Edit `diagram()` to rearrange the four construction stages and five evaluation stages. Each stage has its own function. The smallest label is 6.25 pt at a print width of seven inches.
+Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Chrome or Chromium to print the PDF (set `FIG_CHROME` if it is not found). The script writes `figure.svg` and `figure.pdf` beside itself.
 
 ## Source and citation
 
@@ -68,6 +40,8 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 ## Differences from the original
 
-The five visual samples come from the paper. Icons and response labels remain simplified.
+- The paper embeds this figure as one bitmap, so geometry and text sizes are measured from pixels and are approximate.
+- Frames, panels, banners, arrows, bubbles and all labels are redrawn; the 52 icons, logos and five sample photos are cropped from the paper.
+- Arial replaces the original face.
 
 [All figures](../../README.md#gallery)

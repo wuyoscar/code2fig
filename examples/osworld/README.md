@@ -36,24 +36,18 @@ Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original
 
 [Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
-## Standalone template
+## Code redraw
 
-[Preview this separate drawing](../../assets/osworld.webp). Run the following commands inside `template/`. This alternative may simplify details.
+An independent redraw measured from the paper PDF: coordinates, text, colours and line widths are data in the script, text stays live and shapes stay vector. Keep [template/media/](template/media/) beside the script.
 
-
-[JavaScript](template/draw.mjs) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/template/draw.mjs) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
-
-### Run the template
-
-Download just `draw.mjs`. Use Node.js 18+ and Chrome or Chromium. The script needs no npm packages.
+[Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
 ```sh
-node draw.mjs
+cd template
+uv run draw.py
 ```
 
-Set `FIG_CHROME` to your browser executable if it is not found. Use `node draw.mjs --svg-only` for SVG without a browser. The script writes beside itself. The small `draw.py` launcher supports earlier commands when both files are present.
-
-The SVG uses a 1060 × 654 grid. Edit `sheet`, `receipts` and `editor` for the six illustrated desktops. The two pointer paths are independent Bézier curves. Chrome prints live text and vector layers with the fonts available on your machine. The in-app text fragments are illustrative marks.
+Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Chrome or Chromium to print the PDF (set `FIG_CHROME` if it is not found). The script writes `figure.svg` and `figure.pdf` beside itself.
 
 ## Source and citation
 
@@ -73,8 +67,9 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 }
 ```
 
-## Notes
+## Differences from the original
 
-Two illustrated task sequences share one environment diagram.
+- Cropped from the paper: the six screenshots, the app and OS logos, the input-device icons and the pointer cursors. `crop_media.py` records how; it needs the paper PDF and is optional.
+- Google Sans, Consolas, Montserrat and Gill Sans fall back to installed fonts, each run pinned to its measured width. The small blur shadows under the icons are omitted.
 
 [All figures](../../README.md#gallery)

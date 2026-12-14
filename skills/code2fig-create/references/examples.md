@@ -42,7 +42,7 @@ Each selection includes an editable SVG and a transparent PDF, plus credits and 
 ## Desktop interactions and application flows
 
 - **isc-agents** · Chat responses versus autonomous edits · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/isc-agents/template/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/isc-agents/template/draw.py)
-- **osworld** · Two desktop traces and a virtual machine · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/osworld/template/figure.pdf) · [JavaScript](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/template/draw.mjs)
+- **osworld** · Two desktop traces and a virtual machine · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/osworld/template/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/osworld/template/draw.py)
 - **gui-agents** · Cross-application document workflow · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/gui-agents/template/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/gui-agents/template/draw.py)
 - **agentoccam** · Aligning actions and observations · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/agentoccam/template/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/agentoccam/template/draw.py)
 - **swebench** · Issue, generated patch and tests · [Preview](https://github.com/wuyoscar/code2fig/blob/main/examples/swebench/template/figure.pdf) · [Python](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/swebench/template/draw.py)

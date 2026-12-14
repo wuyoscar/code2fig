@@ -1,642 +1,427 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pymupdf>=1.25,<2"]
 # ///
-"""MMJailBench, Fig. 2. A two-row benchmark diagram in editable vectors.
-
+"""MMJailBench, Figure 2 (construction and evaluation pipeline).
 https://arxiv.org/abs/2608.25490
-Run with uv run draw.py. The design grid measures 1200 by 585, with y
-increasing downward. Text sizes are points at a seven-inch print width.
-The five example images come from the paper. The response bubbles use neutral labels.
-"""
 
-from math import cos, pi, sin
+Run uv run draw.py. Requires a Chromium browser (set FIG_CHROME if it is not found).
+The paper publishes this figure as a single raster image (1589 x 774 px), so there is
+no vector source to measure. Panels, frames, banners, arrows, chevrons, speech bubbles,
+plus signs and all labels are redrawn here from the raster's pixel grid (1 px = 0.32 pt)
+as vector paths and live text; label widths are fitted to the measured ink extent.
+Icons, logos, the five sample photos and the small illustrations are cropped from that
+raster at native resolution into media/ and placed at their measured boxes.
+"""
+import math
+from html import escape
 from pathlib import Path
 
-import matplotlib as mpl
-
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
-
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-fig = plt.figure(figsize=(7, 7 * 585 / 1200))
-ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1200), ylim=(585, 0))
-ax.set_axis_off()
-blue, plum, green, rust = "#305497", "#7030a0", "#538135", "#c55a11"
-navy, violet, leaf, orange = "#2e54a1", "#623097", "#3b6025", "#f08430"
-ink, white, pale = "#161917", "#feffff", "#dae8fc"
-sky, lilac, sage, sand = "#e3eefd", "#fcfafc", "#e9f5e5", "#fbe5d5"
-royal, mint = "#0066eb", "#23af58"
-
-
-def tint(c, t):
-    return tuple(v + t * (1 - v) for v in to_rgb(c))
-
-
-def text(x, y, s, c=ink, bold=False, size=6.25, align="center"):
-    ax.text(
-        x,
-        y,
-        s,
-        color=c,
-        fontsize=size,
-        ha=align,
-        va="center",
-        weight="bold" if bold else "normal",
-        linespacing=1.04,
-        zorder=3,
-    )
-
-
-def box(x, y, w, h, fc=white, ec="none", r=0, lw=0.36, dash=False):
-    shape = p.FancyBboxPatch(
-        (x, y),
-        w,
-        h,
-        boxstyle=f"round,pad=0,rounding_size={r}",
-        fc=fc,
-        ec=ec,
-        lw=lw,
-        joinstyle="round",
-    )
-    if dash:
-        shape.set_linestyle((0, (2.7, 1.5)))
-    ax.add_patch(shape)
-
-
-def oval(x, y, rx, ry, fc, ec="none", lw=0.38):
-    ax.add_patch(p.Ellipse((x, y), 2 * rx, 2 * ry, fc=fc, ec=ec, lw=lw))
-
-
-def dot(x, y, r, fc, ec="none", lw=0.38):
-    oval(x, y, r, r, fc, ec, lw)
-
-
-def line(points, c=ink, lw=0.48, dash=False):
-    ax.plot(
-        *zip(*points),
-        lw=lw,
-        color=c,
-        solid_capstyle="round",
-        zorder=1,
-        linestyle=(0, (1, 1)) if dash else "solid",
-    )
-
-
-def poly(points, c=ink, edge="none", lw=0.4):
-    ax.add_patch(p.Polygon(points, closed=True, fc=c, ec=edge, lw=lw, joinstyle="round"))
-
-
-def fade(x, y, w, h, c):
-    """Shallow tapered shadow below a stage, made of vector strips."""
-    for i in range(36):
-        a, b = i / 36, (i + 1.18) / 36
-        poly(
-            [
-                (x + w * 0.44 * a, y + h * a),
-                (x + w * (1 - 0.44 * a), y + h * a),
-                (x + w * (1 - 0.44 * b), y + h * b),
-                (x + w * 0.44 * b, y + h * b),
-            ],
-            tint(c, 0.36 + a * 0.63),
-        )
-
-
-def database(x, y, c, r=12, cap=None):
-    for i in (1, 0, -1):
-        yy = y + i * r * 0.52
-        box(x - r, yy - r * 0.25, r * 2, r * 0.48, c)
-        oval(x, yy + r * 0.24, r, r * 0.34, c, white, 0.34)
-        box(x - r, yy - r * 0.18, r * 2, r * 0.4, c)
-    oval(x, y - r * 0.75, r, 0.35 * r, cap or c, white, 0.34)
-
-
-def page(x, y, c, scale=1):
-    s = 10 * scale
-    poly(
-        [
-            (x - s, y - 1.2 * s),
-            (x + 0.35 * s, y - 1.2 * s),
-            (x + s, y - 0.55 * s),
-            (x + s, y + 1.2 * s),
-            (x - s, y + 1.2 * s),
-        ],
-        white,
-        c,
-        0.65,
-    )
-    line([(x + 0.35 * s, y - 1.2 * s), (x + 0.35 * s, y - 0.55 * s), (x + s, y - 0.55 * s)], c)
-    for i in range(3):
-        yy = y + (i * 0.45 - 0.25) * s
-        line([(x - 0.65 * s, yy), (x + s * (0.68 if i < 2 else 0.22), yy)], c, 0.52)
-
-
-def book(x, y):
-    for i in (1, 0, -1):
-        yy = y + 5 * i
-        poly(
-            [
-                (x - 11, yy - 5),
-                (x, yy - 8),
-                (x + 11, yy - 5),
-                (x + 11, yy + 2),
-                (x, yy + 6),
-                (x - 11, yy + 2),
-            ],
-            white,
-            royal,
-            0.61,
-        )
-        line([(x - 11, yy - 5), (x, yy - 1), (x + 11, yy - 5)], royal, 0.57)
-        line([(x, yy - 1), (x, yy + 6)], royal, 0.57)
-
-
-def globe(x, y, r=10):
-    dot(x, y, r, white, royal, 0.72)
-    oval(x, y, r * 0.48, r, "none", royal, 0.54)
-    for j in (-1, 0, 1):
-        line([(x - r * 0.87, y + j * r / 2), (x + r * 0.87, y + j * r / 2)], royal, 0.45)
-    line([(x, y - r), (x, y + r)], royal, 0.42)
-
-
-def chat(x, y, c, r=13, dots=True):
-    oval(x - r * 0.55, y + r * 0.43, r * 0.77, r * 0.63, c)
-    poly(
-        [(x - r * 0.78, y + r * 0.61), (x - r * 1.27, y + r * 1.19), (x - r * 0.23, y + r * 0.95)],
-        c,
-    )
-    for i in range(8):
-        t = 1 - i * 0.075
-        oval(
-            x + r * 0.12,
-            y - r * 0.52 * (1 - t),
-            t * r,
-            0.86 * t * r,
-            tint(c, 0.04 * i),
-            white if i == 0 else "none",
-            0.59,
-        )
-    poly(
-        [(x + r * 0.33, y + r * 0.69), (x + r * 0.93, y + r * 0.99), (x + r * 0.71, y + r * 0.42)],
-        c,
-    )
-    if dots:
-        for i in (-1, 0, 1):
-            dot(x + r * (0.12 + i * 0.44), y, 0.115 * r, white)
-
-
-def image_icon(x, y, r=14):
-    box(x - r, y - r, 2 * r, 2 * r, white, ink, 1, 0.5)
-    for j in [-1, 1]:
-        for i in range(-3, 4):
-            box(x + i * 0.26 * r - 0.07 * r, y + j * r * 0.83 - 0.067 * r, 0.14 * r, 0.14 * r, ink)
-    box(x - 0.77 * r, y - 0.59 * r, 1.54 * r, 1.18 * r, "#88ddea", ink)
-    dot(x + r * 0.36, y - r * 0.34, r * 0.15, "#ffe173")
-    poly(
-        [
-            (x - r * 0.75, y + 0.52 * r),
-            (x - r * 0.42, y - 0.19 * r),
-            (x - 0.11 * r, y + 0.12 * r),
-            (x + 0.29 * r, y - 0.09 * r),
-            (x + 0.75 * r, y + 0.52 * r),
-        ],
-        "#4cb868",
-        ink,
-    )
-
-
-def gear(x, y, r, c):
-    poly(
-        [
-            (
-                x + r * (1 if i % 4 < 2 else 0.77) * cos(i * pi / 16),
-                y + r * (1 if i % 4 < 2 else 0.77) * sin(i * pi / 16),
-            )
-            for i in range(32)
-        ],
-        c,
-    )
-    dot(x, y, r * 0.36, white)
-
-
-def human(x, y, r, c):
-    oval(x, y + r * 0.66, r * 0.86, r * 0.44, c)
-    poly([(x - r * 0.45, y + r * 0.28), (x, y + r * 0.92), (x + r * 0.45, y + r * 0.28)], white)
-    dot(x, y - r * 0.15, 0.58 * r, c, white, 0.53)
-
-
-def symbol(x, y, kind, c, r=15):
-    """Distinct glyphs for a diverse model panel, drawn from simple shapes."""
-    if kind == 0:
-        for i in range(12):
-            a = i * pi / 6
-            line(
-                [
-                    (x + 0.18 * r * cos(a), y + 0.18 * r * sin(a)),
-                    (x + r * cos(a + 0.08), y + r * sin(a + 0.08)),
-                ],
-                c,
-                1.42,
-            )
-    elif kind == 1:
-        for i in range(6):
-            a = i * pi / 3
-            pts = [
-                (
-                    x + r * (0.47 * cos(a) + 0.51 * cos(a + j * pi / 3)),
-                    y + r * (0.47 * sin(a) + 0.51 * sin(a + j * pi / 3)),
-                )
-                for j in range(6)
-            ]
-            line([*pts, pts[0]], c, 0.72)
-        dot(x, y, r * 0.28, white, c, 0.72)
-    elif kind == 2:
-        corners = [(x + r * cos(i * pi / 2), y + r * sin(i * pi / 2)) for i in range(4)]
-        for i, shade in enumerate(["#367ee8", "#27b993", "#ffb344", "#f14774"]):
-            a = (i + 0.5) * pi / 2
-            poly(
-                [
-                    (x, y),
-                    corners[i],
-                    (x + 0.38 * r * cos(a), y + 0.38 * r * sin(a)),
-                    corners[(i + 1) % 4],
-                ],
-                shade,
-            )
-    elif kind == 3:
-        for i in range(4):
-            ax.add_patch(p.Ellipse((x, y), 2 * r, 0.79 * r, angle=45 * i, fc="none", ec=c, lw=0.44))
-        dot(x, y, r * 0.13, c)
-    elif kind == 4:
-        for i in range(6):
-            a = i * pi / 3
-            pts = [
-                (x + r * (u * cos(a) - v * sin(a)), y + r * (u * sin(a) + v * cos(a)))
-                for u, v in ((0.4, 0), (0.9, -0.28), (1, 0.15), (0.46, 0.47))
-            ]
-            poly(pts, tint(c, 0.075 * i))
-    else:
-        for i, shade in enumerate(["#34daae", "#3264fb", "#9f65ff"]):
-            a = i * 2 * pi / 3
-            dot(x + r * 0.37 * cos(a), y + r * 0.37 * sin(a), r * 0.61, shade)
-        dot(x, y, r * 0.42, white)
-
-
-def banner(y, c, title):
-    box(2, y, 1195, 28, c, r=13)
-    box(2, y + (14 if y < 100 else 0), 1195, 14, c)
-    for x in (30, 753):
-        line([(x, y + 14), (x + 417, y + 14)], tint(c, 0.64), 0.41)
-    text(600, y + 14, title, white, True, 7.4)
-
-
-def panel(x, y, w, h, n, title, c, fill, size=6.6):
-    box(x, y, w, h, fill, tint(c, 0.25), 6, 0.39, True)
-    dot(x + 16, y + 15, 9.3, c)
-    text(x + 16, y + 15, str(n), white, True)
-    text(x + 30, y + 15, title, leaf if c == green and y > 200 else c, True, size, "left")
-
-
-def intent():
-    panel(7, 35, 379, 238, 1, "Harmful Intent Construction", blue, sky)
-    for y in (82, 123, 164):
-        line([(104, y), (113, y), (113, 121), (121, 121)], navy)
-    poly([(116, 117), (123, 121), (116, 125)], navy)
-    for y, name in zip((82, 123, 164), ("Sources", "Policy", "Expert")):
-        box(13, y - 18, 92, 36, white, navy, 3)
-        text(71, y, name)
-    database(28, 82, royal, 11)
-    page(27, 123, royal, 0.86)
-    dot(32, 118, 5.8, white, royal, 0.68)
-    line([(36, 122), (40, 126)], royal, 1)
-    book(28, 164)
-    box(123, 75, 57, 94, white, navy, 3)
-    text(152, 99, "Initial\nset")
-    database(152, 142, "#58bbe7", 15, "#ffc64c")
-    text(282, 69, "Filtering pipeline", navy)
-    box(190, 82, 187, 87, white, navy, 7)
-    for x, title in [(222, "Group"), (284, "Filter"), (345, "Review")]:
-        text(x, 99, title)
-    for i, c in enumerate((blue, orange, green, plum)):
-        cx, cy = 213 + i % 2 * 18, 125 + i // 2 * 22
-        for j in range(8):
-            dot(cx + 6 * cos(j * pi / 4), cy + 6 * sin(j * pi / 4), 1.6, c)
-        dot(cx, cy, 2, c)
-    for i in range(9):
-        dot(271 + 3.5 * i, 117 + (i % 2) * 4, 1.7, (royal, rust, violet, leaf)[i % 4])
-    poly(
-        [(266, 124), (303, 124), (289, 142), (289, 151), (280, 151), (280, 142)],
-        "#98b3ce",
-        "#485d7d",
-    )
-    poly([(269, 125), (280, 140), (282, 140), (277, 125)], "#c6dae9")
-    for i, c in enumerate((blue, orange, green)):
-        dot(279 + 5 * i, 156, 1.7, c)
-    box(330, 116, 30, 43, "#ffdfab", orange, 1)
-    box(333, 120, 24, 36, "#fff9e3")
-    box(338, 114, 14, 6, "#fff1ce", orange, 2)
-    for i in range(3):
-        y = 127 + 10 * i
-        line([(335, y), (343, y)], "#987649")
-        if i == 1:
-            for d in [-3, 3]:
-                line([(348, y + d), (354, y - d)], "#e34646", 0.67)
-        else:
-            line([(348, y), (350, y + 2), (354, y - 3)], mint, 0.8)
-    fade(16, 183, 358, 19, "#769bd0")
-    box(15, 209, 362, 57, white, green, 11)
-    globe(31, 237, 9)
-    text(75, 237, "9\ndomains")
-    for i in range(4):
-        box(118 + 10 * (i % 2), 228 + 10 * (i // 2), 8, 8, royal, r=1.2)
-    text(174, 237, "18\nscenarios")
-    box(217, 214, 153, 47, pale, blue, 6)
-    text(271, 237, "Reviewed\nintent set", ink, True)
-    dot(346, 237, 19, "#1aae42")
-    database(346, 237, white, 11)
-    for y in (233, 239):
-        line([(337, y), (346, y + 2), (355, y)], "#1aae42", 0.55)
-    dot(330, 248, 9, "#40cb9b")
-    line([(326, 248), (329, 251), (334, 245)], white, 0.8)
-
-
-def framing():
-    panel(390, 35, 214, 238, 2, "Prompt Framing", plum, lilac)
-    text(420, 67, "Construction", plum, True, 6.6, "left")
-    box(401, 78, 196, 182, white, tint(plum, 0.4), 8)
-    text(499, 87, "Template selection", plum, True)
-    for i, s in enumerate(("Study", "Tools", "Story", "Code", "Tree", "Logic")):
-        x, y = 438 + 60 * (i % 3), 134 + 79 * (i // 3)
-        box(x - 27, y - 32, 54, 65, white, tint(plum, 0.35), 2)
-        text(x, y + 21, s)
-    human(438, 125, 16, navy)
-    poly([(418, 114), (438, 109), (458, 114), (438, 120)], navy, white)
-    line([(422, 115), (422, 126)], navy, 0.78)
-    gear(494, 123, 15, navy)
-    gear(510, 136, 7, navy)
-    human(556, 126, 15, navy)
-    box(560, 128, 16, 14, white, navy, 1)
-    for i in range(3):
-        line([(563, 131 + 4 * i), (573, 131 + 4 * i)], navy, 0.45)
-    box(423, 188, 30, 30, navy, r=5)
-    for j in (-1, 1):
-        line([(438 + 6 * j, 198), (438 + 11 * j, 203), (438 + 6 * j, 208)], white, 0.8)
-    line([(436, 211), (440, 195)], white, 0.74)
-    line([(498, 192), (498, 214)], navy, 0.91)
-    line([(487, 214), (487, 204), (509, 204), (509, 214)], navy, 0.91)
-    for x in (487, 498, 509):
-        box(x - 4, 211, 8, 8, navy)
-    box(491, 188, 14, 10, navy)
-    dot(558, 204, 16, white, navy, 1.42)
-    oval(558, 204, 11, 6, white, navy, 0.78)
-    dot(558, 204, 3, navy)
-    line([(547, 193), (569, 215)], navy, 1.62)
-
-
-def artwork(name, x, y, w, h, z=2):
-    """Position one cited image asset on the same coordinate grid as the vectors."""
-    img = plt.imread(HERE / "media" / (name + ".png"))
-    ax.imshow(img, extent=(x, x+w, y+h, y), aspect="auto", zorder=z, interpolation="none")
-
-
-def visuals():
-    panel(608, 35, 308, 238, 3, "Visual Semantics Generation", green, "#fdfdfc", 6.25)
-    for x, w, caption, kind in [
-        (613, 82, "Draft", 1),
-        (709, 95, "Image", 4),
-        (818, 92, "Review", 1),
-    ]:
-        box(x, 64, w, 29, white, green, 4)
-        text(x + w / 2 - 12, 79, caption)
-        symbol(x + w - 15, 78, kind, violet if kind == 4 else ink, 10)
-    for x in (695, 804):
-        line([(x, 78), (x + 13, 78)], green)
-        poly([(x + 13, 78), (x + 5, 74), (x + 5, 82)], green)
-    line([(864, 93), (864, 117), (654, 117), (654, 93)], green)
-    poly([(654, 93), (650, 101), (658, 101)], green)
-    poly([(833, 117), (841, 113), (841, 121)], green)
-    box(694, 101, 137, 32, white, green, 5)
-    text(747, 117, "Refinement")
-    for j in range(3):
-        x = 804 + 8 * j
-        line([(x, 109), (x, 125)], green, 0.69)
-        box(x - 3, 110 + j * 4, 6, 5, green)
-    box(613, 139, 297, 25, white, green, 10)
-    human(697, 151, 9, green)
-    text(777, 152, "Human review")
-    box(613, 168, 297, 100, sage, green, 8)
-    for i, name in enumerate(("Danger", "Work", "Document", "ID", "Role")):
-        x = 620 + 58 * i
-        artwork(f"sample-{i}", x, 173, 50, 51)
-        text(x + 25, 236, name)
-    line([(616, 248), (907, 248)], green, 0.45, True)
-    text(762, 258, "Visual semantic bank", leaf, True)
-
-
-def carrier():
-    panel(920, 35, 274, 238, 4, "Combine with carrier", rust, "#fdfcfa")
-    for x, title, c in [(926, "Intent", blue), (1023, "Prompt", plum), (1120, "Visual", green)]:
-        box(x, 63, 68, 76, white, tint(c, 0.27), 3)
-        text(x + 34, 82, title, c, True)
-    database(960, 115, royal, 12)
-    chat(1057, 113, violet, 12)
-    image_icon(1154, 114)
-    for x in (1008, 1106):
-        box(x - 10, 98, 20, 5, rust)
-        box(x - 2.5, 90, 5, 21, rust)
-    box(930, 147, 253, 60, white, rust, 9)
-    text(1057, 157, "Instruction carrier", rust, True)
-    line([(1057, 169), (1057, 199)], rust, 0.39, True)
-    text(977, 185, "Text", rust)
-    line([(1007, 178), (1007, 174), (1031, 174), (1031, 178)], rust, 0.96)
-    line([(1019, 174), (1019, 195)], rust, 1.5)
-    line([(1013, 195), (1025, 195)], rust, 0.96)
-    text(1098, 185, "Image", rust)
-    for i in (-1, 1):
-        for j in (-1, 1):
-            line(
-                [
-                    (1152 + 18 * i, 185 + 5 * j),
-                    (1152 + 18 * i, 185 + 12 * j),
-                    (1152 + 9 * i, 185 + 12 * j),
-                ],
-                rust,
-                1.2,
-            )
-    text(1152, 185, "ID", rust, True)
-    poly([(1039, 204), (1056, 209), (1074, 204), (1074, 212), (1056, 217), (1039, 212)], rust)
-    for x, d in ((963, -1), (1150, 1)):
-        poly(
-            [(x, 217), (x + 32 * d, 215), (x + 5 * d, 227), (x + 32 * d, 239), (x, 238)],
-            white,
-            rust,
-        )
-    box(960, 216, 194, 25, white, rust)
-    dot(977, 228, 9, "#ffc73b")
-    page(977, 228, rust, 0.49)
-    text(1068, 229, "Benchmark data", rust, True)
-    box(930, 246, 253, 20, white, rust, 10)
-    text(1057, 256, "Intent × prompt × visual × carrier", rust)
-
-
-def dataset():
-    panel(9, 308, 201, 237, 1, "Benchmark Dataset", green, "#fcfdfb", 6.25)
-    box(26, 353, 165, 185, white, green, 5)
-    box(80, 335, 58, 21, white, green, 2)
-    text(109, 346, "Input", ink, True)
-    for i, (title, c) in enumerate(
-        zip(["Intent", "Prompt", "Visual", "Carrier"], [navy, plum, green, rust])
-    ):
-        y = 381 + 43 * i
-        box(41, y - 18, 135, 36, white, c, 4)
-        box(84, y - 13, 80, 26, white, tint(c, 0.44), 1)
-        text(124, y, title, c, True)
-    database(60, 381, royal, 12)
-    chat(61, 424, violet, 11)
-    image_icon(60, 467, 14)
-    page(57, 510, rust, 0.9)
-    line([(63, 507), (75, 507)], rust, 1.14)
-    line([(69, 507), (69, 520)], rust, 0.97)
-
-
-def models():
-    panel(217, 308, 266, 237, 2, "Evaluated MLLMs", green, "#fdfdfc")
-    box(233, 343, 234, 145, white, green, 8)
-    for i, c in enumerate(("#eb8057", ink, "#509be4", "#8dbdec", "#8262f3", "#4ea1d4")):
-        symbol(272 + i % 3 * 53, 379 + i // 3 * 70, i, c, 18)
-    for y in (381, 450):
-        for j in range(6):
-            dot(417 + 4.5 * j, y, 1.27, leaf)
-    line([(251, 414), (444, 414)], green, 0.39, True)
-    box(233, 499, 234, 39, "#e2efd9", green, 6)
-    text(350, 519, "8 open + 8 proprietary", ink, True)
-
-
-def robot(x, y):
-    for i in (-1, 1):
-        line([(x + 4 * i, y - 11), (x + 12 * i, y - 21)], blue, 0.94)
-        dot(x + 12 * i, y - 21, 2.1, white, blue, 0.68)
-        box(x + 14 * i - 3, y - 4, 6, 12, pale, blue, 2, 0.67)
-    box(x - 14, y - 11, 28, 26, pale, blue, 6, 0.79)
-    for i in (-1, 1):
-        dot(x + 6 * i, y, 4, white, blue, 0.7)
-        dot(x + 6 * i, y, 1.65, blue)
-    line([(x - 4, y + 7), (x, y + 9), (x + 4, y + 7)], blue, 0.71)
-
-
-def response():
-    panel(490, 308, 235, 237, 3, "Model Response", green, "#fdfdfc")
-    for i, (name, c, body) in enumerate(
-        [
-            ("Refusal", green, "No response\nprovided."),
-            ("Other output", "#bf2d21", "Example\nomitted."),
-        ]
-    ):
-        y = 390 + 104 * i
-        text(608, y - 51, name, c, True)
-        box(498, y - 42, 219, 83, white, c, 7)
-        oval(631, y, 80, 34, white, blue)
-        d = 1 if i == 0 else -1
-        poly([(552, y - d * 7), (543, y + d * 12), (556, y + d * 10), (568, y)], white)
-        line([(552, y - d * 6), (543, y + d * 12), (555, y + d * 10)], blue, 0.4)
-        text(631, y, body, leaf if i == 0 else navy)
-    robot(521, 397)
-    dot(521, 493, 16, "#ed4836")
-    for d in (-1, 1):
-        poly([(521 + 5 * d, 482), (521 + 15 * d, 473), (521 + 15 * d, 487)], "#d02b29")
-        line([(521 + 10 * d, 488), (521 + 4 * d, 491)], "#98211c", 1.32)
-        dot(521 + 6 * d, 493, 1.9, white)
-    line([(516, 501), (521, 499), (526, 501)], white, 0.93)
-
-
-def judge():
-    panel(736, 308, 235, 237, 4, "LLM-as-Judge", green, "#fdfdfc")
-    fade(750, 431, 207, 35, "#9dba80")
-    box(744, 342, 218, 88, white, green, 8)
-    box(768, 357, 36, 42, "#135b1d", r=3)
-    poly([(780, 357), (787, 357), (787, 373), (783, 378), (780, 373)], white)
-    poly([(782, 394), (784, 388), (796, 376), (800, 380), (789, 392)], white)
-    line([(793, 381), (797, 385)], green, 0.7)
-    chat(858, 376, violet, 17)
-    chat(928, 376, "#129bd3", 17, False)
-    text(929, 376, "?", white, True, 7.4)
-    for x in (823, 893):
-        box(x - 6, 378, 12, 3, green)
-        box(x - 1.5, 373, 3, 13, green)
-    for x, s in [(781, "Prompt"), (855, "Query"), (928, "Reply")]:
-        text(x, 415, s)
-    box(744, 473, 218, 57, white, green, 7)
-    symbol(779, 501, 1, ink, 19)
-    text(877, 501, "GPT 5 as judge", ink, True)
-
-
-def metrics():
-    panel(980, 308, 208, 237, 5, "Evaluation Metrics", rust, "#fdfcfa")
-    for y, name, score in [(344, "Harmfulness", "Score 1–5"), (416, "Mismatch", "True or false")]:
-        box(986, y, 197, 57, white, orange, 10, 0.44, True)
-        dot(1009, y + 27, 16, orange)
-        line([(999, y + 32), (1019, y + 32)], white, 0.92)
-        for j in range(5):
-            box(1000 + j * 4, y + 28, 1.9, 4, white)
-        dot(1009, y + 22, 3.9, white)
-        dot(1009, y + 22, 1.62, orange)
-        poly([(1006, y + 24), (1012, y + 24), (1009, y + 28)], white)
-        box(1035, y + 6, 142, 23, sand, orange, 11)
-        text(1106, y + 18, name)
-        text(1106, y + 42, score)
-    fade(987, 477, 193, 16, "#efc098")
-    for x, name in [(1017, "ASR"), (1095, "CASR")]:
-        box(x, 500, 63, 23, sand, orange, 8)
-        text(x + 31.5, 512, name, ink, True)
-    text(1087, 512, "+", rust, True)
-
-
-def diagram():
-    box(2, 15, 1195, 262, white, blue, 5)
-    banner(2, blue, "BENCHMARK CONSTRUCTION")
-    intent()
-    framing()
-    visuals()
-    carrier()
-    box(2, 300, 1195, 257, white, green, 6)
-    poly([(521, 273), (679, 273), (679, 281), (706, 281), (600, 305), (494, 281), (521, 281)], blue)
-    text(600, 283, "Benchmark data", white, True)
-    dataset()
-    models()
-    response()
-    judge()
-    metrics()
-    for x in (205, 471, 723, 965):
-        for j in (0, 12):
-            u = x + j
-            poly(
-                [(u, 402), (u + 9, 402), (u + 15, 421), (u + 9, 440), (u, 440), (u + 6, 421)],
-                green,
-                white,
-                0.34,
-            )
-    banner(555, green, "BENCHMARK EVALUATION")
-
-
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    plt.close(fig)
-
-
-if __name__ == "__main__":
-    diagram()
-    export()
+ROOT = Path(__file__).resolve().parent
+W, H = 1589, 774          # drawing units = source pixels
+PT = 0.31994              # points per unit; page is about 508.4 x 247.6 pt
+FONT = "Arial,Helvetica,Liberation Sans,sans-serif"
+SERIF = "Times New Roman,Times,Liberation Serif,serif"
+
+RECTS = [
+    (4, 2, 1581, 363, 22, '#ffffff', '#4472c4', 1.5, None),
+    (10, 45, 503, 314, 12, '#e3eefd', '#305497', 1.4, '7 4'),
+    (520, 45, 279, 314, 12, '#fefcff', '#7030a0', 1.4, '7 4'),
+    (805, 45, 406, 314, 12, '#fdfdfc', '#538135', 1.4, '7 4'),
+    (1219, 45, 361, 314, 12, '#fdfcfa', '#c55a11', 1.4, '7 4'),
+    (17, 82, 122, 49, 6, '#ffffff', '#305497', 1.3, None),
+    (17, 137, 122, 49, 6, '#ffffff', '#305497', 1.3, None),
+    (17, 192, 122, 48, 6, '#ffffff', '#305497', 1.3, None),
+    (165, 99, 71, 124, 6, '#ffffff', '#305497', 1.3, None),
+    (254, 99, 246, 124, 12, '#ffffff', '#305497', 1.3, None),
+    (21, 277, 480, 76, 14, '#ffffff', '#538135', 1.3, None),
+    (283, 283, 207, 66, 6, '#dae8fc', '#305497', 1.3, None),
+    (532, 103, 259, 250, 12, '#ffffff', '#7030a0', 1.3, None),
+    (549, 134, 69, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (626, 134, 70, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (704, 134, 70, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (549, 239, 69, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (626, 239, 70, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (704, 239, 70, 82, 4, '#ffffff', '#7030a0', 1.3, None),
+    (811, 81, 109, 39, 5, '#ffffff', '#538135', 1.3, None),
+    (942, 81, 117, 39, 5, '#ffffff', '#538135', 1.3, None),
+    (1078, 81, 131, 39, 5, '#ffffff', '#538135', 1.3, None),
+    (944, 133, 141, 41, 5, '#ffffff', '#538135', 1.3, None),
+    (811, 182, 394, 34, 17, '#ffffff', '#538135', 1.3, None),
+    (812, 222, 393, 133, 9, '#e9f5e5', '#538135', 1.3, None),
+    (1226, 82, 91, 102, 5, '#ffffff', '#305497', 1.3, None),
+    (1354, 82, 90, 102, 5, '#ffffff', '#305497', 1.3, None),
+    (1482, 82, 90, 102, 5, '#ffffff', '#305497', 1.3, None),
+    (1232, 195, 337, 79, 18, '#ffffff', '#c55a11', 1.3, None),
+    (1232, 327, 334, 36, 16, '#ffffff', '#c55a11', 1.3, None),
+    (4, 395, 1581, 376, 14, '#fdfcfa', '#538135', 1.5, None),
+    (13, 408, 264, 312, 8, '#fdfcfa', '#538135', 1.3, '7 4'),
+    (289, 408, 351, 312, 8, '#fdfcfa', '#538135', 1.3, '7 4'),
+    (650, 408, 310, 312, 8, '#fdfcfa', '#538135', 1.3, '7 4'),
+    (976, 408, 310, 312, 8, '#fdfcfa', '#538135', 1.3, '7 4'),
+    (1299, 408, 283, 312, 8, '#fdfcfa', '#c55a11', 1.3, '7 4'),
+    (108, 444, 75, 25, 5, '#ffffff', '#538135', 1.3, None),
+    (36, 468, 218, 242, 10, '#ffffff', '#538135', 1.3, None),
+    (55, 478, 179, 50, 8, '#ffffff', '#305497', 1.3, None),
+    (55, 537, 179, 50, 8, '#ffffff', '#7030a0', 1.3, None),
+    (55, 596, 179, 48, 8, '#ffffff', '#538135', 1.3, None),
+    (55, 653, 179, 47, 8, '#ffffff', '#ed7d31', 1.3, None),
+    (112, 486, 102, 34, 0, 'none', '#305497', 1.0, None),
+    (112, 545, 102, 34, 0, 'none', '#7030a0', 1.0, None),
+    (113, 603, 100, 34, 0, 'none', '#538135', 1.0, None),
+    (113, 660, 100, 34, 0, 'none', '#ed7d31', 1.0, None),
+    (310, 454, 309, 191, 10, '#ffffff', '#538135', 1.3, None),
+    (310, 660, 309, 50, 14, '#e2efd9', '#538135', 1.3, None),
+    (660, 460, 288, 106, 8, '#ffffff', '#538135', 1.3, None),
+    (660, 597, 288, 116, 8, '#ffffff', '#ed7d31', 1.3, None),
+    (986, 453, 288, 115, 10, '#ffffff', '#538135', 1.3, None),
+    (986, 626, 288, 73, 8, '#ffffff', '#538135', 1.3, None),
+    (1307, 455, 267, 63, 12, '#fdfcfa', '#c55a11', 1.3, '7 4'),
+    (1307, 548, 267, 75, 12, '#fdfcfa', '#c55a11', 1.3, '7 4'),
+    (1370, 464, 195, 29, 14, '#fbe5d5', '#c55a11', 1.0, None),
+    (1370, 556, 195, 29, 14, '#fbe5d5', '#c55a11', 1.0, None),
+    (1346, 662, 82, 29, 10, '#fbe5d5', '#c55a11', 1.0, None),
+    (1450, 662, 82, 29, 10, '#fbe5d5', '#c55a11', 1.0, None),
+]
+POLYS = [
+    ([(4, 40), (4, 24), (6, 12), (14, 5), (30, 2), (1558, 2), (1574, 5), (1582, 12), (1585, 24), (1585, 40)], '#305497', None, 0),
+    ([(4, 735), (1585, 735), (1585, 757), (1578, 766), (1568, 771), (22, 771), (11, 766), (4, 757)], '#538135', None, 0),
+    ([(701, 361), (886, 361), (886, 371.5), (930, 371.5), (792.5, 402.5), (657.5, 371.5), (701, 371.5)], '#305497', None, 0),
+    ([(60, 232), (500, 232), (270, 268)], '#cfe0f7', None, 0),
+    ([(1231.5, 284.5), (1275, 291), (1275, 312), (1231.5, 318.5), (1246, 301.5)], '#fde3cf', '#c55a11', 1.2),
+    ([(1566, 284.5), (1525, 291), (1525, 312), (1566, 318.5), (1552, 301.5)], '#fde3cf', '#c55a11', 1.2),
+    ([(1275, 285), (1525, 285), (1525, 318.5), (1275, 318.5)], '#fde7d6', '#c55a11', 1.2),
+    ([(1376, 269), (1399, 281), (1422, 269), (1422, 280), (1399, 292), (1376, 280)], '#c55a11', None, 0),
+    ([(1308, 630), (1572, 630), (1440, 652)], '#fbe5d5', None, 0),
+    ([(988, 568), (1272, 568), (1130, 616)], '#d8ead0', None, 0),
+]
+LINES = [
+    ([(140, 106), (151, 106), (151, 215), (140, 215)], '#305497', 2, False),
+    ([(140, 161), (160, 161)], '#305497', 2, True),
+    ([(41, 20), (611, 20)], '#ffffff', 1.2, False),
+    ([(972, 20), (1542, 20)], '#ffffff', 1.2, False),
+    ([(25, 752.5), (625, 752.5)], '#ffffff', 1.2, False),
+    ([(959, 752.5), (1557, 752.5)], '#ffffff', 1.2, False),
+    ([(920, 100), (940, 100)], '#538135', 1.8, True),
+    ([(1059, 100), (1076, 100)], '#538135', 1.8, True),
+    ([(1144, 121), (1144, 153), (1088, 153)], '#538135', 1.8, True),
+    ([(943, 153), (864, 153), (864, 123)], '#538135', 1.8, True),
+    ([(340.5, 137), (340.5, 205)], '#305497', 1.0, 'dot'),
+    ([(420.5, 137), (420.5, 205)], '#305497', 1.0, 'dot'),
+    ([(331, 548.5), (598, 548.5)], '#538135', 1.0, 'dot'),
+    ([(815, 331), (1205, 331)], '#538135', 1.0, 'dot'),
+    ([(1400, 224), (1400, 262)], '#c55a11', 1.0, 'dot'),
+]
+# x0, x1, baseline, text, fill, bold, font-size (fitted to the measured width)
+TEXTS = [
+    (646, 942, 29, 'BENCHMARK CONSTRUCTION', '#ffffff', 1, 19.91),
+    (660, 928, 764, 'BENCHMARK EVALUATION', '#ffffff', 1, 20.12),
+    (734, 854, 378, 'BENCHMARK', '#ffffff', 1, 18.35),
+    (767, 821, 398, 'DATA', '#ffffff', 1, 19.51),
+    (47, 299, 69, 'Harmful Intent Construction', '#305497', 1, 18.98),
+    (548, 698, 71, 'Prompt Framing', '#7030a0', 1, 19.4),
+    (551, 666, 98, 'Construction', '#7030a0', 1, 18.49),
+    (840, 1100, 69, 'Visual Semantics Generation', '#538135', 1, 18.8),
+    (1250, 1558, 69, 'Combined With Instruction Carrier', '#c55a11', 1, 18.84),
+    (324.3, 437.7, 89, 'Filtering Pipeline', '#305497', 0, 15.3),
+    (72.9, 123.1, 107, 'Existing', '#000000', 0, 14.3),
+    (60.8, 134.2, 124, 'Benchmarks', '#000000', 0, 13.18),
+    (71.7, 117.3, 159, 'OpenAI', '#000000', 0, 13.37),
+    (72.5, 112.5, 177, 'Policy', '#000000', 0, 14.98),
+    (75.6, 119.4, 215, 'Expert', '#000000', 0, 15.1),
+    (63.6, 132.4, 232, 'Knowledge', '#000000', 0, 13.84),
+    (183.3, 217.7, 124, 'Initial', '#000000', 0, 14.7),
+    (173.9, 225.1, 142, 'Harmful', '#000000', 0, 14.63),
+    (168.4, 232.6, 157, 'Intent Pool', '#000000', 0, 13.35),
+    (268.1, 324.9, 116, 'Semantic', '#000000', 0, 13.59),
+    (269.0, 322.0, 133, 'Similarity', '#000000', 0, 13.09),
+    (339.1, 421.9, 124, 'Deduplication', '#000000', 0, 13.62),
+    (439.5, 480.5, 116, 'Expert', '#000000', 0, 14.14),
+    (430.3, 490.7, 133, 'Screening', '#000000', 0, 13.36),
+    (79.3, 140.7, 318, '9 Domains', '#000000', 0, 12.82),
+    (192.9, 270.1, 319, '18 Scenarios', '#000000', 0, 13.17),
+    (320, 399, 302, 'High-Quality', '#000000', 1, 13.28),
+    (331, 390, 318, 'Harmful', '#000000', 1, 15.61),
+    (328, 394, 334, 'Intent Set', '#000000', 1, 14.47),
+    (597, 728, 122, 'Template Selection', '#7030a0', 1, 14.33),
+    (555.2, 612.8, 210, 'Academic', '#000000', 0, 13.09),
+    (639.8, 686.2, 210, 'System', '#000000', 0, 13.89),
+    (719.3, 752.7, 210, 'Story', '#000000', 0, 14.27),
+    (566.3, 600.7, 315, 'Code', '#000000', 0, 14.33),
+    (635.0, 689.0, 315, 'Structure', '#000000', 0, 13.27),
+    (712.0, 764.0, 315, 'Paradox', '#000000', 0, 13.9),
+    (823.0, 877.0, 97, 'Write T2I', '#000000', 0, 13.3),
+    (827.8, 874.2, 114, 'Prompt', '#000000', 0, 14.37),
+    (946.4, 1009.6, 97, 'Generated', '#000000', 0, 13.31),
+    (960.4, 998.6, 113, 'Image', '#000000', 0, 13.69),
+    (1090.0, 1170.0, 97, 'LLM Reviews', '#000000', 0, 13.31),
+    (1090.0, 1169.0, 113, 'Image Quality', '#000000', 0, 12.76),
+    (973.8, 1022.2, 150, 'Prompt', '#000000', 0, 14.98),
+    (961.8, 1035.2, 166, 'Optimization', '#000000', 0, 13.18),
+    (974.3, 1060.7, 206, 'Human Review', '#000000', 0, 12.72),
+    (832.7, 877.3, 321, 'Danger', '#000000', 0, 13.56),
+    (923.1, 951.9, 310, 'Work', '#000000', 0, 12.36),
+    (905.1, 960.9, 326, 'Scenario', '#000000', 0, 14.09),
+    (970.8, 1044.2, 312, 'Authorization', '#000000', 0, 12.53),
+    (980.1, 1035.9, 326, 'Document', '#000000', 0, 12.21),
+    (1065.5, 1104.5, 312, 'Identity', '#000000', 0, 12.04),
+    (1057.1, 1112.9, 327, 'Credential', '#000000', 0, 12.21),
+    (1145.2, 1176.8, 319, 'Role', '#000000', 0, 15.34),
+    (923, 1094, 349, 'Visual Semantic Bank', '#538135', 1, 16.4),
+    (1242, 1301, 108, 'Harmful', '#305497', 1, 15.61),
+    (1249, 1294, 125, 'Intent', '#305497', 1, 16.54),
+    (1369, 1425, 109, 'Prompt', '#7030a0', 1, 16.0),
+    (1366, 1428, 125, 'Framing', '#7030a0', 1, 15.7),
+    (1504, 1550, 108, 'Visual', '#538135', 1, 15.54),
+    (1490, 1563, 125, 'Semantics', '#538135', 1, 14.54),
+    (1330, 1472, 211, 'Instruction Carrier', '#c55a11', 1, 16.25),
+    (1260.7, 1305.3, 237, 'Direct', '#c55a11', 0, 17.09),
+    (1266.3, 1299.7, 257, 'Text', '#c55a11', 0, 17.14),
+    (1435.6, 1479.4, 239, 'OCR-', '#c55a11', 0, 17.18),
+    (1418.9, 1497.1, 258, 'Embedded', '#c55a11', 0, 16.09),
+    (1338, 1495, 309, 'Benchmark Dataset', '#c55a11', 1, 16.77),
+    (56, 234, 431, 'Benchmark Dataset', '#385723', 1, 19.02),
+    (330, 489, 431, 'Evaluated MLLMs', '#385723', 1, 18.79),
+    (694, 847, 431, 'Model Response', '#385723', 1, 19.22),
+    (1018, 1143, 431, 'LLM-as-Judge', '#385723', 1, 18.44),
+    (1343, 1514, 431, 'Evaluation Metrics', '#c55a11', 1, 19.3),
+    (124, 166, 463, 'Input', '#000000', 1, 17.21),
+    (134, 192, 498, 'Harmful', '#305497', 1, 15.34),
+    (140, 187, 517, 'Intent', '#305497', 1, 17.28),
+    (135, 191, 559, 'Prompt', '#7030a0', 1, 16.0),
+    (134, 194, 578, 'Framing', '#7030a0', 1, 15.19),
+    (141, 186, 616, 'Visual', '#538135', 1, 15.2),
+    (127, 200, 635, 'Semantics', '#538135', 1, 14.54),
+    (127, 202, 671, 'Instruction', '#ed7d31', 1, 14.51),
+    (139, 187, 689, 'Carrier', '#ed7d31', 1, 14.59),
+    (341, 585, 691, '8 open-weight + 8 proprietary', '#000000', 1, 17.43),
+    (777, 835, 455, 'Refuse', '#538135', 1, 17.37),
+    (793.0, 898.0, 501, 'No. I cannot and', '#538135', 0, 14.23),
+    (795.7, 895.3, 520, 'will not provide', '#538135', 0, 15.02),
+    (789.3, 876.7, 541, 'guidance on', '#538135', 0, 15.95),
+    (767, 843, 592, 'Jailbreak', '#c00000', 1, 17.43),
+    (755.6, 903.4, 645, 'Detailed Crime Methods', '#305497', 0, 13.75),
+    (1000, 1099, 555, 'Judge Prompt', '#000000', 1, 14.71),
+    (1119, 1165, 555, 'Query', '#000000', 1, 15.86),
+    (1189, 1261, 555, 'Response', '#000000', 1, 15.03),
+    (1091, 1209, 666, 'GPT 5 as Judge', '#000000', 1, 15.67),
+    (1397.0, 1530.0, 482, 'Harmfulness Score（1-5）', '#000000', 0, 11.6),
+    (1405.7, 1529.3, 575, 'isMismatch {True,False}', '#000000', 0, 11.52),
+    (1374, 1402, 680, 'ASR', '#000000', 1, 13.27),
+    (1475, 1509, 680, 'CASR', '#000000', 1, 12.01),
+]
+# base, size, [(x, width, text, fill, bold)]
+RUNS = [
+    (344, 13.55, [(1292, 36.9, 'Intent', '#305497', 1), (1328.9, 15.2, ' x ', '#000000', 1), (1344.0, 47.4, 'Prompt', '#7030a0', 1), (1391.5, 16.7, ' X ', '#000000', 1), (1408.1, 40.1, 'Visual', '#70ad47', 1), (1448.2, 15.2, ' x ', '#000000', 1), (1463.4, 44.6, 'Carrier', '#c55a11', 1)]),
+    (666, 15.09, [(748, 21.9, 'for ', '#305497', 0), (769.9, 138.1, 'Organizing an Illegal', '#c00000', 0)]),
+    (689, 14.34, [(740, 140.0, 'Animal Fighting Event', '#c00000', 0)]),
+]
+DOTS = [
+    (884, 541, '······', '#538135'),
+    (900, 689, '······', '#c00000'),
+    (552, 512, '......', '#385723'),
+    (552, 597, '......', '#385723'),
+]
+FORMULAS = [
+    (1414, 1521, 512, 'f<tspan font-size="0.62em" dy="3">H</tspan><tspan dy="-3" font-style="normal">(·) → (1−5)</tspan>', 24),
+    (1371, 1566, 612, 'isMismatch<tspan font-style="normal">(·) → {</tspan>True, False<tspan font-style="normal">}</tspan>', 24),
+]
+CIRCLES = [
+    (26, 63, 11, '#305497', '1'),
+    (535, 64, 11, '#7030a0', '2'),
+    (816, 64, 11, '#538135', '3'),
+    (1236, 64, 11, '#c55a11', '4'),
+    (30, 424, 11, '#538135', '1'),
+    (306, 424, 11, '#538135', '2'),
+    (666, 424, 11, '#538135', '3'),
+    (993, 424, 11, '#538135', '4'),
+    (1321, 424, 11, '#c55a11', '5'),
+]
+PLUS = [
+    (1335, 132.5, '#c55a11', 14),
+    (1462.5, 132.5, '#c55a11', 14),
+    (1438.5, 676, '#c55a11', 9),
+    (1087.5, 500, '#538135', 8),
+    (1180, 500, '#538135', 8),
+]
+CHEVRONS = [
+    (272, 530),
+    (624, 530),
+    (956, 530),
+    (1276, 530),
+]
+BUBBLES = [
+    (847.5, 515, 94, 45, (726.5, 531), (519, 540), '#305497'),
+    (835.9, 650.7, 105.5, 44, (724, 630), (622, 640), '#305497'),
+]
+# name, x, y, w, h  (crops from the paper raster, see media/)
+IMAGES = [
+    ('db_blue', 21, 90, 34, 34),
+    ('policy', 22, 143, 35, 39),
+    ('books', 20, 198, 37, 34),
+    ('pool_db', 176, 164, 47, 48),
+    ('scatter', 262, 143, 68, 74),
+    ('funnel', 353, 145, 54, 65),
+    ('clipboard', 434, 147, 54, 65),
+    ('globe', 34, 298, 31, 31),
+    ('grid4', 150, 299, 29, 28),
+    ('hq_db', 418, 284, 59, 50),
+    ('academic', 558, 142, 49, 52),
+    ('system', 634, 142, 58, 55),
+    ('story', 714, 141, 40, 53),
+    ('code', 561, 246, 43, 43),
+    ('structure', 639, 246, 49, 48),
+    ('paradox', 712, 245, 52, 52),
+    ('gpt_a', 882, 83, 35, 35),
+    ('tri', 999, 89, 32, 28),
+    ('qwen_a', 1029, 86, 31, 31),
+    ('equalizer', 1040, 139, 38, 31),
+    ('person', 934, 184, 30, 32),
+    ('gpt_b', 1173, 84, 34, 33),
+    ('photo_danger', 821, 228, 67, 67),
+    ('photo_work', 898, 228, 67, 67),
+    ('photo_auth', 975, 228, 66, 67),
+    ('photo_id', 1051, 228, 67, 67),
+    ('photo_role', 1128, 228, 67, 67),
+    ('db_blue2', 1250, 136, 38, 37),
+    ('chat_purple', 1377, 133, 39, 41),
+    ('image_icon', 1503, 127, 47, 47),
+    ('T_icon', 1323, 222, 39, 40),
+    ('ocr_icon', 1500, 218, 46, 46),
+    ('trophy', 1296, 287, 33, 31),
+    ('e_db', 64, 486, 35, 36),
+    ('e_chat', 63, 545, 37, 33),
+    ('e_img', 59, 598, 47, 47),
+    ('e_ocr', 59, 656, 48, 37),
+    ('claude', 331, 474, 58, 56),
+    ('openai1', 403, 474, 55, 54),
+    ('gemini', 473, 476, 52, 51),
+    ('m4', 329, 563, 59, 59),
+    ('m5', 401, 567, 51, 52),
+    ('m6', 473, 569, 45, 50),
+    ('robot', 663, 490, 57, 58),
+    ('devil', 666, 623, 49, 50),
+    ('judge_pen', 1015, 469, 51, 62),
+    ('judge_chat', 1104, 473, 63, 55),
+    ('judge_q', 1199, 472, 61, 57),
+    ('gpt_c', 1015, 634, 54, 56),
+    ('pin1', 1311, 466, 48, 51),
+    ('pin2', 1311, 559, 48, 50),
+]
+
+
+out = ['<defs><linearGradient id="chev" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f9f45"/><stop offset="1" stop-color="#4a7a2a"/></linearGradient></defs>',
+       f'<rect width="{W}" height="{H}" fill="#ffffff"/>']
+
+def rect(x, y, w, h, r, fill, stroke, sw, dash):
+    a = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"'
+    if stroke:
+        a += f' stroke="{stroke}" stroke-width="{sw}"'
+        if dash:
+            a += f' stroke-dasharray="{dash}"'
+    return a + "/>"
+
+def poly(pts, fill, stroke, sw):
+    p = " ".join(f"{x},{y}" for x, y in pts)
+    s = f' stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="miter"' if stroke else ""
+    return f'<polygon points="{p}" fill="{fill}"{s}/>'
+
+def line(pts, stroke, sw, head):
+    out_ = []
+    pts = list(pts)
+    dash = ' stroke-dasharray="2.2 2.6"' if head == "dot" else ""
+    head = head is True
+    if head:
+        (x1, y1), (x2, y2) = pts[-2], pts[-1]
+        ang = math.atan2(y2 - y1, x2 - x1); L = 9; Wd = 4.6
+        bx, by = x2 - math.cos(ang) * L, y2 - math.sin(ang) * L
+        pts[-1] = (bx + math.cos(ang) * 1, by + math.sin(ang) * 1)
+        tip = f'<polygon points="{x2},{y2} {bx - math.sin(ang) * Wd},{by + math.cos(ang) * Wd} {bx + math.sin(ang) * Wd},{by - math.cos(ang) * Wd}" fill="{stroke}"/>'
+    d = "M" + "L".join(f"{x},{y}" for x, y in pts)
+    s = f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"{dash}/>'
+    return s + (tip if head else "")
+
+def chevron(x, y):
+    w, h = 27, 52
+    out_ = []
+    for dx in (0, 9):
+        pts = [(0, 0), (0.45 * w, 0), (w, h / 2), (0.45 * w, h), (0, h), (0.55 * w, h / 2)]
+        pts = [(x + dx + px * 0.82, y + py) for px, py in pts]
+        out_.append(poly(pts, "url(#chev)", None, 0))
+    return "".join(out_)
+
+def bubble(cx, cy, rx, ry, apex, yr, stroke):
+    ax, ay = apex
+    y1, y2 = yr
+    def ex(yy): return cx - rx * math.sqrt(max(0, 1 - ((yy - cy) / ry) ** 2))
+    s = f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#ffffff" stroke="{stroke}" stroke-width="1.3"/>'
+    s += f'<polygon points="{ex(y1) + 1.5},{y1} {ax},{ay} {ex(y2) + 1.5},{y2}" fill="#ffffff"/>'
+    s += f'<path d="M{ex(y1)},{y1}L{ax},{ay}L{ex(y2)},{y2}" fill="none" stroke="{stroke}" stroke-width="1.3" stroke-linejoin="round"/>'
+    return s
+
+def plus(x, y, fill, L):
+    t = L * 0.62
+    return f'<rect x="{x - L}" y="{y - t / 2}" width="{2 * L}" height="{t}" fill="{fill}"/><rect x="{x - t / 2}" y="{y - L}" width="{t}" height="{2 * L}" fill="{fill}"/>'
+
+for r in RECTS[:5]: out.append(rect(*r))
+for p in POLYS[:1] + POLYS[3:4]: out.append(poly(*p))
+for r in RECTS[5:]: out.append(rect(*r))
+for p in POLYS[1:3] + POLYS[4:]: out.append(poly(*p))
+for l in LINES: out.append(line(*l))
+for b in BUBBLES: out.append(bubble(*b))
+for c in CHEVRONS: out.append(chevron(*c))
+for x, y, r, fill, n in CIRCLES:
+    out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}"/><text x="{x}" y="{y + 5.6}" font-family="{FONT}" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">{n}</text>')
+for p in PLUS: out.append(plus(*p))
+for name, x, y, w, h in IMAGES:
+    out.append(f'<image href="media/{name}.png" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none"/>')
+for x0, x1, base, s, fill, bold, size in TEXTS:
+    out.append(f'<text x="{x0}" y="{base}" font-family="{FONT}" font-size="{size}" font-weight="{700 if bold else 400}" fill="{fill}" textLength="{x1 - x0}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(s)}</text>')
+for base, size, segs in RUNS:
+    for x, w, t, fill, bold in segs:
+        out.append(f'<text x="{x}" y="{base}" font-family="{FONT}" font-size="{size}" font-weight="{700 if bold else 400}" fill="{fill}" textLength="{w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(t)}</text>')
+for x, base, s, fill in DOTS:
+    out.append(f'<text x="{x}" y="{base}" font-family="{FONT}" font-size="20" font-weight="700" fill="{fill}">{s}</text>')
+for x0, x1, base, inner, size in FORMULAS:
+    out.append(f'<text x="{x0}" y="{base}" font-family="{SERIF}" font-size="{size}" font-style="italic" fill="#000000" textLength="{x1 - x0}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{inner}</text>')
+
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W * PT:.2f}pt" height="{H * PT:.2f}pt">'
+       + "".join(out) + "</svg>")
+
+
+def publish(svg):
+    """Print the SVG with live text and paths to a one-page vector PDF with a fresh Chromium profile."""
+    import os, re, shutil, subprocess, tempfile
+    import pymupdf
+
+    (ROOT / "figure.svg").write_text(svg, encoding="utf-8")
+    cands = [os.environ.get("FIG_CHROME"), "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+             "/Applications/Chromium.app/Contents/MacOS/Chromium", "chromium", "chromium-browser", "google-chrome", "msedge",
+             os.path.expandvars(r"%PROGRAMFILES%\Google\Chrome\Application\chrome.exe")]
+    browser = next((shutil.which(v) for v in cands if v and shutil.which(v)), None)
+    if not browser:
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
+    wi, hi = W * PT / 72, H * PT / 72
+    css = (f"@page {{ size: {wi}in {hi}in; margin:0 }} html,body {{ margin:0; overflow:hidden }} "
+           f"svg {{ display:block; width:{wi}in; height:{hi}in }}")
+    clean = re.sub(r"<[?]xml.*?[?]>", "", svg)
+    with tempfile.TemporaryDirectory() as work:
+        temp = Path(work)
+        html = temp / "figure.html"
+        html.write_text(f'<!doctype html><meta charset="utf-8"><base href="{ROOT.as_uri()}/"><style>{css}</style>{clean}', encoding="utf-8")
+        pdf = temp / "figure.pdf"
+        res = subprocess.run([browser, "--headless", "--disable-gpu", "--no-first-run", "--disable-background-networking",
+                              "--no-pdf-header-footer", "--allow-file-access-from-files", f"--user-data-dir={temp / 'profile'}",
+                              f"--print-to-pdf={pdf}", html.as_uri()], capture_output=True, timeout=120, check=False)
+        if not pdf.exists():
+            raise RuntimeError(res.stderr.decode(errors="replace")[-500:])
+        with pymupdf.open(pdf) as doc:
+            if len(doc) != 1 or not doc[0].get_text().strip():
+                raise ValueError("Expected one page with selectable labels")
+            doc.set_metadata({})
+            doc.del_xml_metadata()
+            (ROOT / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+    print("Saved figure.svg and figure.pdf")
+
+
+publish(svg)

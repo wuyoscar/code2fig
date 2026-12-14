@@ -36,22 +36,18 @@ Output: `figure.pdf`. This package rebuilds the right-hand PDF from the original
 
 [Package runner](draw.py) · [Check results](../../assets/rebuilt/checks.json)
 
-## Standalone template
+## Code redraw
 
-[Preview this separate drawing](../../assets/dtap.webp). Run the following commands inside `template/`. This alternative may simplify details.
-
+An independent redraw measured from the paper PDF: coordinates, text, colours and line widths are data in the script, text stays live and shapes stay vector. Keep [template/media/](template/media/) beside the script.
 
 [Drawing code](template/draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/dtap/template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
 
-### Run the template
-
 ```sh
+cd template
 uv run draw.py
 ```
 
-Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
-
-The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+Needs Python 3.11+, [uv](https://docs.astral.sh/uv/) and Chrome or Chromium to print the PDF (set `FIG_CHROME` if it is not found). The script writes `figure.svg` and `figure.pdf` beside itself.
 
 ## Source and citation
 
@@ -71,8 +67,10 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 }
 ```
 
-## Notes
+## Differences from the original
 
-The repeated app windows are newly drawn interface sketches.
+- The ring, cards, pills, frames, hatch bars and connectors are vector; ring labels are live text on a circular path.
+- Cropped from the paper: the 80 app screenshots, logos and small icons, downsampled to keep the folder small.
+- The ring text size is estimated and the hatch pattern approximated.
 
 [All figures](../../README.md#gallery)

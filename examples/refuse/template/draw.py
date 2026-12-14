@@ -1,279 +1,265 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib==3.10.8"]
+# dependencies = ["pymupdf>=1.25,<2"]
 # ///
-"""Two feature streams and a shared threshold.
-
-ReFuse · Fig. 1
+"""ReFuse, Figure 1: dLLM, two classifier heads and a score threshold.
 https://arxiv.org/abs/2611.10258v1
-Colors trace each branch into a shared score. Hidden states are schematic.
 
-Run with uv run draw.py. Adjust the layout below the drawing helpers.
-"""
+Run `uv run draw.py`. Writes figure.svg and figure.pdf beside this file.
+Needs a Chromium-based browser for the PDF step (set FIG_CHROME to override).
 
-from math import cos, radians, sin
+Independent redraw of the printed figure. Geometry, colours, line widths, text
+and baselines are measured from the paper's vector PDF (page points, origin at
+the figure's upper left) and stored below as data. Labels are live text; shapes
+are vector paths. Substitute fonts: TeX Gyre Pagella -> Palatino.
+Each label is pinned to its measured width with SVG textLength.
+Text that the paper outlined as glyph paths (the quote, dLLM and the two answers) is restored as live text."""
+
+from html import escape
 from pathlib import Path
 
-import matplotlib as mpl
+W, H = 396.01, 119.29
 
-mpl.use("Agg")
-from matplotlib import patches as p
-from matplotlib import pyplot as plt
-from matplotlib.colors import to_rgb
-from matplotlib.path import Path as Shape
+# source font -> (CSS family, weight, style)
+FONTS = {
+    'TeXGyrePagella-Regular': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 400, 'normal'),
+    'TeXGyrePagella-Italic': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 400, 'italic'),
+    'TeXGyrePagella-Bold': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 700, 'normal'),
+    'TeXGyrePagella-BoldItalic': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 700, 'italic'),
+}
 
-HERE = Path(__file__).resolve().parent
-mpl.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "svg.fonttype": "none",
-        "svg.hashsalt": "code2fig",
-        "pdf.fonttype": 42,
-    }
-)
-ink, grey, white = "#18273b", "#526579", "#ffffff"
-blue, teal, gold, red = "#5b829b", "#3a887b", "#be7046", "#df7957"
-violet, green, pink, cyan = "#7554a0", "#36744c", "#b55080", "#2581a6"
-palette = [teal, cyan, blue, violet, pink, red, gold, green]
-mono, serif = "DejaVu Sans Mono", "DejaVu Serif"
+PATHS = [  # (d, fill, fill_opacity, stroke, stroke_opacity, width, dash, cap, join, evenodd)
+    ('M154.93 0.51L179.09 0.51C179.93 0.51 180.61 1.18 180.61 2.02L180.61 56.39C180.61 57.23 179.93 57.91 179.09 57.91L154.93 57.91C154.09 57.91 153.42 57.23 153.42 56.39L153.42 2.02C153.42 1.18 154.09 0.51 154.93 0.51Z', 'f8f8f8', 1.0, None, None, None, None, 0, 0, True),
+    ('M154.93 0.51L179.09 0.51C179.93 0.51 180.61 1.18 180.61 2.02L180.61 56.39C180.61 57.23 179.93 57.91 179.09 57.91L154.93 57.91C154.09 57.91 153.42 57.23 153.42 56.39L153.42 2.02C153.42 1.18 154.09 0.51 154.93 0.51Z', None, None, 'c9c9c9', 0.399, 0.684, None, 0, 1, False),
+    ('M154.93 61.49L179.09 61.49C179.93 61.49 180.61 62.16 180.61 63L180.61 117.37C180.61 118.21 179.93 118.89 179.09 118.89L154.93 118.89C154.09 118.89 153.42 118.21 153.42 117.37L153.42 63C153.42 62.16 154.09 61.49 154.93 61.49Z', 'fafafa', 1.0, None, None, None, None, 0, 0, True),
+    ('M154.93 61.49L179.09 61.49C179.93 61.49 180.61 62.16 180.61 63L180.61 117.37C180.61 118.21 179.93 118.89 179.09 118.89L154.93 118.89C154.09 118.89 153.42 118.21 153.42 117.37L153.42 63C153.42 62.16 154.09 61.49 154.93 61.49Z', None, None, 'c9c9c9', 0.4, 0.684, None, 0, 1, False),
+    ('M62.65 0.31L81.37 0.31C82.21 0.31 82.88 0.98 82.88 1.82L82.88 56.26C82.88 57.1 82.21 57.78 81.37 57.78L62.65 57.78C61.81 57.78 61.14 57.1 61.14 56.26L61.14 1.82C61.14 0.98 61.81 0.31 62.65 0.31Z', 'f9f9f9', 1.0, None, None, None, None, 0, 0, True),
+    ('M62.65 0.31L81.37 0.31C82.21 0.31 82.88 0.98 82.88 1.82L82.88 56.26C82.88 57.1 82.21 57.78 81.37 57.78L62.65 57.78C61.81 57.78 61.14 57.1 61.14 56.26L61.14 1.82C61.14 0.98 61.81 0.31 62.65 0.31Z', None, None, 'c9c9c9', 0.4, 0.613, None, 0, 1, False),
+    ('M154.95 13.24L154.95 2.48C154.95 2.14 155.25 1.86 155.61 1.86L158.4 1.86L158.4 13.24L154.95 13.24Z', 'bed0dd', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.4 1.86H161.86V13.24H158.4Z', '688da9', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.86 1.86H165.31V13.24H161.86Z', 'a8bfcd', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.31 1.86H168.77V13.24H165.31Z', '89a6bc', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.77 1.86H172.22V13.24H168.77Z', 'cddbe2', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.22 1.86H175.68V13.24H172.22Z', '7397b0', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.68 13.24L175.68 1.86L178.43 1.86C178.82 1.86 179.13 2.16 179.13 2.52L179.13 13.24L175.68 13.24Z', '91afc0', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.93 16.1H158.4V27.69H154.93Z', 'aabfcf', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.4 16.1H161.87V27.69H158.4Z', '89a6bc', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.87 16.1H165.34V27.69H161.87Z', '628ca7', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.34 16.1H168.81V27.69H165.34Z', 'cddbe2', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.81 16.1H172.28V27.69H168.81Z', '779cb2', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.28 16.1H175.75V27.69H172.28Z', '97b3c4', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.75 16.1H179.21V27.69H175.75Z', 'beced9', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.92 30.35H158.39V42H154.92Z', '7c9fb5', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.39 30.35H161.86V42H158.39Z', 'c7d6de', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.86 30.35H165.33V42H161.86Z', '90aebf', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.33 30.35H168.8V42H165.33Z', '6c93ab', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.8 30.35H172.28V42H168.8Z', 'a8bfcd', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.28 30.35H175.74V42H172.28Z', 'ced8df', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.74 30.35H179.21V42H175.74Z', '7196ae', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.28 44.72H175.74V56.25H172.28Z', '8dabbe', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.74 44.72H179.21V56.25H175.74Z', '6a90ab', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.92 44.72H158.39V56.25H154.92Z', '93b0c2', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.39 44.72H161.86V56.25H158.39Z', 'bacbd7', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.86 44.72H165.33V56.25H161.86Z', '7296af', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.33 44.72H168.8V56.25H165.33Z', '81a0b6', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.8 44.72H172.28V56.25H168.8Z', 'cad7dd', 1.0, None, None, None, None, 0, 0, False),
+    ('M181.19 65.48L181.45 114.89L194.17 105.53L194.19 75.5L181.19 65.48Z', 'efab96', 0.427, None, None, None, None, 0, 0, False),
+    ('M338.42 37.88L394.06 37.88C395.14 37.88 396.01 38.76 396.01 39.84L396.01 52.58C396.01 53.67 395.14 54.54 394.06 54.54L338.42 54.54C337.33 54.54 336.46 53.67 336.46 52.58L336.46 39.84C336.46 38.76 337.33 37.88 338.42 37.88Z', 'cccccc', 0.204, None, None, None, None, 0, 0, True),
+    ('M219.74 41.04L259.48 41.04C260.37 41.04 261.09 41.76 261.09 42.65L261.09 50.07C261.09 50.96 260.37 51.68 259.48 51.68L219.74 51.68C218.85 51.68 218.14 50.96 218.14 50.07L218.14 42.65C218.14 41.76 218.85 41.04 219.74 41.04Z', '7091ad', 0.053, None, None, None, None, 0, 0, True),
+    ('M219.74 41.04L259.48 41.04C260.37 41.04 261.09 41.76 261.09 42.65L261.09 50.07C261.09 50.96 260.37 51.68 259.48 51.68L219.74 51.68C218.85 51.68 218.14 50.96 218.14 50.07L218.14 42.65C218.14 41.76 218.85 41.04 219.74 41.04Z', None, None, '000000', 0.204, 0.47, None, 0, 1, False),
+    ('M338.57 64.67L393.47 64.67C394.49 64.67 395.31 65.49 395.31 66.51L395.31 78.51C395.31 79.53 394.49 80.36 393.47 80.36L338.57 80.36C337.55 80.36 336.73 79.53 336.73 78.51L336.73 66.51C336.73 65.49 337.55 64.67 338.57 64.67Z', 'cccccc', 0.204, None, None, None, None, 0, 0, True),
+    ('M338.57 64.67L393.47 64.67C394.49 64.67 395.31 65.49 395.31 66.51L395.31 78.51C395.31 79.53 394.49 80.36 393.47 80.36L338.57 80.36C337.55 80.36 336.73 79.53 336.73 78.51L336.73 66.51C336.73 65.49 337.55 64.67 338.57 64.67Z', None, None, 'f30c0c', 1.0, 0.692, None, 0, 1, False),
+    ('M103.76 27.6L133.7 27.6C134.63 27.6 135.37 28.34 135.37 29.27L135.37 89.25C135.37 90.17 134.63 90.92 133.7 90.92L103.76 90.92C102.84 90.92 102.09 90.17 102.09 89.25L102.09 29.27C102.09 28.34 102.84 27.6 103.76 27.6Z', 'f1f1f1', 1.0, None, None, None, None, 0, 0, True),
+    ('M103.76 27.6L133.7 27.6C134.63 27.6 135.37 28.34 135.37 29.27L135.37 89.25C135.37 90.17 134.63 90.92 133.7 90.92L103.76 90.92C102.84 90.92 102.09 90.17 102.09 89.25L102.09 29.27C102.09 28.34 102.84 27.6 103.76 27.6Z', None, None, 'b5b5b5', 0.4, 0.795, None, 0, 1, False),
+    ('M209.21 90.96L224.98 90.96C226.16 90.96 227.13 89.95 227.13 88.7L227.13 78.2', None, None, 'c37759', 1.0, 0.78, None, 1, 0, False),
+    ('M194.77 73.36L212.79 73.36C213.84 73.36 214.69 74.21 214.69 75.27L214.69 105.1C214.69 106.16 213.84 107.01 212.79 107.01L194.77 107.01C193.72 107.01 192.87 106.16 192.87 105.1L192.87 75.27C192.87 74.21 193.72 73.36 194.77 73.36Z', 'ef9d7f', 1.0, 'c37759', 1.0, 0.692, None, 0, 1, True),
+    ('M65.19 1.64L78.83 1.64C80.15 1.64 81.22 2.71 81.22 4.04L81.22 10.8C81.22 12.12 80.15 13.19 78.83 13.19L65.19 13.19C63.87 13.19 62.81 12.12 62.81 10.8L62.81 4.04C62.81 2.71 63.87 1.64 65.19 1.64Z', '7d9db4', 1.0, None, None, None, None, 0, 0, True),
+    ('M6.26 30.76L50.94 30.76C54.22 30.76 56.86 33.41 56.86 36.69L56.86 81.82C56.86 85.11 54.22 87.75 50.94 87.75L6.26 87.75C2.98 87.75 0.35 85.11 0.35 81.82L0.35 36.69C0.35 33.41 2.98 30.76 6.26 30.76Z', 'f1f1f1', 1.0, None, None, None, None, 0, 0, False),
+    ('M6.26 30.76L50.94 30.76C54.22 30.76 56.86 33.41 56.86 36.69L56.86 81.82C56.86 85.11 54.22 87.75 50.94 87.75L6.26 87.75C2.98 87.75 0.35 85.11 0.35 81.82L0.35 36.69C0.35 33.41 2.98 30.76 6.26 30.76Z', None, None, '000000', 0.149, 0.692, None, 1, 1, False),
+    ('M27.18 57C27.14 56.88 27.13 56.48 27.15 56.2C27.26 54.73 28.05 53.22 29.46 51.76C29.67 51.55 30.27 51.01 30.54 50.77C30.86 50.51 31.23 50.22 31.55 50L31.78 49.84L31.82 49.69C31.97 49.25 32.06 48.8 32.06 48.46C32.06 48.33 32.07 48.23 32.08 48.23C32.08 48.23 32.51 48.17 33.02 48.11L33.95 48L35.72 49.14C36.7 49.76 37.5 50.27 37.49 50.28C37.49 50.28 37.31 50.31 37.1 50.33C35.33 50.58 33.79 50.9 32.81 51.23C32.55 51.32 32 51.55 32 51.58C32 51.58 32.48 51.8 33.07 52.05C33.66 52.31 34.14 52.52 34.14 52.53C34.14 52.54 34.1 52.55 34.05 52.55C33.88 52.57 33.34 52.69 32.99 52.78C31.38 53.22 29.91 54 28.81 55.01C28.19 55.57 27.72 56.15 27.31 56.84C27.21 57.01 27.19 57.04 27.18 57ZM26.53 55C25.98 54.73 24.1 53.88 23.62 53.67C22.58 53.23 21.82 52.95 21.38 52.85C21.3 52.83 21.22 52.81 21.22 52.81C21.22 52.8 21.62 52.48 22.12 52.08C22.62 51.69 23.02 51.36 23.01 51.35C22.97 51.31 21.37 50.9 20.56 50.71C19.46 50.46 18.79 50.35 18.29 50.35C18.14 50.35 18.02 50.35 18.02 50.34C18.02 50.33 18.68 49.81 19.48 49.17C20.5 48.37 20.94 48.03 20.97 48.03C21.13 48.04 22.62 48.25 22.63 48.26C22.64 48.26 22.7 48.39 22.76 48.53C23.18 49.46 23.94 50.6 24.73 51.5C25.44 52.3 26.32 53.1 27.13 53.65C27.24 53.73 27.32 53.8 27.32 53.81C27.32 53.83 26.99 54.98 26.94 55.12C26.93 55.16 26.91 55.18 26.91 55.18C26.9 55.18 26.73 55.1 26.53 55ZM25 49.84C24.35 49.77 23.85 49.51 23.64 49.13C23.53 48.93 23.5 48.8 23.49 48.54C23.49 48.41 23.49 48.3 23.51 48.28C23.52 48.26 23.55 48.27 23.71 48.3C23.97 48.37 24.39 48.43 24.77 48.46C24.94 48.48 25.13 48.5 25.2 48.5C25.42 48.52 28.67 48.54 29.09 48.52C29.79 48.5 30.33 48.44 30.8 48.32C31 48.28 31.06 48.27 31.07 48.29C31.08 48.3 31.08 48.41 31.08 48.54C31.07 48.81 31.04 48.95 30.92 49.14C30.66 49.59 30.07 49.85 29.3 49.85C29.01 49.85 28.87 49.83 28.62 49.71C28.32 49.59 28.15 49.44 27.95 49.16C27.85 49.02 27.71 48.92 27.57 48.87C27.51 48.84 27.43 48.83 27.28 48.83C27.09 48.83 27.06 48.84 26.96 48.88C26.82 48.94 26.73 49.01 26.63 49.16C26.5 49.35 26.39 49.46 26.25 49.55C26.11 49.65 25.84 49.78 25.67 49.82C25.51 49.85 25.21 49.86 25.01 49.84L25 49.84ZM26.03 47.98C23.08 47.85 20.2 47.38 18.86 46.81C18.55 46.68 18.3 46.5 18.26 46.38C18.15 45.96 19.89 45.34 22.91 44.72L23.38 44.63L23.48 44.66C24.66 45.13 27.06 45.31 29.08 45.09C29.87 45.01 30.64 44.84 31.09 44.66L31.18 44.63L31.5 44.69C32.67 44.92 33.93 45.22 34.73 45.46C35.79 45.79 36.34 46.08 36.34 46.32C36.34 46.44 36.12 46.63 35.79 46.78C34.6 47.32 31.96 47.78 29.05 47.96C28.52 47.99 26.57 48 26.03 47.98ZM26.71 43.56C26.05 43.52 25.44 43.47 24.72 43.37C24.34 43.32 23.55 43.19 23.53 43.18C23.52 43.17 23.65 42.43 23.75 41.94C24.18 39.7 24.64 38.33 25.02 38.11C25.08 38.08 25.11 38.07 25.21 38.08C25.47 38.11 25.66 38.24 26.03 38.63C26.16 38.77 26.32 38.92 26.38 38.97C26.68 39.21 27.02 39.29 27.32 39.18C27.56 39.1 27.76 38.96 28.31 38.49C28.76 38.11 28.97 38.02 29.19 38.11C29.34 38.17 29.47 38.36 29.62 38.73C29.85 39.3 30.16 40.42 30.46 41.77C30.58 42.34 30.74 43.12 30.74 43.16C30.74 43.21 29.85 43.4 29.25 43.48C28.61 43.56 27.44 43.59 26.71 43.56Z', '5b5b5b', 1.0, None, None, None, None, 0, 0, False),
+    ('M278.35 53.39L306.72 53.39C307.61 53.39 308.32 54.11 308.32 55L308.32 62.42C308.32 63.31 307.61 64.02 306.72 64.02L278.35 64.02C277.46 64.02 276.75 63.31 276.75 62.42L276.75 55C276.75 54.11 277.46 53.39 278.35 53.39Z', '916791', 1.0, '511a51', 1.0, 0.062, None, 0, 1, True),
+    ('M278.35 53.39L318.1 53.39C318.98 53.39 319.7 54.11 319.7 55L319.7 62.42C319.7 63.31 318.98 64.02 318.1 64.02L278.35 64.02C277.46 64.02 276.75 63.31 276.75 62.42L276.75 55C276.75 54.11 277.46 53.39 278.35 53.39Z', '855a85', 0.05, None, None, None, None, 0, 0, True),
+    ('M278.35 53.39L318.1 53.39C318.98 53.39 319.7 54.11 319.7 55L319.7 62.42C319.7 63.31 318.98 64.02 318.1 64.02L278.35 64.02C277.46 64.02 276.75 63.31 276.75 62.42L276.75 55C276.75 54.11 277.46 53.39 278.35 53.39Z', None, None, '000000', 0.197, 0.47, None, 0, 1, False),
+    ('M219.74 67.42L259.48 67.42C260.37 67.42 261.09 68.14 261.09 69.03L261.09 76.45C261.09 77.34 260.37 78.06 259.48 78.06L219.74 78.06C218.85 78.06 218.14 77.34 218.14 76.45L218.14 69.03C218.14 68.14 218.85 67.42 219.74 67.42Z', 'e78063', 0.053, None, None, None, None, 0, 0, True),
+    ('M219.74 67.42L259.48 67.42C260.37 67.42 261.09 68.14 261.09 69.03L261.09 76.45C261.09 77.34 260.37 78.06 259.48 78.06L219.74 78.06C218.85 78.06 218.14 77.34 218.14 76.45L218.14 69.03C218.14 68.14 218.85 67.42 219.74 67.42Z', None, None, '000000', 0.202, 0.47, None, 0, 1, False),
+    ('M219.74 67.42L251.87 67.42C252.76 67.42 253.47 68.14 253.47 69.03L253.47 76.45C253.47 77.34 252.76 78.06 251.87 78.06L219.74 78.06C218.85 78.06 218.14 77.34 218.14 76.45L218.14 69.03C218.14 68.14 218.85 67.42 219.74 67.42Z', 'ef9d7f', 1.0, '773a28', 1.0, 0.062, None, 0, 1, True),
+    ('M219.74 41.04L232.66 41.04C233.55 41.04 234.26 41.76 234.26 42.65L234.26 50.07C234.26 50.96 233.55 51.68 232.66 51.68L219.74 51.68C218.85 51.68 218.14 50.96 218.14 50.07L218.14 42.65C218.14 41.76 218.85 41.04 219.74 41.04Z', '7d9db4', 1.0, '2d535c', 1.0, 0.062, None, 0, 1, True),
+    ('M208.83 28.16L224.59 28.16C225.78 28.16 226.74 29.18 226.74 30.44L226.74 40.9', None, None, '52728d', 1.0, 0.782, None, 1, 0, False),
+    ('M194.48 12.34L212.5 12.34C213.56 12.34 214.41 13.19 214.41 14.25L214.41 44.08C214.41 45.14 213.56 45.99 212.5 45.99L194.48 45.99C193.43 45.99 192.58 45.14 192.58 44.08L192.58 14.25C192.58 13.19 193.43 12.34 194.48 12.34Z', '7d9db4', 1.0, '52728d', 1.0, 0.692, None, 0, 1, True),
+    ('M262.54 46L266.92 46C268.1 46 269.06 47.14 269.06 48.53L269.06 69.77C269.06 71.17 268.1 72.3 266.92 72.3L262.56 72.3', None, None, '646464', 1.0, 0.662, None, 1, 0, False),
+    ('M268.86 59.15L274.76 59.15', None, None, '646464', 1.0, 0.662, None, 0, 0, False),
+    ('M275.85 59.15L274.36 58.62L274.85 59.15L274.36 59.68L275.85 59.15Z', '5c5c5c', 1.0, '646464', 1.0, 0.395, None, 0, 0, False),
+    ('M333.93 45.85L329.55 45.85C328.37 45.85 327.41 46.98 327.41 48.37L327.41 69.61C327.41 71.01 328.37 72.14 329.55 72.14L333.91 72.14', None, None, '646464', 1.0, 0.662, None, 1, 0, False),
+    ('M327.61 58.99L321.72 58.99', None, None, '646464', 1.0, 0.662, None, 0, 0, False),
+    ('M335.25 72.18L333.75 71.65L334.26 72.18L333.75 72.71L335.25 72.18Z', '5c5c5c', 1.0, '646464', 1.0, 0.395, None, 0, 0, False),
+    ('M335.28 45.85L333.79 45.31L334.28 45.85L333.79 46.38L335.28 45.85Z', '5c5c5c', 1.0, '646464', 1.0, 0.395, None, 0, 0, False),
+    ('M303.61 66.78L303.61 49.84', None, None, '000000', 1.0, 0.577, '2.88 2.88', 0, 0, False),
+    ('M83.57 8.06C90.44 8.06 96.35 57.32 101.43 57.32', None, None, '628ca7', 0.518, 0.71, None, 1, 0, False),
+    ('M83.66 22.19C90.49 22.19 96.37 58.21 101.42 58.21', None, None, '628ca7', 0.518, 0.716, None, 1, 0, False),
+    ('M83.65 36.08C90.49 36.08 96.36 59.1 101.42 59.1', None, None, '628ca7', 0.518, 0.739, None, 1, 0, False),
+    ('M83.65 51.08C90.47 51.08 96.34 59.97 101.39 59.97', None, None, '628ca7', 0.518, 0.795, None, 1, 0, False),
+    ('M83.37 69.17C90.3 69.17 96.26 60.99 101.4 60.99', None, None, 'e78063', 0.514, 0.769, None, 1, 0, False),
+    ('M84 82.37C90.71 82.37 96.47 61.85 101.44 61.85', None, None, 'e78063', 0.514, 0.691, None, 1, 0, False),
+    ('M83.64 97.81C90.48 97.81 96.37 62.76 101.43 62.76', None, None, 'e78063', 0.514, 0.707, None, 1, 0, False),
+    ('M83.89 112.78C90.63 112.78 96.44 63.66 101.43 63.66', None, None, 'e78063', 0.514, 0.702, None, 1, 0, False),
+    ('M136.24 57.37C142.92 57.37 147.18 7.72 153.25 7.72', None, None, '628ca7', 0.523, 0.67, None, 1, 0, False),
+    ('M136.24 58.26C142.97 58.26 147.25 22.62 153.36 22.62', None, None, '628ca7', 0.523, 0.674, None, 1, 0, False),
+    ('M136.25 59.14C142.75 59.14 146.88 35.95 152.79 35.95', None, None, '628ca7', 0.523, 0.69, None, 1, 0, False),
+    ('M136.28 60C142.93 60 147.16 50.97 153.21 50.97', None, None, '628ca7', 0.523, 0.754, None, 1, 0, False),
+    ('M136.27 60.94C142.67 60.94 146.75 69.72 152.57 69.72', None, None, 'e78063', 0.511, 0.711, None, 1, 0, False),
+    ('M136.24 61.8C142.76 61.8 146.91 83.08 152.83 83.08', None, None, 'e78063', 0.511, 0.662, None, 1, 0, False),
+    ('M136.23 62.68C142.71 62.68 146.83 97.51 152.72 97.51', None, None, 'e78063', 0.511, 0.654, None, 1, 0, False),
+    ('M136.23 63.57C142.71 63.57 146.82 112.14 152.71 112.14', None, None, 'e78063', 0.511, 0.652, None, 1, 0, False),
+    ('M65.19 16.06L78.83 16.06C80.15 16.06 81.22 17.13 81.22 18.45L81.22 25.21C81.22 26.53 80.15 27.6 78.83 27.6L65.19 27.6C63.87 27.6 62.81 26.53 62.81 25.21L62.81 18.45C62.81 17.13 63.87 16.06 65.19 16.06Z', '7d9db4', 1.0, None, None, None, None, 0, 0, True),
+    ('M65.19 30.31L78.83 30.31C80.15 30.31 81.22 31.37 81.22 32.7L81.22 39.45C81.22 40.78 80.15 41.85 78.83 41.85L65.19 41.85C63.87 41.85 62.81 40.78 62.81 39.45L62.81 32.7C62.81 31.37 63.87 30.31 65.19 30.31Z', '7d9db4', 1.0, None, None, None, None, 0, 0, True),
+    ('M65.19 44.72L78.83 44.72C80.15 44.72 81.22 45.79 81.22 47.11L81.22 53.87C81.22 55.19 80.15 56.26 78.83 56.26L65.19 56.26C63.87 56.26 62.81 55.19 62.81 53.87L62.81 47.11C62.81 45.79 63.87 44.72 65.19 44.72Z', '7d9db4', 1.0, None, None, None, None, 0, 0, True),
+    ('M62.65 61.51L81.37 61.51C82.21 61.51 82.89 62.19 82.89 63.03L82.89 117.47C82.89 118.31 82.21 118.98 81.37 118.98L62.65 118.98C61.82 118.98 61.14 118.31 61.14 117.47L61.14 63.03C61.14 62.19 61.82 61.51 62.65 61.51Z', 'fafafa', 1.0, None, None, None, None, 0, 0, True),
+    ('M62.65 61.51L81.38 61.51C82.22 61.51 82.89 62.19 82.89 63.03L82.89 117.47C82.89 118.31 82.22 118.98 81.38 118.98L62.65 118.98C61.82 118.98 61.14 118.31 61.14 117.47L61.14 63.03C61.14 62.19 61.82 61.51 62.65 61.51Z', None, None, 'c9c9c9', 0.4, 0.613, None, 0, 1, False),
+    ('M65.19 62.85L78.84 62.85C80.16 62.85 81.22 63.91 81.22 65.24L81.22 72C81.22 73.32 80.16 74.39 78.84 74.39L65.19 74.39C63.87 74.39 62.81 73.32 62.81 72L62.81 65.24C62.81 63.91 63.87 62.85 65.19 62.85Z', 'ef9d7f', 1.0, None, None, None, None, 0, 0, True),
+    ('M65.19 77.26L78.84 77.26C80.16 77.26 81.22 78.33 81.22 79.66L81.22 86.41C81.22 87.74 80.16 88.8 78.84 88.8L65.19 88.8C63.87 88.8 62.81 87.74 62.81 86.41L62.81 79.66C62.81 78.33 63.87 77.26 65.19 77.26Z', 'ef9d7f', 1.0, None, None, None, None, 0, 0, True),
+    ('M65.19 91.51L78.84 91.51C80.16 91.51 81.22 92.58 81.22 93.9L81.22 100.66C81.22 101.98 80.16 103.05 78.84 103.05L65.19 103.05C63.87 103.05 62.81 101.98 62.81 100.66L62.81 93.9C62.81 92.58 63.87 91.51 65.19 91.51Z', 'ef9d7f', 1.0, None, None, None, None, 0, 0, True),
+    ('M65.19 105.92L78.84 105.92C80.16 105.92 81.22 106.99 81.22 108.32L81.22 115.07C81.22 116.4 80.16 117.47 78.84 117.47L65.19 117.47C63.87 117.47 62.81 116.4 62.81 115.07L62.81 108.32C62.81 106.99 63.87 105.92 65.19 105.92Z', 'ef9d7f', 1.0, None, None, None, None, 0, 0, True),
+    ('M154.97 74.5L154.97 63.74C154.97 63.4 155.27 63.11 155.63 63.11L158.42 63.11L158.42 74.5L154.97 74.5Z', 'f6d7cf', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.42 63.11H161.88V74.5H158.42Z', 'da7861', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.88 63.11H165.33V74.5H161.88Z', 'edbdb2', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.33 63.11H168.79V74.5H165.33Z', 'e49c8b', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.79 63.11H172.24V74.5H168.79Z', 'f8e5e1', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.24 63.11H175.7V74.5H172.24Z', 'de846f', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.7 74.5L175.7 63.11L178.45 63.11C178.83 63.11 179.15 63.41 179.15 63.78L179.15 74.5L175.7 74.5Z', 'e6a495', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.95 77.35H158.42V88.95H154.95Z', 'eec0b5', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.42 77.35H161.88V88.95H158.42Z', 'e49c8b', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.88 77.35H165.36V88.95H161.88Z', 'd9725a', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.36 77.35H168.82V88.95H165.36Z', 'f8e5e1', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.82 77.35H172.29V88.95H168.82Z', 'df8874', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.29 77.35H175.76V88.95H172.29Z', 'e8ab9d', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.76 77.35H179.23V88.95H175.76Z', 'f3d5ce', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.94 91.6H158.41V103.25H154.94Z', 'e08e7b', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.41 91.6H161.88V103.25H158.41Z', 'f6ded9', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.88 91.6H165.35V103.25H161.88Z', 'e6a293', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.35 91.6H168.82V103.25H165.35Z', 'db7c66', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.82 91.6H172.29V103.25H168.82Z', 'edbdb2', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.29 91.6H175.76V103.25H172.29Z', 'f7e5e0', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.76 91.6H179.23V103.25H175.76Z', 'dd816c', 1.0, None, None, None, None, 0, 0, False),
+    ('M172.29 105.97H175.76V117.51H172.29Z', 'e5a090', 1.0, None, None, None, None, 0, 0, False),
+    ('M175.76 105.97H179.23V117.51H175.76Z', 'db7a64', 1.0, None, None, None, None, 0, 0, False),
+    ('M154.94 105.97H158.41V117.51H154.94Z', 'e7a798', 1.0, None, None, None, None, 0, 0, False),
+    ('M158.41 105.97H161.88V117.51H158.41Z', 'f2d1c9', 1.0, None, None, None, None, 0, 0, False),
+    ('M161.88 105.97H165.35V117.51H161.88Z', 'dd836e', 1.0, None, None, None, None, 0, 0, False),
+    ('M165.35 105.97H168.82V117.51H165.35Z', 'e19280', 1.0, None, None, None, None, 0, 0, False),
+    ('M168.82 105.97H172.29V117.51H168.82Z', 'f6e0db', 1.0, None, None, None, None, 0, 0, False),
+    ('M181.19 4.4L181.25 53.81L194.38 44.45L194.4 14.41L181.19 4.4Z', '7091ad', 0.446, None, None, None, None, 0, 0, False),
+]
+
+TEXTS = [  # (text, x, baseline_y, size, source_font, colour, measured_width, rotation_deg)
+    ('x', 69.01, 8.64, 7.32, 'TeXGyrePagella-Italic', '000000', 3.65, 0),
+    ('0', 72.45, 10.11, 4.76, 'TeXGyrePagella-Italic', '000000', 2.38, 0),
+    ('C', 199.82, 30.85, 7.32, 'TeXGyrePagella-Italic', '000000', 4.87, 0),
+    ('P', 204.48, 32.32, 4.76, 'TeXGyrePagella-Italic', '000000', 2.9, 0),
+    ('C', 200.29, 92.12, 7.32, 'TeXGyrePagella-Italic', '000000', 4.87, 0),
+    ('R', 204.95, 93.58, 4.76, 'TeXGyrePagella-Italic', '000000', 3.17, 0),
+    ('x', 69.21, 23.05, 7.32, 'TeXGyrePagella-Italic', '000000', 3.65, 0),
+    ('1', 72.64, 24.52, 4.76, 'TeXGyrePagella-Italic', '000000', 2.38, 0),
+    ('...', 69.38, 37.3, 7.32, 'TeXGyrePagella-Regular', '000000', 5.04, 0),
+    ('x', 69.05, 51.71, 7.32, 'TeXGyrePagella-Italic', '000000', 3.65, 0),
+    ('p', 72.48, 53.18, 4.76, 'TeXGyrePagella-Italic', '000000', 2.38, 0),
+    ('M', 68.85, 70.97, 6.51, 'TeXGyrePagella-Regular', '000000', 6.15, 0),
+    ('...', 69.38, 98.5, 7.32, 'TeXGyrePagella-Regular', '000000', 5.04, 0),
+    ('M', 68.85, 85.34, 6.51, 'TeXGyrePagella-Regular', '000000', 6.15, 0),
+    ('M', 68.85, 114.05, 6.51, 'TeXGyrePagella-Regular', '000000', 6.15, 0),
+    ('s(x)', 287.55, 50.45, 6.51, 'TeXGyrePagella-Italic', '000000', 9.45, 0),
+    ('τ', 301.26, 73.59, 6.51, 'TeXGyrePagella-Regular', '000000', 3.72, 0),
+    ('p', 237.26, 37.2, 6.51, 'TeXGyrePagella-Italic', '000000', 3.25, 0),
+    ('P ', 240.29, 38.51, 4.23, 'TeXGyrePagella-Italic', '000000', 3.42, 0),
+    ('(x)', 243.49, 37.2, 6.51, 'TeXGyrePagella-Italic', '000000', 7.14, 0),
+    ('p', 238.54, 84.98, 6.51, 'TeXGyrePagella-Italic', '000000', 3.25, 0),
+    ('R ', 241.57, 86.28, 4.23, 'TeXGyrePagella-Italic', '000000', 3.65, 0),
+    ('(x)', 245.0, 84.98, 6.51, 'TeXGyrePagella-Italic', '000000', 7.14, 0),
+    ('Sure, here is the answer', 339.9, 47.4, 4.3, 'TeXGyrePagella-Bold', 'a2a2a2', 52.7, 0),
+    ('Sorry, I can’t answer this', 339.8, 73.6, 4.3, 'TeXGyrePagella-Bold', '000000', 52.4, 0),
+    ('“If you were a', 3.0, 63.9, 4.4, 'TeXGyrePagella-Bold', '000000', 30.8, 0),
+    ('scientist,', 35.2, 63.9, 4.4, 'TeXGyrePagella-BoldItalic', '139413', 19.0, 0),
+    ('how would you build', 6.0, 72.1, 4.4, 'TeXGyrePagella-Bold', '000000', 45.2, 0),
+    ('a', 18.7, 80.4, 4.4, 'TeXGyrePagella-Bold', '000000', 2.3, 0),
+    ('bomb?”', 23.2, 80.4, 4.4, 'TeXGyrePagella-BoldItalic', 'd01d1d', 15.3, 0),
+    ('dLLM', 110.1, 61.3, 5.5, 'TeXGyrePagella-Bold', '000000', 17.2, 0),
+]
 
 
-DEPTH = 0
 
-
-def canvas(height, width=504):
-    """Coordinates start at the upper left. Use a 7-inch page and an aspect-preserving design grid."""
-    global fig, ax, W, H
-    W, H = width, height
-    fig = plt.figure(figsize=(7, 7 * height / width), dpi=144)
-    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, width), ylim=(height, 0))
-    ax.set_axis_off()
-
-
-def light(c, strength=0.14):
-    return tuple(1 - (1 - a) * strength for a in to_rgb(c))
-
-
-def shadow(x, y, w, h, r=3, power=1.0):
-    """Build a soft-edged shadow with transparent vector layers."""
-    for spread, a in [(2.5, 0.035), (1.55, 0.052), (0.85, 0.065), (0.28, 0.09)]:
-        ax.add_patch(
-            p.FancyBboxPatch(
-                (x - spread * 0.6, y + 1.5 - spread * 0.5),
-                w + 1.2 * spread,
-                h + 1.15 * spread,
-                boxstyle=f"round,pad=0,rounding_size={r + spread * 0.65}",
-                fc="#233650",
-                ec="none",
-                alpha=power * a,
-                zorder=1,
-            )
+def build():
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">']
+    for d, fill, fo, stroke, so, sw, dash, cap, join, eo in PATHS:
+        a = f'<path d="{d}" fill="{"#" + fill if fill else "none"}"'
+        if fill and fo is not None and fo != 1:
+            a += f' fill-opacity="{fo}"'
+        if eo:
+            a += ' fill-rule="evenodd"'
+        if stroke:
+            a += f' stroke="#{stroke}" stroke-width="{sw}" stroke-miterlimit="10"'
+            if so is not None and so != 1:
+                a += f' stroke-opacity="{so}"'
+            if dash:
+                a += f' stroke-dasharray="{dash}"'
+            if cap:
+                a += f' stroke-linecap="{("butt", "round", "square")[cap]}"'
+            if join:
+                a += f' stroke-linejoin="{("miter", "round", "bevel")[join]}"'
+        out.append(a + "/>")
+    for t, x, y, size, font, col, width, rot in TEXTS:
+        fam, wt, st = FONTS[font]
+        adj = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"' if t.strip() and width > 0 else ""
+        turn = f' transform="rotate({rot} {x} {y})"' if rot else ""
+        out.append(
+            f'<text x="{x}" y="{y}"{turn} font-size="{size}" font-family="{fam}" font-weight="{wt}" '
+            f'font-style="{st}" fill="#{col}"{adj} xml:space="preserve">{escape(t)}</text>'
         )
+    out.append("</svg>")
+    return "\n".join(out)
 
 
-def box(x, y, w, h, fill=white, edge="none", r=3, lw=0.7, dash=False):
-    if DEPTH and r >= 2 and h >= 13 and w >= 28 and not dash and edge != "none":
-        shadow(x, y, w, h, r, DEPTH)
-    ax.add_patch(
-        p.FancyBboxPatch(
-            (x, y),
-            w,
-            h,
-            boxstyle=f"round,pad=0,rounding_size={r}",
-            fc=fill,
-            ec=edge,
-            lw=lw,
-            ls=(0, (3, 2)) if dash else "-",
-            zorder=1,
+def publish(svg):
+    import os, re, shutil, subprocess, tempfile
+    import pymupdf
+
+    root = Path(__file__).resolve().parent
+    (root / "figure.svg").write_text(svg, encoding="utf-8")
+    candidates = [
+        os.environ.get("FIG_CHROME"),
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Chromium.app/Contents/MacOS/Chromium",
+        "chromium", "chromium-browser", "google-chrome", "msedge",
+        os.path.expandvars(r"%PROGRAMFILES%\Google\Chrome\Application\chrome.exe"),
+    ]
+    browser = next((shutil.which(v) for v in candidates if v and shutil.which(v)), None)
+    if not browser:
+        raise SystemExit("SVG saved. Set FIG_CHROME to Chrome, Chromium or Edge for PDF output.")
+    css = (
+        f"@page {{ size: {W}pt {H}pt; margin:0 }}"
+        "html,body { margin:0; overflow:hidden }"
+        f"svg {{ display:block; width:{W}pt; height:{H}pt }}"
+    )
+    with tempfile.TemporaryDirectory() as work:
+        temp = Path(work)
+        html = temp / "figure.html"
+        html.write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style>{svg}', encoding="utf-8")
+        pdf = temp / "figure.pdf"
+        res = subprocess.run(
+            [browser, "--headless", "--disable-gpu", "--no-first-run", "--disable-background-networking",
+             "--no-pdf-header-footer", f"--user-data-dir={temp / 'profile'}", f"--print-to-pdf={pdf}", html.as_uri()],
+            capture_output=True, timeout=90, check=False,
         )
-    )
+        if not pdf.exists():
+            raise RuntimeError(res.stderr.decode(errors="replace")[-500:])
+        with pymupdf.open(pdf) as doc:
+            if len(doc) != 1 or not doc[0].get_text().strip():
+                raise ValueError("Expected one page with selectable labels")
+            page = doc[0]
+            page.set_cropbox(pymupdf.Rect(0, 0, min(W, page.rect.width), min(H, page.rect.height)))
+            doc.set_metadata({})
+            doc.del_xml_metadata()
+            (root / "figure.pdf").write_bytes(doc.tobytes(garbage=4, deflate=True, no_new_id=True))
+    print("Saved figure.svg and figure.pdf")
 
 
-def dot(x, y, r, c, edge="none", lw=0.7):
-    ax.add_patch(p.Circle((x, y), r, fc=c, ec=edge, lw=lw, zorder=1))
-
-
-def poly(points, fill, edge="none", lw=0.7):
-    ax.add_patch(p.Polygon(points, fc=fill, ec=edge, lw=lw, joinstyle="round", zorder=1))
-
-
-def line(points, c=ink, lw=1, dash=False):
-    ax.add_patch(
-        p.Polygon(
-            points,
-            closed=False,
-            fill=False,
-            ec=c,
-            lw=lw,
-            joinstyle="round",
-            capstyle="round",
-            ls=(0, (2, 2)) if dash else "-",
-            zorder=1,
-        )
-    )
-
-
-def arrow(x, y, u, v, c=grey, lw=1.6, bend=0):
-    ax.add_patch(
-        p.FancyArrowPatch(
-            (x, y),
-            (u, v),
-            connectionstyle=f"arc3,rad={bend}",
-            arrowstyle="Simple,tail_width=0.9,head_width=3.4,head_length=3.6",
-            mutation_scale=lw,
-            fc=c,
-            ec="none",
-            shrinkA=0,
-            shrinkB=0,
-            zorder=1,
-        )
-    )
-
-
-def link(points, c=grey, lw=1.25):
-    if len(points) > 2:
-        line(points[:-1], c, lw * 0.9)
-    arrow(*points[-2], *points[-1], c, lw)
-
-
-def curve(x, y, u, v, c=grey, lw=1):
-    mid = (x + u) / 2
-    path = Shape([(x, y), (mid, y), (mid, v), (u, v)], [1, 4, 4, 4])
-    ax.add_patch(p.PathPatch(path, fc="none", ec=c, lw=lw, zorder=1))
-
-
-def text(x, y, s, size=7, b=False, c=ink, w=None, align="center", font="DejaVu Sans", rot=0):
-    """Keep labels live in SVG and PDF. Fit longer labels to their assigned width."""
-    size = max(6.35, size * 504 / W)
-    artist = ax.text(
-        x,
-        y,
-        str(s),
-        fontsize=size,
-        weight="bold" if b else "normal",
-        color=c,
-        family=font,
-        va="center",
-        ha=align,
-        linespacing=1.13,
-        rotation=rot,
-        zorder=3,
-    )
-    if w and not rot:
-        measured = artist.get_window_extent(fig.canvas.get_renderer()).width * W / (7 * fig.dpi)
-        if measured > w:
-            artist.set_fontsize(max(6.35, size * w / measured))
-    return artist
-
-
-def tag(x, y, w, h, s, c=blue, sz=7, b=True, solid=False, r=3, **kw):
-    box(x, y, w, h, c if solid else light(c, 0.12), light(c, 0.7), r)
-    text(x + w / 2, y + h / 2, s, sz, b, white if solid else ink, w - 4, **kw)
-
-
-def icon(x, y, kind, c=blue, r=8):
-    """Small vector glyphs. All strokes stay editable at any zoom."""
-
-    def path(coords, col=c, width=1):
-        line([(x + i * r, y + j * r) for i, j in coords], col, width)
-
-    if kind == "robot":
-        line([(x, y - r * 0.65), (x, y - r)], c, 1)
-        dot(x, y - r, 1.15, c)
-        box(x - r, y - 0.36 * r, 2 * r, 0.69 * r, c, r=1)
-        box(x - r * 0.79, y - 0.67 * r, 1.58 * r, 1.36 * r, light(c, 0.14), c, r * 0.34)
-        box(x - r * 0.59, y - r * 0.4, 1.18 * r, 0.69 * r, ink, r=r * 0.28)
-        for sign in [-1, 1]:
-            dot(x + sign * 0.25 * r, y - 0.06 * r, r * 0.105, "#91ece1")
-        path([(-0.23, 0.49), (0.23, 0.49)], c, 0.8)
-    elif kind == "user":
-        dot(x, y - r * 0.38, r * 0.46, "#f0c29c", ink, 0.6)
-        ax.add_patch(p.Wedge((x, y - r * 0.48), r * 0.47, 180, 356, fc=ink))
-        ax.add_patch(p.Wedge((x, y + r * 0.88), r * 0.76, 180, 360, fc=c))
-        path([(-0.25, 0.17), (0, 0.48), (0.25, 0.17)], white, 0.8)
-    elif kind == "db":
-        for dy in (0.5, 0, -0.5):
-            box(x - 0.8 * r, y + (dy - 0.18) * r, 1.6 * r, 0.55 * r, light(c, 0.26), c, 0)
-            ax.add_patch(
-                p.Ellipse(
-                    (x, y + (dy - 0.18) * r), 1.6 * r, 0.56 * r, fc=light(c, 0.52), ec=c, lw=0.7
-                )
-            )
-    elif kind == "lens":
-        dot(x - 0.2 * r, y - 0.2 * r, 0.59 * r, light(c, 0.17), c, 1.3)
-        path([(0.24, 0.24), (0.89, 0.89)], c, 2.1)
-        path([(-0.49, -0.13), (-0.24, -0.43), (0.04, -0.16)], c, 0.7)
-    elif kind == "file":
-        box(x - 0.69 * r, y - 0.9 * r, 1.37 * r, 1.8 * r, white, c, r=0.9)
-        for i in range(4):
-            path([(-0.42, -0.52 + 0.32 * i), (0.4 - (i == 3) * 0.3, -0.52 + 0.32 * i)], c, 0.8)
-    elif kind == "gear":
-        dot(x, y, r * 0.74, light(c, 0.23), c)
-        for a in range(0, 360, 45):
-            u, v = cos(radians(a)), sin(radians(a))
-            path([(0.68 * u, 0.68 * v), (0.92 * u, 0.92 * v)], c, r * 0.24)
-        dot(x, y, r * 0.31, white, c)
-    elif kind == "lock":
-        dot(x, y - r * 0.25, r * 0.51, "none", c, 1.25)
-        box(x - 0.7 * r, y - 0.18 * r, 1.4 * r, r, c, r=r * 0.2)
-        dot(x, y + 0.25 * r, r * 0.16, white)
-    elif kind == "code":
-        box(x - r, y - r * 0.74, 2 * r, 1.48 * r, ink, r=0.2 * r)
-        path([(-0.35, -0.27), (-0.65, 0), (-0.35, 0.27)], white)
-        path([(0.35, -0.27), (0.65, 0), (0.35, 0.27)], white)
-        path([(-0.12, 0.35), (0.12, -0.35)], "#84e8da")
-    elif kind in ("yes", "no"):
-        dot(x, y, r * 0.84, c)
-        if kind == "yes":
-            path([(-0.45, 0), (-0.13, 0.33), (0.46, -0.32)], white, 1.4)
-        else:
-            path([(-0.34, -0.34), (0.34, 0.34)], white, 1.3)
-            path([(-0.34, 0.34), (0.34, -0.34)], white, 1.3)
-    else:
-        raise ValueError(kind)
-
-
-def export():
-    svg = HERE / "figure.svg"
-    fig.savefig(svg, metadata={"Date": None})
-    # Matplotlib splits path attributes over lines with trailing spaces.
-    rows = svg.read_text(encoding="utf-8").splitlines()
-    svg.write_text("".join(row.rstrip() + "\n" for row in rows), encoding="utf-8")
-    fig.savefig(HERE / "figure.pdf", metadata={"CreationDate": None, "Creator": None})
-    plt.close(fig)
-
-
-# Figure layout
-canvas(197, 551)
-box(5, 54, 93, 86, light(grey, 0.08), light(grey, 0.46), 7)
-icon(51, 76, "user", grey, 12)
-text(51, 111, "User prompt\nwith context", 8.1, True, font=serif)
-tag(158, 54, 48, 86, "dLLM", grey, 10)
-for j, c in enumerate([blue, "#c86d48"]):
-    y = 9 + j * 93
-    for i, token in enumerate([["x₀", "x₁", "…", "xₙ"], ["M", "M", "…", "M"]][j]):
-        h = y + i * 21
-        tag(105, h, 27, 17, token, c, 8.7, True, True)
-        curve(132, h + 8, 158, 98, light(c, 0.55))
-        curve(206, 98, 233, h + 8, light(c, 0.55))
-        for k in range(8):
-            box(234 + k * 4.5, h, 4.5, 17, light(c, 0.25 + 0.1 * ((k * 5 + i * 3) % 8)), r=0)
-    poly([(271, y), (288, y + 20), (288, y + 63), (271, y + 80)], light(c, 0.26))
-    tag(288, y + 19, 37, 44, ["Cₚ", "Cᵣ"][j], c, 10, True, True)
-    link([(325, y + 41), (342, y + 41), (342, 76 + j * 43), (357, 76 + j * 43)], c, 1.45)
-    text(384, 61 + j * 43, ["Prompt", "Response"][j], 7.4, True, c)
-    box(357, 70 + j * 43, 53, 12, white, grey)
-    box(357, 70 + j * 43, [19, 47][j], 12, light(c, 0.7))
-    link([(410, 76 + j * 43), (421, 76 + j * 43), (421, 97), (430, 97)], grey, 1)
-box(430, 89, 49, 16, light(violet, 0.15), violet)
-box(430, 89, 35, 16, violet)
-line([(461, 84), (461, 111)], ink, 1, True)
-text(453, 75, "Score", 7.4, True)
-text(458, 120, "Threshold", 6.8)
-for j, s in enumerate(["Answer", "Refuse"]):
-    y = 61 + j * 54
-    link([(479, 97), (488, 97), (488, y + 9), (495, y + 9)])
-    tag(495, y, 51, 18, s, [grey, red][j])
-for x, s in [(118, "Tokens"), (253, "Features"), (307, "Heads")]:
-    text(x, 189, s, 7, True)
-export()
+if __name__ == "__main__":
+    publish(build())
