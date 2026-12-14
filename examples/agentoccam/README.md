@@ -14,7 +14,7 @@ uv run draw.py
 
 Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backend and needs no display server.
 
-The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
+The script writes `figure.svg` and `figure.pdf` beside itself. The drawing grid is 1060 × 369, with its origin at the top left. Edit `connections()` to reroute the two paths. Edit `actions()`, `speech()` or `observations()` to change their contents.
 
 ## Reproduce from the original PDF
 
@@ -26,10 +26,12 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[AgentOccam · Fig. 1](https://arxiv.org/abs/2410.13825)
+AgentOccam · Fig. 1. [Paper](https://arxiv.org/abs/2410.13825)
 
-The agent and environment keep separate action and observation paths.
+## Notes
+
+This vector adaptation follows the original panel proportions, color palette and feedback paths. The robot and browser windows are hand-coded illustrations. The observation excerpts are shortened to fit at seven inches. The script uses bundled DejaVu fonts.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

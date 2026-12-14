@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[TrustVAU · Fig. 1](https://openreview.net/forum?id=7waVdY1WmW)
+TrustVAU · Fig. 1. [Paper](https://openreview.net/forum?id=7waVdY1WmW)
+
+## Notes
 
 A condensed example shows the layout of extraction, event alignment and scoring.
 

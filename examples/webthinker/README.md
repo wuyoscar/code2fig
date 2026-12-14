@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 3 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[WebThinker · Fig. 3](https://arxiv.org/abs/2504.21776)
+WebThinker · Fig. 3. [Paper](https://arxiv.org/abs/2504.21776)
+
+## Notes
 
 Small node chains mark transitions between the three systems.
 

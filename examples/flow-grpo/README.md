@@ -2,11 +2,23 @@
 
 分组轨迹与反馈弧线
 
-[![Grouped rollouts with a feedback arc](../../assets/flow-grpo.webp)](figure.pdf)
+[![Flow-GRPO in TikZ](../../assets/flow-grpo.webp)](tikz.pdf)
 
-[Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+[LaTeX / TikZ](draw.tex) · [Raw TeX](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/flow-grpo/draw.tex) · [PDF](tikz.pdf)
 
-## Run
+## Typeset the equations
+
+Run the following in the example folder with pdfLaTeX, `standalone`, `newtxtext`, `newtxmath` and TikZ. The result is `tikz.pdf`. Edit the trajectory macros to change the subscripts, superscripts or row lengths.
+
+```sh
+pdflatex -no-shell-escape -jobname=tikz draw.tex
+```
+
+For an optional outlined SVG, use Poppler’s `pdftocairo -svg tikz.pdf tikz.svg`. Edit mathematical text in the TeX source.
+
+## Python alternative
+
+The earlier simplified layout remains available as a separate [Python script](draw.py), [SVG](figure.svg) and [PDF](figure.pdf).
 
 ```sh
 uv run draw.py
@@ -26,9 +38,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 4 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[AgentFlow · Flow-GRPO](https://arxiv.org/abs/2510.05592)
+AgentFlow · Flow-GRPO. [Paper](https://arxiv.org/abs/2510.05592)
+
+## Notes
 
 The repeated rows communicate variable trajectory lengths.
 

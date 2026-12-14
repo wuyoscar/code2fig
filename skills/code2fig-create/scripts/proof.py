@@ -13,15 +13,24 @@ import pymupdf as pdf
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("folder", type=Path)
+    ap.add_argument(
+        "target", type=Path, help="A folder with figure.svg and figure.pdf, or a standalone PDF"
+    )
     ap.add_argument("--width", type=float, default=7, help="Placement width in inches")
     args = ap.parse_args()
     if args.width <= 0:
         ap.error("Width must be positive")
-    svg = ET.parse(args.folder / "figure.svg").getroot()
-    if not svg.findall(".//{*}text"):
-        raise ValueError("No editable SVG labels")
-    with pdf.open(args.folder / "figure.pdf") as doc:
+    if args.target.is_dir():
+        svg = ET.parse(args.target / "figure.svg").getroot()
+        if not svg.findall(".//{*}text"):
+            raise ValueError("No editable SVG labels")
+        source = args.target / "figure.pdf"
+    elif args.target.suffix.lower() == ".pdf":
+        source = args.target
+        print("PDF only. SVG editability was not checked.")
+    else:
+        ap.error("Expected a figure directory or a PDF file")
+    with pdf.open(source) as doc:
         if len(doc) != 1:
             raise ValueError("Expected one page")
         page = doc[0]
@@ -36,7 +45,7 @@ def main():
             raise ValueError("No selectable PDF text")
         minimum = min(s["size"] for s in spans) * args.width * 72 / page.rect.width
         print(
-            f"{args.folder.name} · {len(spans)} text runs · {minimum:.2f} pt minimum at {args.width:g} in"
+            f"{args.target.name} · {len(spans)} text runs · {minimum:.2f} pt minimum at {args.width:g} in"
         )
         if any(not page.rect.contains(pdf.Rect(s["bbox"])) for s in spans):
             raise ValueError("Text extends off page")

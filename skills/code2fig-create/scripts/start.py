@@ -1,8 +1,15 @@
-"""Make an independent working copy of a gallery script. No network access."""
+"""Copy a bundled example into a new directory for editing. No network access."""
 
 import argparse
+import re
 import zipfile
 from pathlib import Path
+
+COMMANDS = {
+    "draw.mjs": "node draw.mjs",
+    "draw.tex": "pdflatex -no-shell-escape -jobname=tikz draw.tex",
+    "draw.py": "uv run draw.py",
+}
 
 
 def main():
@@ -11,21 +18,29 @@ def main():
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
-    with zipfile.ZipFile(Path(__file__).resolve().parents[1] / "assets" / "templates.zip") as sf:
-        available = sorted(
-            p.removesuffix("/draw.py") for p in sf.namelist() if p.endswith("/draw.py")
-        )
+    bundle = Path(__file__).resolve().parents[1] / "assets" / "templates.zip"
+    with zipfile.ZipFile(bundle) as archive:
+        entries = {}
+        for path in archive.namelist():
+            slug, _, filename = path.partition("/")
+            if re.fullmatch(r"[a-z0-9-]+", slug) and filename in COMMANDS:
+                entries.setdefault(slug, set()).add(filename)
         if args.list:
-            print("\n".join(available))
+            print("\n".join(sorted(entries)))
             return
-        if args.name not in available or args.out is None:
+        if args.name not in entries or args.out is None:
             ap.error("Select a name from --list and give --out")
-        source = sf.read(args.name + "/draw.py")
-    if args.out.exists():
-        ap.error("A new folder is required to preserve earlier work")
+        if args.out.exists():
+            ap.error("A new folder is required to preserve earlier work")
+        files = entries[args.name]
+        sources = {f: archive.read(f"{args.name}/{f}") for f in files}
     args.out.mkdir(parents=True)
-    (args.out / "draw.py").write_bytes(source)
-    print("Edit", args.out / "draw.py", "then run it with uv run.")
+    for filename, content in sources.items():
+        (args.out / filename).write_bytes(content)
+    print("Working directory", args.out)
+    for filename, command in COMMANDS.items():
+        if filename in files and not (filename == "draw.py" and "draw.mjs" in files):
+            print(command)
 
 
 if __name__ == "__main__":

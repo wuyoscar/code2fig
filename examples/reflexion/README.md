@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[Reflexion · Fig. 1](https://arxiv.org/abs/2303.11366)
+Reflexion · Fig. 1. [Paper](https://arxiv.org/abs/2303.11366)
+
+## Notes
 
 Condensed examples show feedback, reflection and the next action in three columns.
 

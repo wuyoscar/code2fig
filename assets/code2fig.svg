@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" role="img" aria-labelledby="name desc">
+  <title id="name">code2fig</title>
+  <desc id="desc">A curved path passes through three layers of a scientific diagram. Editable research figures drawn with code.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".3">
+      <stop stop-color="#0e182b"/><stop offset=".5" stop-color="#112440"/><stop offset="1" stop-color="#183457"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#277b9a" stop-opacity=".5"/><stop offset="1" stop-color="#177788" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="a" x2="1" y2=".2">
+      <stop stop-color="#a2ffe6"/><stop offset="1" stop-color="#36d6cb"/>
+    </linearGradient>
+    <linearGradient id="b" x2="1" y2=".1">
+      <stop stop-color="#bfc0ff"/><stop offset=".88" stop-color="#756de2"/>
+    </linearGradient>
+    <linearGradient id="c" x2="1" y2=".4">
+      <stop stop-color="#fcfeff"/><stop offset="1" stop-color="#bddefb"/>
+    </linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1.1" fill="#c6e8fa" opacity=".29"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity=".6"/></linearGradient>
+    <mask id="dots"><rect x="467" width="733" height="246" fill="url(#fade)"/></mask>
+    <path id="sheet" d="M-149 4Q-159 0-149-4L-11-60Q0-64 11-60L149-4Q159 0 149 4L11 60Q0 64-11 60Z"/>
+    <path id="edge" d="M-154 0v5q0 2 5 4l138 56q11 4 22 0L149 9q5-2 5-4V0L0 62Z"/>
+    <path id="cross" d="M-6 0H6M0-6V6" fill="none" stroke="#86bfe5" stroke-width="1.4"/>
+    <g id="anchor"><circle r="6" fill="#122640" stroke="#70f4d6" stroke-width="2.5"/><circle r="1.6" fill="#afffea"/></g>
+    <g id="node" stroke="#154563" stroke-width="1.8"><ellipse cy="3" rx="10.5" ry="5.3" fill="#173f65"/><ellipse rx="10.5" ry="5.3" fill="#6eeed2"/></g>
+    <clipPath id="crop"><rect width="1200" height="246" rx="21"/></clipPath>
+  </defs>
+  <g clip-path="url(#crop)">
+    <path fill="url(#night)" d="M0 0h1200v246H0z"/>
+    <ellipse cx="881" cy="108" rx="338" ry="200" fill="url(#halo)"/>
+    <rect x="467" width="733" height="246" fill="url(#grid)" mask="url(#dots)"/>
+    <g fill="none" stroke="#7d9bc1" stroke-width="1.25">
+      <path d="M602 30H1153M602 215H1153M651 6V239M1107 6V239" stroke-dasharray="4 7" opacity=".55"/>
+      <path d="M580 112 684 42 767 78M1033 162 1110 200 1164 114" opacity=".8"/>
+    </g>
+    <g opacity=".9">
+      <use href="#cross" x="651" y="30"/><use href="#cross" x="651" y="215"/>
+      <use href="#cross" x="1107" y="30"/><use href="#cross" x="1107" y="215"/>
+    </g>
+    <g fill="none" stroke="#70f4d6" stroke-width="3" stroke-linecap="round">
+      <path d="M541 154C627 154 664 42 772 84M970 148C1094 236 1100 86 1173 86"/>
+    </g>
+    <g fill="#aabcf9">
+      <circle cx="580" cy="112" r="3.6"/><circle cx="684" cy="42" r="3.6"/>
+      <circle cx="1110" cy="200" r="3.6"/><circle cx="1164" cy="114" r="3.6"/>
+    </g>
+    <use href="#anchor" x="541" y="154"/><use href="#anchor" x="1173" y="86"/>
+    <g transform="translate(877 77)" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#sheet" y="104" fill="#071830" opacity=".6"/>
+      <use href="#edge" y="91" fill="#19807f" stroke="#0f2d50"/>
+      <use href="#sheet" y="91" fill="url(#a)" stroke="#b0ffe9" stroke-width="1.6"/>
+      <path d="M-100 104 0 144 100 104M-86 101 0 135 86 101" stroke="#267f88" stroke-width="1.7" fill="none" opacity=".65"/>
+      <use href="#edge" y="46" fill="#474190" stroke="#192052"/>
+      <use href="#sheet" y="46" fill="url(#b)" stroke="#d4d1fe" stroke-width="1.6"/>
+      <path d="M-120 48-20 88Q0 96 20 88L120 48" stroke="#514d99" stroke-width="2.5" fill="none"/>
+      <path d="m-81 50 81 32 81-32" stroke="#faf5ff" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+      <use href="#edge" fill="#8baed0" stroke="#173654"/>
+      <use href="#sheet" fill="url(#c)" stroke="#fff" stroke-width="1.8"/>
+      <path d="M-126 0 0 50 126 0 0-50Z" fill="none" stroke="#8bb2d1" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <g fill="none" stroke="#245575" stroke-width="2.1">
+        <path d="M-85 0-27-23 30 0 87 0M-85 0-27 24 30 0M-85 0H30M-27-23H30L87 0 30 24H-27"/>
+        <path d="M-27-23V24" stroke-dasharray="2 4"/>
+      </g>
+      <use href="#node" x="-85" y="-2"/><use href="#node" x="-27" y="-25"/>
+      <use href="#node" x="-27" y="22"/><use href="#node" x="87" y="-2"/>
+      <g stroke="#173f65" stroke-width="1.9">
+        <ellipse cx="30" cy="1" rx="13" ry="6.8" fill="#173f65"/>
+        <ellipse cx="30" cy="-3" rx="13" ry="6.8" fill="#ff926a"/>
+      </g>
+      <path d="M-154 8V84M154 8V84M0 70V88M0 117V133" stroke="#edf8ff" stroke-width="1.4" stroke-dasharray="2 5"/>
+    </g>
+    <g stroke="#ffab87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="m650 155-17 12 17 12m30-24 17 12-17 12m-20 4 10-32"/>
+      <path d="m1086 61 7-7 7 7-7 7z" fill="#ffab87"/>
+    </g>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="55" y="134" font-size="111" font-weight="700" letter-spacing="-6" fill="#f7faff">code<tspan fill="#76f2d4">2</tspan>fig</text>
+      <text x="61" y="190" font-size="29" letter-spacing="-.5" fill="#d6e5f9">Editable research figures from code</text>
+    </g>
+  </g>
+</svg>

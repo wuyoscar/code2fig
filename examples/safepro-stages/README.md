@@ -16,10 +16,12 @@ Python 3.11+ · Matplotlib 3.10.8. The script uses the non-interactive Agg backe
 
 The script contains the drawing inputs. It writes or replaces the SVG and PDF in its own folder. Start at the figure layout. Coordinates are measured from the top left. Geometry, labels and color values live in the same file.
 
-## Reference
+## Source
 
-[SAFE-PRO · Fig. 2](https://arxiv.org/abs/2610.22068)
+SAFE-PRO · Fig. 2. [Paper](https://arxiv.org/abs/2610.22068)
 
-Short, neutral examples keep the six stage cards editable.
+## Notes
+
+Read the top row from left to right, then return through the lower row. The cards reuse small document stacks, review marks, avatars and speech bubbles. The script condenses the dialogue and uses substitute type and icons.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

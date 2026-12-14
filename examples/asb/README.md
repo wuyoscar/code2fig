@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 3 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[ASB · Fig. 3](https://arxiv.org/abs/2410.02644)
+ASB · Fig. 3. [Paper](https://arxiv.org/abs/2410.02644)
+
+## Notes
 
 Each quadrant reuses the same node vocabulary. The content is intentionally abstract.
 

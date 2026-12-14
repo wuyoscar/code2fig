@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 1 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[BlenderWorld · Fig. 1](https://arxiv.org/abs/2610.23986)
+BlenderWorld · Fig. 1. [Paper](https://arxiv.org/abs/2610.23986)
+
+## Notes
 
 Outer branches and vector miniatures demonstrate grouping. Wedge sizes encode layout only.
 

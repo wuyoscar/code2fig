@@ -26,9 +26,11 @@ uv run skills/code2fig-reproduce/scripts/layers.py paper.pdf --figure 2 --out wo
 
 This separate route retains original font and image resources locally. [How to inspect and edit the result](../../skills/code2fig-reproduce/references/workflow.md).
 
-## Reference
+## Source
 
-[PEARL · Fig. 2](https://arxiv.org/abs/2611.05358v1)
+PEARL · Fig. 2. [Paper](https://arxiv.org/abs/2611.05358v1)
+
+## Notes
 
 Each square is drawn from a sequence of token types. The sequences are examples.
 

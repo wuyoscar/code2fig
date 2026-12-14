@@ -1,0 +1,177 @@
+% Flow-GRPO, AgentFlow Fig. 4, https://arxiv.org/abs/2510.05592
+% Compile with pdflatex -no-shell-escape -jobname=tikz draw.tex
+% No external figures, generated data, Python, or shell commands are used.
+\documentclass[border=0pt]{standalone}
+% Keep rebuilds independent of the build timestamp and checkout path.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+% All locations use a 1150 x 329 grid with y increasing downward.
+\newlength{\unitfig}
+\setlength{\unitfig}{\dimexpr 7in/1150\relax}
+\definecolor{trained}{HTML}{FFF2CC}
+\definecolor{frozen}{HTML}{DAE8FC}
+\definecolor{band}{HTML}{F2F2F2}
+\definecolor{rowbg}{HTML}{E0E0E0}
+\definecolor{rollout}{HTML}{FFE6CC}
+\definecolor{gold}{HTML}{D79B00}
+\definecolor{inputM}{HTML}{FFC796}
+\definecolor{inputK}{HTML}{E0F6FF}
+\definecolor{legend}{HTML}{F5F5F5}
+\definecolor{ice}{HTML}{92D3F5}
+\definecolor{iceblue}{HTML}{61B2E4}
+\definecolor{ember}{HTML}{EB423F}
+\definecolor{hot}{HTML}{FFD33A}
+
+\newcommand{\bodyfont}{\fontsize{8.45}{10.1}\selectfont}
+\newcommand{\mathfont}{\fontsize{10.45}{12}\selectfont}
+% Keep even the nested subscript on the terminal turn legible at print size.
+\DeclareMathSizes{10.45}{10.45}{6.95}{6.45}
+\tikzset{
+  model/.style={draw, line width=.7bp, rounded corners=3.15bp},
+  cell/.style={fill=white,draw,line width=.53bp,rounded corners=2.1bp},
+  group/.style={fill=rowbg,rounded corners=3.15bp},
+  arrow/.style={line width=.53bp,-{Triangle[length=3.55bp,width=3.55bp]}},
+  fine/.style={line width=.36bp,-{Stealth[length=3.5bp,width=3.4bp]}}
+}
+
+% A cube placed by its top vertex. The left face has a diagonal reflection.
+\newcommand{\icecube}[2]{%
+  \begin{scope}[shift={(#1,#2)},line join=round,line width=.47bp]
+    \fill[ice] (-11.3,2.8) -- (0,0) -- (11.3,2.8) -- (11.3,17.5)
+       -- (0,20.5) -- (-11.3,17.5) -- cycle;
+    \fill[iceblue] (0,5.1) -- (11.3,2.8) -- (11.3,17.5) -- (0,20.5) -- cycle;
+    \fill[white] (-11.3,2.8) -- (0,20.5) -- (-11.3,17.5) -- cycle;
+    \draw (-11.3,2.8) -- (0,0) -- (11.3,2.8) -- (11.3,17.5)
+       -- (0,20.5) -- (-11.3,17.5) -- cycle;
+    \draw (-11.3,2.8) -- (0,5.1) -- (11.3,2.8) (0,5.1) -- (0,20.5);
+  \end{scope}%
+}
+
+\newcommand{\flame}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[ember] (0,29) .. controls (-6,29) and (-11,25) .. (-11,18)
+       .. controls (-11,15) and (-10,13) .. (-8,11.5)
+       .. controls (-8,14) and (-7,16) .. (-6,17)
+       .. controls (-7,9) and (-3,3) .. (4.5,0)
+       .. controls (3,5) and (2,12.5) .. (6,15)
+       .. controls (6.7,12) and (7,10) .. (7,7)
+       .. controls (10,9) and (11,13) .. (11,18)
+       .. controls (11,25.5) and (6,29) .. cycle;
+    \fill[hot] (0,29) .. controls (-5,29) and (-8,24) .. (-4.5,19.5)
+       .. controls (-4.5,21) and (-4.2,22) .. (-3.5,22.5)
+       .. controls (-3,18) and (-1,15) .. (1.5,14)
+       .. controls (1,18) and (2,20) .. (3.5,21)
+       .. controls (4,20) and (4,18) .. (4,17)
+       .. controls (8,21) and (6,29) .. cycle;
+    \fill[ember] (-11,11) .. controls (-11,9) and (-10,6.5) .. (-8,6)
+       .. controls (-8,8) and (-9,10.8) .. cycle
+       (10.5,6) .. controls (10.5,4) and (9.5,1.5) .. (7.5,1)
+       .. controls (7.5,3) and (8,5.8) .. cycle;
+  \end{scope}%
+}
+
+% Indexed action or reward. #1 and #2 are the center coordinates.
+\newcommand{\turn}[5]{%
+  \path[cell] ({#1-22.41},{#2-16.6}) rectangle ++(44.82,33.2);
+  \node[font=\mathfont] at (#1,#2) {$#3_{#4}^{#5}$};
+}
+\newcommand{\ellipsisrow}[2]{%
+  \foreach \d in {-6,0,6} \fill ({#1+\d},#2) circle[radius=.33bp];
+}
+% Both grids share the same group lengths and nested indices.
+\newcommand{\trajectories}[2]{%
+  \begin{scope}[shift={(#1,0)}]
+    \fill[band,rounded corners=8.7bp] (0,33.7) rectangle (254.1,289.8);
+    \path[group] (6,43.8) rectangle (174.1,91.8);
+    \path[group] (6,99) rectangle (122.8,143.1);
+    \path[group] (6,153.8) rectangle (202.9,201.8);
+    \path[group] (8.4,233.8) rectangle (246.1,281.8);
+    \foreach \x/\t in {36/1,89.63/2,143.25/3}{
+       \turn{\x}{69}{#2}{1}{\t}
+       \turn{\x+2.4}{259}{#2}{G}{\t}
+    }
+    \foreach \x/\t in {36/1,89.63/2}{
+       \turn{\x}{121}{#2}{2}{\t}
+       \turn{\x}{179}{#2}{3}{\t}
+    }
+    \ellipsisrow{128.5}{179.7}
+    \turn{172.65}{179}{#2}{3}{t_3}
+    \foreach \x in {55,64,73} \fill (\x,217.5) circle[radius=.52bp];
+    \ellipsisrow{179.6}{259.7}
+    \turn{217.6}{259}{#2}{G}{T_G}
+  \end{scope}%
+}
+
+\begin{document}
+\begin{tikzpicture}[x=\unitfig,y=-\unitfig,inner sep=0pt,outer sep=0pt,
+                    every node/.style={font=\bodyfont,align=center}]
+  \path[use as bounding box] (0,0) rectangle (1150,329);
+  % The return path uses two cubics and passes above both grids.
+  \draw[fine] (1047,134.4)
+    .. controls (1047,45.5) and (897.2,1.1) .. (597.6,1.1)
+    .. controls (298,1.1) and (148.25,26) .. (148.25,81);
+  \node[anchor=west,font=\fontsize{14.05}{15}\selectfont\bfseries]
+     at (2,20) {Flow-GRPO};
+
+  % Inputs, policy and frozen reference.
+  \foreach \y/\v/\col in {106.1/q/white,162.6/M/inputM,220.6/K/inputK}{
+    \path[model,fill=\col] (5.4,{\y-20}) rectangle ++(60,40);
+    \node[font=\mathfont] at (35.4,\y) {$\v$};
+  }
+  \draw[line width=.53bp] (65.4,162.6)
+    .. controls (73.4,162.6) and (77.4,153.2) .. (77.4,134.2)
+    .. controls (77.4,115.3) and (83,105.8) .. (94.1,105.8);
+  \draw[line width=.53bp] (65.9,220.5)
+    .. controls (76.5,220.5) and (81.8,201.4) .. (81.8,163.2)
+    .. controls (81.8,125) and (84.8,105.9) .. (91,105.9);
+  \draw[arrow] (65.4,106.1) -- (97.8,105.8);
+  \path[model,fill=trained] (98.2,82.1) rectangle (197.5,130.1);
+  \path[model,fill=frozen] (98.2,182.6) rectangle (197.5,230.6);
+  \node at (147.85,106.1) {Policy\\Model};
+  \node at (147.85,206.6) {Reference\\Model};
+  \draw[arrow] (147.8,182.3) -- (147.8,130.7);
+  \node[font=\fontsize{6.95}{8}\selectfont] at (130,155) {$KL$};
+
+  % Rollouts and per-group outcomes.
+  \path[draw=gold,line width=.35bp,fill=rollout,rounded corners=7bp]
+     (220.7,26.65) rectangle (560.4,297.15);
+  \trajectories{230.08}{a}
+  \fill[band,rounded corners=3.3bp] (491.6,37.7) rectangle (546.8,285.8);
+  \foreach \y/\g/\start in {67.5/1/404.1,120.8/2/352.9,177.6/3/433,259/G/470.5}{
+     \draw[fine] (\start,\y) -- (500.7,\y);
+     \path[cell] (501,{\y-16}) rectangle ++(36,32);
+     \node[font=\mathfont] at (519,\y) {$o_{\g}$};
+  }
+  \foreach \x in {510,519,528} \fill (\x,217.5) circle[radius=.52bp];
+  \draw[arrow] (197.6,105.6) -- (230.1,105.6);
+  \draw[arrow] (229.7,161.35)
+    .. controls (219,161.35) and (213.6,168.9) .. (213.6,184.1)
+    .. controls (213.6,199.2) and (210.9,206.8) .. (198,206.8);
+  \node[font=\fontsize{10.45}{11}\selectfont] at (390.5,315)
+       {Multi-turn Agentic System Rollouts};
+
+  % Reward computation and legend.
+  \path[model,fill=frozen] (583.2,105.5) rectangle (631.2,217.5);
+  \node[rotate=90] at (607.2,161.5) {Reward\\Model};
+  \draw[arrow] (547,161.3) -- (582.7,161.3);
+  \draw[arrow] (631.5,160.7) -- (663,160.7);
+  \trajectories{663.24}{r}
+  \draw[arrow] (917.3,161.3) -- (970.2,161.3);
+  \path[model,fill=white] (970.55,134) rectangle (1122.6,188.7);
+  \node at (1046.6,161.4) {Multi-turn Group\\Computation};
+  \fill[legend,rounded corners=4.8bp] (946.9,198.1) rectangle (1147,267.4);
+  \path[model,fill=trained] (956.95,208) rectangle (1040.2,256);
+  \path[model,fill=frozen] (1053,208) rectangle (1136.2,256);
+  \node at (998.6,232) {Trained\\Models};
+  \node at (1094.6,232) {Frozen\\Models};
+  \flame{197.25}{67.3}
+  \icecube{196.4}{172.5}
+  \icecube{585.4}{95.9}
+\end{tikzpicture}
+\end{document}
