@@ -3,7 +3,7 @@
 <p align="center"><img src="assets/code2fig.svg" width="100%" alt="code2fig · 用代码绘制可编辑的科研图"></p>
 
 <p align="center">
-  <a href="#reproductions"><strong>14 张复刻</strong></a> · <a href="#gallery"><strong>36 个模板</strong></a> · <a href="#icons"><strong>图标</strong></a> · <a href="#install"><strong>安装与更新</strong></a> · <a href="README.md"><strong>English</strong></a>
+  <a href="#reproductions"><strong>论文复刻</strong></a> · <a href="#gallery"><strong>创作模板</strong></a> · <a href="#icons"><strong>图标</strong></a> · <a href="#install"><strong>安装与更新</strong></a> · <a href="README.md"><strong>English</strong></a>
 </p>
 
 <p align="center">

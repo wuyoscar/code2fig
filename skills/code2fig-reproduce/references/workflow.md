@@ -12,9 +12,37 @@ Keep a small record of observations before implementing the drawing. Use a worki
 - Follow every connector from its origin to its destination. Record bends, crossings, which line passes behind, stroke width, dash and gap lengths, cap style and the shape, scale and fill of each end.
 - Inspect text runs, line breaks, baselines, math and glyphs. Record font family, size and weight when known. Sample fills and strokes separately, away from softened edges. Note gradient stops, opacity, corner radii, clipping, shadow offset, blur and stacking where present.
 
-Write only the observations that matter for this figure. For example, “Review cards ×3, tight title baseline. Only the last has a hollow check badge. Dashed return enters card 1 from below, behind the badge. Shadow applies to the plate alone.” Use actual measured values where available. Do not invent hidden data or a font name from pixels.
+Write only the observations that matter for this figure. For example, “Review cards ×3, tight title baseline. Only the last has a hollow check badge. Dashed return enters card 1 from below, behind the badge. Shadow applies to the plate alone.” Use actual measured values where available. Record any detail the automatic inventory cannot explain, even a tiny badge or an extra line. Do not invent hidden data or a font name from pixels.
 
 After rendering, revisit the same crops. Note which details match, which you corrected and which remain unresolved. Report any ambiguity that could change the meaning. The routes below are optional.
+
+## Measured redraw
+
+Use the highest-quality matching source available. A standalone redraw can embed measured geometry and text as data. For exact reuse of original fonts, paths and images in a private working folder, see [native drawings](#native-drawings).
+
+An optional local helper records path commands, stroke settings, text runs with baselines, and image placements. Choose a new output name for each source revision.
+
+```sh
+uv run scripts/measure.py figure.pdf --out measurements.json
+uv run scripts/measure.py paper.pdf --page 4 --clip 36 49 566.7 471.2 --out region.json
+```
+
+The second command illustrates a crop in unrotated page points, measured from the top left. Use the actual page and bounds. Subtract the crop origin once when converting to local coordinates. Objects crossing the boundary retain their complete geometry. Inspect the visible result for clipping, gradients, masks and objects hidden behind other layers. A bitmap placement gives its bounds and resolution, not its internal objects. Keep this extraction private.
+
+Transfer the measurements into the drawing, keeping original path commands, fill rules, joins, dashes, opacities, text strings, font metrics and baseline positions. For a bitmap, sample solid colors away from edges and measure in the original pixel grid. Match the printed page size, check at full scale and enlarge the smallest labels. A renderer can round page dimensions by a fraction of a point. Check crop bounds before shifting the artwork.
+
+## Lessons from failed redraws
+
+| Symptom | What to check and change |
+|---|---|
+| A total becomes another category | Count semantic roles as well as boxes. In LITMUS, the total sits beside five categories. Preserve it and the return path separately. |
+| Arrowheads float, plus signs vanish | A horizontal or vertical centerline has a zero-area box. Expand only the intersection test. Preserve the original endpoints, joins, dash phase and width. |
+| Parts drift or labels wrap | Keep transform precision, including tiny shears. Fit each run to its original baseline and measured advance. For SVG, try `textLength` with `lengthAdjust="spacingAndGlyphs"`. Check ligatures, Type 3 fonts and math in every export. |
+| Text or lines appear missing | Look for outlines, masks and faint hairlines at high zoom. For outlined text, verify individual glyph boxes before restoring live labels. Check page rounding before changing colors or dimensions. |
+| Icons lose detail or gradients become boxes | Inspect the silhouette and internal marks, clipping paths, parent opacity and shadow offsets. Try another renderer or isolate the problematic element as SVG. |
+| A fix seems to do nothing | Rebuild the delivered script, refresh the comparison, and check the same region. A different reconstruction is not evidence about the file being shipped. |
+
+For a named brand, prefer its verified vector mark when available. For an illustrative asset, use the original when available and permitted. Otherwise draw the icon, render a component or generate a separate illustration if useful. Match its measured box and lighting. Save the final asset with the code so rebuilding needs no generation service. Identify approximations. If a photo, plot, observation or other evidence is unavailable, keep its footprint and report the gap. Never generate a substitute result.
 
 ## Native drawings
 
@@ -54,7 +82,7 @@ Uses native text boxes, editable Bézier paths and individual media objects. Lib
 uv run scripts/pair.py reference-image.jpg drawing/figure.pdf --out drawing/compare.pdf
 ```
 
-4. Compare at matching scale, inspect fine details, iterate, and record unresolved differences. Do not label this branch exact by default.
+4. Add `--grid 3 2` to the comparison command for an overview plus six matched close-ups, or choose a grid suited to the figure. Use `--force` only to replace your own previous comparison after rendering a fix. A pair is for inspection and does not certify a match. Repeat until the remaining differences are documented and cannot be resolved from available evidence.
 
 ## Short report
 
