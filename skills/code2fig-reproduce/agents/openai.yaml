@@ -1,4 +1,4 @@
 interface:
   display_name: "Code2Fig · Reproduce"
-  short_description: "Rebuild a reference as code, PDF or editable PowerPoint"
-  default_prompt: "Use $code2fig-reproduce to inspect the attached figure, record its visual details, then rebuild and verify it against the original."
+  short_description: "Measure layout and layers, rebuild and verify a figure"
+  default_prompt: "Use $code2fig-reproduce to inspect text, dimensions, layout and rendering layers before coding. Run the delivered code and compare its output with the original at two scales."

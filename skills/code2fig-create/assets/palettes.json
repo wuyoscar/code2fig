@@ -1,0 +1,74 @@
+{
+  "browsergym": {
+    "name": "BrowserGym",
+    "source": "examples/browsergym/figure.svg",
+    "use": "Pipeline",
+    "colors": [
+      "#337E78",
+      "#66A7C1",
+      "#CBE1EA",
+      "#FAF1D2",
+      "#F0D67C"
+    ]
+  },
+  "saver": {
+    "name": "SAVER",
+    "source": "examples/saver/figure.svg",
+    "use": "Categories",
+    "colors": [
+      "#247AAB",
+      "#198672",
+      "#C08927",
+      "#B55080",
+      "#7554A0"
+    ]
+  },
+  "pearl-tokens": {
+    "name": "PEARL",
+    "source": "examples/pearl-tokens/figure.svg",
+    "use": "Two groups",
+    "colors": [
+      "#3D69C2",
+      "#839FD8",
+      "#D4DEF2",
+      "#DFA499",
+      "#C55D48"
+    ]
+  },
+  "airbench": {
+    "name": "AIR-Bench",
+    "source": "examples/airbench/figure.svg",
+    "use": "Diverging",
+    "colors": [
+      "#7297CA",
+      "#A8BFDE",
+      "#C8D6EA",
+      "#F9D6C1",
+      "#EF9761"
+    ]
+  },
+  "litmus": {
+    "name": "LITMUS",
+    "source": "examples/litmus/figure.svg",
+    "use": "Modules",
+    "colors": [
+      "#52759B",
+      "#83AC67",
+      "#F3BE40",
+      "#C05A56",
+      "#B598C3"
+    ]
+  },
+  "internagent": {
+    "name": "InternAgent",
+    "source": "examples/internagent/figure.svg",
+    "use": "Layers",
+    "colors": [
+      "#2F6DB5",
+      "#9FD2E8",
+      "#CFCFEF",
+      "#F0A8B8",
+      "#F7D07A"
+    ]
+  }
+}

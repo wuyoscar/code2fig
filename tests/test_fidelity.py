@@ -29,7 +29,7 @@ class FidelityTest(unittest.TestCase):
             page.draw_rect((145, 5, 190, 20), fill=(1, 0, 0))
             doc.save(self.work / "source.pdf")
 
-    def invoke(self, script, *args, ok=True):
+    def invoke(self, script, *args, ok=True, failure=2):
         result = subprocess.run(
             [sys.executable, str(SCRIPTS / script), *args],
             cwd=self.work,
@@ -37,7 +37,7 @@ class FidelityTest(unittest.TestCase):
             capture_output=True,
             text=True,
         )
-        self.assertEqual(result.returncode, 0 if ok else 2, result.stderr)
+        self.assertEqual(result.returncode, 0 if ok else failure, result.stderr)
 
     def test_measure_preserves_centerlines_and_baselines(self):
         self.invoke("measure.py", "source.pdf", "--clip", "15", "5", "95", "65", "--out", "m.json")
@@ -46,6 +46,23 @@ class FidelityTest(unittest.TestCase):
         self.assertIn("3 2", data["paths"][0]["dashes"])
         self.assertEqual(data["text_runs"][0]["origin"], [35, 25])
         self.invoke("measure.py", "source.pdf", "--page", "0", "--out", "invalid.json", ok=False)
+
+    def test_exact_checks_the_export_and_keeps_the_proof(self):
+        args = ("source.pdf", "drawing.pdf", "--exact", "--out", "proof.pdf", "--force")
+        src = self.work / "source.pdf"
+        dest = self.work / "drawing.pdf"
+        dest.write_bytes(src.read_bytes())
+        self.invoke("pair.py", *args)
+        for change in ("hairline", "bounds"):
+            with pdf.open(src) as doc:
+                if change == "hairline":
+                    doc[0].draw_line((3, 3), (5, 3), width=0.1)
+                else:
+                    doc[0].set_cropbox(pdf.Rect(0, 0, 199, 100))
+                doc.save(dest)
+            self.invoke("pair.py", *args, ok=False, failure=1)
+            with pdf.open(self.work / "proof.pdf") as proof:
+                self.assertEqual(len(proof), 1)
 
     def test_refresh_comparison_after_edit(self):
         args = ["source.pdf", "drawing.pdf", "--grid", "2", "1", "--out", "pair.pdf"]
