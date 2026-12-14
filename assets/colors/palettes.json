@@ -1,0 +1,134 @@
+{
+  "browsergym": {
+    "name": "BrowserGym",
+    "use": "Pipeline",
+    "colors": [
+      "#337E78",
+      "#66A7C1",
+      "#CBE1EA",
+      "#FAF1D2",
+      "#F0D67C"
+    ]
+  },
+  "saver": {
+    "name": "SAVER",
+    "use": "Categories",
+    "colors": [
+      "#247AAB",
+      "#198672",
+      "#C08927",
+      "#B55080",
+      "#7554A0"
+    ]
+  },
+  "pearl-tokens": {
+    "name": "PEARL",
+    "use": "Two groups",
+    "colors": [
+      "#3D69C2",
+      "#839FD8",
+      "#D4DEF2",
+      "#DFA499",
+      "#C55D48"
+    ]
+  },
+  "airbench": {
+    "name": "AIR-Bench",
+    "use": "Diverging",
+    "colors": [
+      "#7297CA",
+      "#A8BFDE",
+      "#C8D6EA",
+      "#F9D6C1",
+      "#EF9761"
+    ]
+  },
+  "litmus": {
+    "name": "LITMUS",
+    "use": "Modules",
+    "colors": [
+      "#52759B",
+      "#83AC67",
+      "#F3BE40",
+      "#C05A56",
+      "#B598C3"
+    ]
+  },
+  "internagent": {
+    "name": "InternAgent",
+    "use": "Layers",
+    "colors": [
+      "#2F6DB5",
+      "#9FD2E8",
+      "#CFCFEF",
+      "#F0A8B8",
+      "#F7D07A"
+    ]
+  },
+  "cell-synergy": {
+    "name": "Cell synergy",
+    "use": "Muted science",
+    "colors": [
+      "#4C72B0",
+      "#7FC6C3",
+      "#B8C6A3",
+      "#E1B955",
+      "#C97A7A"
+    ]
+  },
+  "deepagent": {
+    "name": "DeepAgent",
+    "use": "Two families",
+    "colors": [
+      "#0B3D91",
+      "#794B9B",
+      "#C1A9D5",
+      "#A9D18E",
+      "#548235"
+    ]
+  },
+  "energy": {
+    "name": "Energy",
+    "use": "Soft contrast",
+    "colors": [
+      "#5C869F",
+      "#A2BAC8",
+      "#EAEFF2",
+      "#D9B3AC",
+      "#BC796D"
+    ]
+  },
+  "textgrad": {
+    "name": "TextGrad",
+    "use": "Deep accents",
+    "colors": [
+      "#374E9D",
+      "#B5D3EA",
+      "#006D39",
+      "#E62472",
+      "#900F1D"
+    ]
+  },
+  "safepro-stages": {
+    "name": "SAFE-PRO",
+    "use": "Stages",
+    "colors": [
+      "#3A9555",
+      "#A2CB7B",
+      "#F8E39E",
+      "#E6B074",
+      "#CA4541"
+    ]
+  },
+  "matinvent": {
+    "name": "MatInvent",
+    "use": "Sequential",
+    "colors": [
+      "#0D0887",
+      "#7E03A8",
+      "#CC4778",
+      "#F89540",
+      "#F0F921"
+    ]
+  }
+}

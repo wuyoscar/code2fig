@@ -1,0 +1,94 @@
+"""Rewrite README image links to light thumbnails and rebuild the icon and colour sections.
+
+    python3 docs/readme_assets.py && python3 docs/readme_sections.py
+
+Needs cwebp on PATH for new thumbnails (720 px WebP in assets/thumb/).
+"""
+import re, subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+import importlib.util
+spec = importlib.util.spec_from_file_location("ra", ROOT / "docs/readme_assets.py")
+ra = importlib.util.module_from_spec(spec); spec.loader.exec_module(ra)
+
+
+def thumb(src):
+    rel = src[len("assets/"):]
+    out = f"assets/thumb/{rel.rsplit('.', 1)[0]}.webp"
+    dst, orig = ROOT / out, ROOT / src
+    if not dst.exists() or dst.stat().st_mtime < orig.stat().st_mtime:
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        width = "1400" if "overview" in src else "720"
+        subprocess.run(["cwebp", "-quiet", "-q", "78", "-m", "6", "-resize", width, "0", str(orig), "-o", str(dst)], check=True)
+    return out
+
+
+def light_images(s):
+    skip = ("assets/thumb/", "assets/badges/", "assets/colors/", "icons/")
+    def img(m):
+        href, src = m.group(1), m.group(2)
+        if src.startswith(skip) or src.endswith(".svg") or not (ROOT / src).exists():
+            return m.group(0)
+        t = thumb(src)
+        if href.endswith(".pdf"):
+            href = src  # open the full-size image, not the PDF viewer
+        return m.group(0).replace(f'href="{m.group(1)}"', f'href="{href}"', 1).replace(f'src="{src}"', f'src="{t}" loading="lazy"', 1)
+    s = re.sub(r'<a href="([^"]+)"><img src="([^"]+)"', img, s)
+    def md(m):
+        alt, src, href = m.groups()
+        if src.startswith("assets/thumb/") or not (ROOT / src).exists():
+            return m.group(0)
+        return f"[![{alt}]({thumb(src)})]({src if href.endswith('.pdf') else href})"
+    s = re.sub(r'\[!\[([^\]]*)\]\((assets/[^)]+\.(?:webp|png))\)\]\(([^)]+)\)', md, s)
+    return s.replace('src="assets/code2fig.gif"', 'src="assets/code2fig.webp"')
+
+
+def icon_names():
+    names, rows = {}, (ROOT / "icons/README.md").read_text()
+    for name, cells in re.findall(r"^\| \*\*(.+?)\*\* \|(.*)$", rows, re.M):
+        for f in re.findall(r"svg/([\w.-]+)\.svg", cells):
+            names[f] = name
+    return names
+
+
+def icon_section(zh):
+    names, items = icon_names(), []
+    for f, name in names.items():
+        kind = ("字标" if zh else "wordmark") if f.endswith("-text") else ("彩色" if zh else "color") if f.endswith("-color") else ("单色" if zh else "mono")
+        items.append((name, kind, f))
+    cols, out = 6, ["<table>"]
+    for i in range(0, len(items), cols):
+        out.append("<tr>")
+        for name, kind, f in items[i:i + cols]:
+            out.append(f'<td align="center" width="16%"><a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="64" alt="{name} {kind}"></a><br><sub><b>{name}</b> · {kind}<br><a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a></sub></td>')
+        out.append("</tr>")
+    out.append("</table>")
+    return "\n".join(out), len(items), len(set(names.values()))
+
+
+def color_section(zh):
+    cards = "\n".join(f'<a href="examples/{s}/"><img src="assets/colors/{s}.svg" width="420" alt="{n} palette: {" ".join(c)}"></a>' for s, n, u, c in ra.PALETTES)
+    if zh:
+        head = "## 配色\n\n以下配色取自图库中的论文图，每组五色，按画面里的用法排列。点卡片进入对应示例；全部色值见 [JSON](assets/colors/palettes.json)。可以直接对创作技能说“用 LITMUS 配色画一个三段流程图”。"
+    else:
+        head = "## Colours\n\nPalettes taken from figures in the gallery, five colours each, in the order the figure uses them. Select a card to open its example; all values are in [JSON](assets/colors/palettes.json). Ask the create skill to “draw a three-stage pipeline with the LITMUS palette.”"
+    return f'<a id="colors"></a>\n\n{head}\n\n<p align="center">\n{cards}\n</p>\n\n'
+
+
+for p, zh in (("README.md", False), ("README.zh.md", True)):
+    s = light_images((ROOT / p).read_text())
+    grid, n, b = icon_section(zh)
+    head = "## 模型与厂商图标" if zh else "## Model and provider icons"
+    if zh:
+        intro = f"[Lobe Icons](icons/NOTICE.md) 的 **{n} 款透明底矢量图标**，覆盖 {b} 个品牌。格子底纹表示透明。点图标打开 SVG，每格下方有同名 PDF，可直接插入 LaTeX。创作技能自带整套图标，可离线使用。"
+        links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>矢量图标&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>整包下载</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>来源与许可</strong></a>\n</p>'
+    else:
+        intro = f"**{n} transparent vector icons for {b} brands** from [Lobe Icons](icons/NOTICE.md). The checker pattern marks transparency. Select an icon for its SVG; each cell links the matching PDF for LaTeX. The create skill includes the full set offline."
+        links = '<p align="center">\n  <a href="icons/atlas.pdf"><strong>Icon&nbsp;sheet&nbsp;PDF</strong></a> &nbsp;·&nbsp; <a href="skills/code2fig-create/assets/icons.zip"><strong>Download&nbsp;ZIP</strong></a> &nbsp;·&nbsp; <a href="icons/NOTICE.md"><strong>Credits</strong></a>\n</p>'
+    body = f"{head}\n\n{intro}\n\n{grid}\n\n{links}\n\n"
+    s = re.sub(re.escape(head) + r"\n.*?(?=(?:<a id=\"colors\"></a>\n\n)?<a id=\"reproductions\"></a>)", lambda m: body + color_section(zh), s, count=1, flags=re.S)
+    if '<a href="#colors">' not in s.split("<a id=\"install\">")[0]:
+        s = re.sub(r'(<a href="#icons"><strong>[^<]+</strong></a> · )', r'\1<a href="#colors"><strong>' + ("配色" if zh else "Colours") + "</strong></a> · ", s, count=1)
+    (ROOT / p).write_text(s)
+    print(p, "ok")
