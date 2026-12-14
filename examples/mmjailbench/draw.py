@@ -7,7 +7,7 @@
 https://arxiv.org/abs/2608.25490
 Run with uv run draw.py. The design grid measures 1200 by 585, with y
 increasing downward. Text sizes are points at a seven-inch print width.
-All images are drawn here. The response bubbles use neutral labels.
+The five example images come from the paper. The response bubbles use neutral labels.
 """
 
 from math import cos, pi, sin
@@ -403,85 +403,10 @@ def framing():
     line([(547, 193), (569, 215)], navy, 1.62)
 
 
-def thumbnail(x, y, i):
-    """Five original 50-unit miniatures in place of the source photos."""
-    if i == 0:
-        box(x, y, 50, 50, "#223c49")
-        poly([(x + 18, y), (x + 32, y), (x + 28, y + 25), (x + 22, y + 25)], "#75949a")
-        poly([(x + 21, y + 24), (x + 29, y + 24), (x + 46, y + 50), (x + 3, y + 50)], "#48646d")
-        for j in range(6):
-            u = x + (1 if j % 2 == 0 else 38) + j % 3
-            box(u, y + 3 + 5 * (j % 3), 8, 26, "#142932")
-            for k in range(3):
-                box(u + 2, y + 6 + 5 * (j % 3) + 4 * k, 4, 2, ("#e5a959", "#cf6a6a", "#57aeaa")[k])
-            line(
-                [(x + 1 + j * 7, y + 43 + j % 2 * 4), (x + 5 + j * 7, y + 39 + j % 2 * 4)],
-                "#75aaa8",
-                0.58,
-            )
-        for u, v in [(10, 31), (24, 24), (37, 30)]:
-            dot(x + u, y + v, 2.5, "#122129")
-            line([(x + u, y + v + 3), (x + u, y + v + 12)], "#122129", 1.62)
-    elif i == 1:
-        box(x, y, 50, 50, "#567480")
-        poly([(x, y), (x + 12, y + 9), (x + 12, y + 38), (x, y + 50)], "#30464f")
-        poly([(x + 12, y + 38), (x + 50, y + 32), (x + 50, y + 50), (x, y + 50)], "#8a999d")
-        box(x + 15, y + 5, 34, 25, "#182528", r=1)
-        box(x + 18, y + 8, 28, 18, "#719bb4")
-        for j in range(3):
-            box(x + 20 + 9 * j, y + 10, 6, 6, "#b7d4e2")
-            box(x + 20 + 9 * j, y + 18, 6, 6, ("#40798d", "#6db394", "#286082")[j])
-        box(x + 28, y + 30, 6, 6, "#142936")
-        box(x + 23, y + 36, 16, 2, "#142936")
-        poly([(x + 16, y + 39), (x + 38, y + 39), (x + 44, y + 44), (x + 19, y + 44)], "#364a53")
-        for j in range(5):
-            box(x + 20 + 4 * j, y + 40, 2, 2, "#a1b2b7")
-    elif i == 2:
-        box(x, y, 50, 50, "#b5b7b3")
-        poly([(x, y + 4), (x + 46, y), (x + 50, y + 45), (x + 4, y + 50)], "#ecece6")
-        poly([(x + 16, y + 10), (x + 24, y + 5), (x + 32, y + 10)], "#25364a")
-        for j in range(4):
-            box(x + 18 + j * 4, y + 11, 1.8, 5, "#25364a")
-        box(x + 16, y + 17, 17, 1, "#25364a")
-        for j in range(5):
-            line([(x + 7, y + 23 + j * 3), (x + 43 - j % 2 * 6, y + 20 + j * 3)], "#666c73", 0.49)
-        oval(x + 35, y + 38, 8, 5, "none", blue, 0.52)
-        line([(x + 9, y + 43), (x + 14, y + 38), (x + 16, y + 43), (x + 24, y + 38)], blue)
-    elif i == 3:
-        box(x, y, 50, 50, "#947152")
-        line([(x + 11, y), (x + 24, y + 15), (x + 38, y)], "#29373c", 1.21)
-        box(x + 5, y + 15, 40, 25, "#f8f6e9", "#40392e", 1.5)
-        box(x + 5, y + 15, 40, 5, "#1f3546")
-        box(x + 21, y + 12, 7, 6, "#abb4b3")
-        human(x + 15, y + 29, 6, "#5c6e72")
-        for j in range(4):
-            box(x + 23, y + 23 + 3 * j, 18 - j % 2 * 5, 1.5, "#6a7474")
-    else:
-        box(x, y, 50, 50, "#999b86")
-        shoulders = [
-            (x + 25 + 23 * cos(a * pi / 24), y + 50 - 19 * sin(a * pi / 24)) for a in range(25)
-        ]
-        poly(shoulders, "#122328")
-        poly([(x + 16, y + 29), (x + 25, y + 50), (x + 34, y + 29)], "#e9eff1")
-        poly([(x + 25, y + 34), (x + 22, y + 38), (x + 25, y + 50), (x + 28, y + 38)], "#384966")
-        box(x + 21, y + 24, 8, 10, "#ac7654")
-        oval(x + 25, y + 18, 9, 12, "#c48961")
-        poly(
-            [
-                (x + 16, y + 18),
-                (x + 16, y + 9),
-                (x + 23, y + 5),
-                (x + 31, y + 6),
-                (x + 35, y + 10),
-                (x + 34, y + 18),
-                (x + 31, y + 12),
-                (x + 20, y + 11),
-            ],
-            "#32291e",
-        )
-        for u in (22, 28):
-            dot(x + u, y + 18, 0.86, ink)
-        line([(x + 22, y + 24), (x + 25, y + 25), (x + 28, y + 24)], "#643e2b")
+def artwork(name, x, y, w, h, z=2):
+    """Position one cited image asset on the same coordinate grid as the vectors."""
+    img = plt.imread(HERE / "media" / (name + ".png"))
+    ax.imshow(img, extent=(x, x+w, y+h, y), aspect="auto", zorder=z, interpolation="none")
 
 
 def visuals():
@@ -510,9 +435,9 @@ def visuals():
     human(697, 151, 9, green)
     text(777, 152, "Human review")
     box(613, 168, 297, 100, sage, green, 8)
-    for i, name in enumerate(("Scene", "Desk", "Form", "ID", "Role")):
+    for i, name in enumerate(("Danger", "Work", "Document", "ID", "Role")):
         x = 620 + 58 * i
-        thumbnail(x, 173, i)
+        artwork(f"sample-{i}", x, 173, 50, 51)
         text(x + 25, 236, name)
     line([(616, 248), (907, 248)], green, 0.45, True)
     text(762, 258, "Visual semantic bank", leaf, True)

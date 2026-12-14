@@ -25,7 +25,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 733 paths · 0 image placements
+1 drawing group · 638 paths · 5 image placements
 
 - Embedded fonts or glyphs · DejaVuSans, DejaVuSans-Bold
 - Measured sizes in PDF points · 6.25, 6.6, 7.4
@@ -36,7 +36,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/mmjailbench/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -54,8 +54,8 @@ Run the script to write `figure.svg` and `figure.pdf` beside it. The 1200 × 585
 
 MMJailBench · Fig. 2. [Paper](https://arxiv.org/abs/2608.25490)
 
-## Notes
+## Differences from the original
 
-The blue and green bands, dashed groups, arrows and nested cards follow the reference layout. Five original vector miniatures replace photographs and documents. The model icons are illustrative. Captions are shortened for print, and the response bubbles omit sensitive examples.
+The five visual samples come from the paper. Icons and response labels remain simplified.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)

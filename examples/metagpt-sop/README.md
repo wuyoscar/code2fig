@@ -25,7 +25,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 218 paths · 11 image placements
+1 drawing group · 86 paths · 18 image placements
 
 - Embedded fonts or glyphs · TimesNewRomanPS-BoldMT
 - Measured sizes in PDF points · 6.4, 6.46, 6.47, 6.48, 6.49, 6.55, 6.89, 6.9, 6.94, 7.16 …
@@ -36,7 +36,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Keep [media/](media/) beside the script. The ZIP already contains the rendered assets.
 
 [Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -54,10 +54,6 @@ Hong et al. *MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework
 
 ## Differences from the original
 
-- The original is one embedded bitmap; coordinates are measured on its 4320 × 2524 pixel grid and the page is its printed size (5.5 in wide, Chrome rounds the height to 230.9 pt).
-- Font: Times New Roman Bold stands in for the original serif face; each line is stretched to the measured width.
-- Role avatars, the human characters and the coin are simplified vector redraws, not copies of the 3D renders.
-- The OpenAI badge is drawn as six rounded loops; the PDF, image, document-clock and Python icons are redrawn by hand.
-- Arrowheads, corner radii and the gradient bars were measured; the diagonal gradient dash line is approximate.
+Role badges, portraits and the payment detail come from the paper. The connectors, type and document icons are redrawn.
 
 [All figures](../../README.md#reproductions) · [中文](../../README.zh.md#reproductions)

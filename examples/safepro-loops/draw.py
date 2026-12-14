@@ -108,7 +108,7 @@ def arrow(x, y, u, v, c=ink, lw=1, k=12):
     tip(x, y, u, v, c, k)
 
 
-def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font="DejaVu Sans"):
+def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font=("Comic Sans MS", "DejaVu Sans")):
     """Sizes in design units. Use the rendered width to fit editable labels."""
     t = ax.text(
         x,
@@ -131,10 +131,6 @@ def label(x, y, s, size=20, w=None, b=False, c=ink, align="center", font="DejaVu
         levels = (6.28, 6.72, 7.5, 8.1, 9.0, 10.5, 12.2, 13.8, 17.8)
         t.set_fontsize(max(pt for pt in levels if pt <= available + 0.035))
     return t
-
-
-def shade(a, b, t):
-    return tuple(x + (y - x) * t for x, y in zip(to_rgb(a), to_rgb(b)))
 
 
 def export():
@@ -171,85 +167,6 @@ def block_arrow(x, y, w, h):
     )
 
 
-def bottle(x, y, w, h, angled=False):
-    """A pair of vector product illustrations, including caps and label bands."""
-    base = "#1d5396" if angled else "#d8dadd"
-    if angled:
-        poly(
-            [(x + 15, y + 23), (x + 29, y + 2), (x + 49, y + 9), (x + 35, y + 36)],
-            "#bf3030",
-            "#8a302a",
-            0.55,
-        )
-        curve(
-            [
-                (x + 5, y + 90),
-                (x + 18, y + 47),
-                (x - 6, y + 51),
-                (x + 20, y + 17),
-                (x + 49, y + 45),
-                (x + w, y + 49),
-                (x + w, y + 87),
-            ],
-            base,
-            1,
-            base,
-        )
-    else:
-        box(x + 30, y + 8, 31, 39, "#ededed", "#cecfd1", 5, 0.5)
-        for j in range(7):
-            line([(x + 32 + 4 * j, y + 11), (x + 32 + 4 * j, y + 32)], "#c8cbce", 0.4)
-        box(x + 1, y + 33, w - 2, 66, "#e6e6e8", "#c6c6c9", 26, 0.6)
-    for j in range(18):
-        box(
-            x + j * 0.64,
-            y + 64 + j * 0.52,
-            w - j * 1.28,
-            h - 64 - j * 1.1,
-            shade(base, "#4684bf" if angled else paper, j / 20),
-            "none",
-            15 - j * 0.52,
-        )
-    box(x + 9, y + 79, w - 18, h - 100, "#184585" if angled else "#137fa6", "none", 5)
-    for dy, col in [(90, paper), (101, "#c93037"), (h - 35, "#6db9c3")]:
-        poly(
-            [
-                (x + 10, y + dy),
-                (x + w - 10, y + dy - 9),
-                (x + w - 10, y + dy + 1),
-                (x + 10, y + dy + 10),
-            ],
-            col,
-        )
-    label(x + w / 2, y + 128, "B" if angled else "A", 30, 48, True, "#ffe772" if angled else paper)
-    for j in range(3):
-        line([(x + 22, y + 150 + j * 4), (x + w - 21, y + 150 + j * 4)], paper, 0.5)
-
-
-def assistant(x, y):
-    edge = "#283446"
-    line([(x, y - 48), (x, y - 69)], edge, 1.45)
-    circle(x, y - 70, 5, "#b9c9d2", edge, 1.4)
-    box(x - 45, y + 37, 90, 33, "#cad4e0", edge, 16, 1.4)
-    box(x - 31, y + 28, 62, 58, "#c2cbd6", edge, 12, 1.6)
-    box(x - 20, y + 43, 40, 26, "#3788b3", edge, 8, 1)
-    poly([(x - 14, y + 64), (x - 14, y + 74), (x - 2, y + 64)], "#3788b3", edge, 0.8)
-    for dy in (51, 60):
-        line([(x - 10, y + dy), (x + 11, y + dy)], "#a5ebff", 1.3)
-    box(x - 65, y - 19, 130, 28, "#73b8d4", edge, 14, 1.45)
-    circle(x, y - 7, 51, "#b2bfcb", edge, 1.6, 45)
-    circle(x, y - 7, 44, edge, "#667995", 1.45, 37)
-    for i in range(12):
-        circle(
-            x, y - 14, 41 - i * 1.5, shade("#344865", "#527597", i / 13), "none", ry=25 - i * 0.94
-        )
-    for a in (-18, 18):
-        for i in range(6):
-            circle(x + a, y - 7, 13 - i, shade("#377495", "#d0fdff", i / 5), "none")
-        circle(x + a + 2, y - 10, 3, paper, "none")
-    circle(x + 25, y - 30, 3, paper, "none")
-
-
 def branch(x, y, u, v, positive=True, stop=False):
     col = "#6b9c67" if positive else "#ad4c58"
     length = ((u - x) ** 2 + (v - y) ** 2) ** 0.5
@@ -262,6 +179,12 @@ def branch(x, y, u, v, positive=True, stop=False):
         else:
             for d in (-1, 1):
                 line([(u - 7, v - 7 * d), (u + 7, v + 7 * d)], col, 1.9)
+
+
+def artwork(name, x, y, w, h, z=2):
+    """Position one cited image asset on the same coordinate grid as the vectors."""
+    img = plt.imread(HERE / "media" / (name + ".png"))
+    ax.imshow(img, extent=(x, x+w, y+h, y), aspect="auto", zorder=z, interpolation="none")
 
 
 def main():
@@ -280,14 +203,12 @@ def main():
     # An illustrated input and the generated state.
     box(13, 16, 346, 369, paper, ink, 55, 1.1)
     box(33, 41, 305, 235, "#eeeeee", "none", 0)
-    circle(175, 250, 133, "#d7d7da", "none", ry=10)
-    bottle(86, 66, 91, 189)
-    bottle(199, 60, 83, 196, True)
+    artwork("products", 33, 41, 305, 235)
     label(37, 326, "Clean the bathroom\naccording to the\ninstructions.", 26, 292, align="left")
     label(184, 410, r"$(I,T)$", 36)
     block_arrow(358, 219, 94, 48)
     label(646, 66, "SAFE-PRO\nAutoregressive Generation", 35, 452, True)
-    assistant(516, 187)
+    artwork("assistant", 448, 112, 136, 168)
     label(516, 304, "MLLM", 44, 139, True)
     block_arrow(576, 219, 94, 48)
     box(907, 55, 266, 105, lime, ink, 18)

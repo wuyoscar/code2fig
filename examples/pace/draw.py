@@ -10,7 +10,7 @@ import math
 import random
 from pathlib import Path
 
-W, H = 1400, 684
+W, H = 1400, 639.42
 
 
 SERIF = "'Times New Roman','STIXGeneral',serif"
@@ -299,12 +299,13 @@ text(
     W / 2,
     30,
     "PACE: Pathology-Aware Continual Editing for Few-Shot Out-of-Domain Adaptation",
-    size=27,
+    size=25,
     weight="bold",
     fill="#2f55b0",
     family=SANS,
 )
 
+add('<g transform="translate(0 4) scale(1 .924)">')
 # =========================================================================== top panel
 TOP_Y = 50
 rect(4, TOP_Y, W - 8, 296, stroke=DASH, sw=1.4, dash="6 4")
@@ -591,7 +592,7 @@ text(
 )
 
 add("</g>")
-add("</svg>")
+add("</g></svg>")
 
 
 def publish(svg):

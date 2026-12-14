@@ -3,14 +3,14 @@
 MedMemoryBench · 图 3 · 四阶段数据构建流程
 
 <table>
-<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Code output · 代码生成</th></tr>
+<tr><th width="50%">Paper original · 论文原图</th><th width="50%">Layer rebuild · 分层复刻</th></tr>
 <tr>
 <td align="center" valign="middle"><a href="../../assets/ref/medmemorybench.webp"><img src="../../assets/ref/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Paper original · 论文原图"></a></td>
-<td align="center" valign="middle"><a href="figure.pdf"><img src="../../assets/medmemorybench.webp" width="100%" alt="MedMemoryBench · Fig. 3 — Code output · 代码生成"></a></td>
+<td align="center" valign="middle"><a href="../../assets/rebuilt/medmemorybench.png"><img src="../../assets/rebuilt/medmemorybench.png" width="100%" alt="MedMemoryBench · Fig. 3 — Layer rebuild · 分层复刻"></a></td>
 </tr>
 </table>
 
-## Portable PDF
+## Layer rebuild
 
 [**Download ZIP · 下载单图包**](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/medmemorybench/rebuild.zip) · [Source folder](https://github.com/wuyoscar/code2fig/tree/main/examples/medmemorybench)
 
@@ -20,27 +20,29 @@ Unzip, open the `medmemorybench/` folder and run the command below. [uv](https:/
 uv run draw.py
 ```
 
-Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differences from the paper remain.
+Output · `figure.pdf`　This package rebuilds the right-hand PDF from the original figure layers.
 
 <details>
 <summary>Layers, typography and assets · 图层、字体与素材</summary>
 
-1 drawing groups · 313 paths · 17 image placements
+2 drawing groups · 155 paths · 70 image placements
 
-- Embedded fonts or glyphs · F88, HelveticaNeue, HelveticaNeue-Bold, LucidaGrande-Bold, Times-Bold, Times-Roman, TimesNewRomanPS-BoldMT, TimesNewRomanPSMT
-- Measured sizes in PDF points · 2.33, 2.34, 2.38, 2.39, 2.4, 2.41, 2.6, 2.75, 2.98, 3.32 …
+- Embedded fonts or glyphs · BerlinSansFB-Reg, Calibri-Bold, MicrosoftYaHei-Bold, TimesNewRomanPS-BoldMT, TimesNewRomanPSMT, TimesNewRomanUni
+- Measured sizes in PDF points · 14.05, 14.4, 16.55, 18.0, 20.05, 24.0, 24.7, 27.95, 32.05, 39.95 …
 - `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
 - `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
 
 </details>
 
-## Editable drawing source
+PDF page 4. [Runner](draw.py) · [Checks](../../assets/rebuilt/checks.json)
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+## Standalone template
 
-[Drawing code](draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
+Run the separate design script inside [template/](template/). [Preview](../../assets/medmemorybench.webp)
 
-## Run
+[Drawing code](template/draw.py) · [SVG](template/figure.svg) · [PDF](template/figure.pdf)
+
+### Run the template
 
 ```sh
 uv run draw.py
@@ -52,7 +54,7 @@ Python 3.11+ · pymupdf · Chrome, Chromium or Edge (set `FIG_CHROME` to choose 
 
 Wang et al. *MedMemoryBench: Benchmarking Agent Memory in Personalized Healthcare*. arXiv preprint, 2026. Figure 3. [Paper](https://arxiv.org/abs/2605.11814)
 
-## Differences from the original
+## Differences in the alternative template
 
 - Page size 471 × 174 pt, the printed size of the figure. Text is live and follows the original text layer.
 - Panels, cards, bubbles, block arrows and borders are the original vector shapes, stored as path data in `PATHS`.

@@ -7,7 +7,7 @@ https://arxiv.org/abs/2308.00352
 
 Run uv run draw.py. Requires a Chromium browser. Coordinates are in the pixel grid of the
 original 4320 x 2524 figure bitmap; the page is the figure's printed size (5.5 in wide).
-Role avatars and icons are simple vector redraws.
+Role badges and client portraits are isolated assets from the paper.
 """
 
 import math
@@ -21,6 +21,15 @@ P, D = [], []
 BLUE = "#165dff"
 BORDER = "#6795ff"
 FONT = "'Times New Roman',Times,'Liberation Serif',serif"
+
+
+def artwork(name, x, y, w, h):
+    """Embed a single figure detail while preserving the surrounding SVG objects."""
+    import base64
+    from pathlib import Path
+    asset = Path(__file__).resolve().parent / "media" / (name + ".png")
+    data = base64.b64encode(asset.read_bytes()).decode("ascii")
+    add(f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/png;base64,{data}"/>')
 
 
 def add(s):
@@ -59,69 +68,8 @@ def vee(x, y, direction="down", size=12, depth=16):
 SKIN = "#f1d0c0"
 
 
-def person(cx, cy, s, style):
-    """Simple vector bust, drawn in a 108-unit radius frame and scaled by s."""
-    g = [f'<g transform="translate({cx} {cy}) scale({s})">']
-    hair, cloth, skin = style["hair"], style["cloth"], style.get("skin", SKIN)
-    kind = style["kind"]
-    if kind in ("long", "buns", "blond"):
-        g.append(f'<path d="M-30,-18 C-34,-62 -22,-72 0,-72 C22,-72 34,-62 30,-18 L34,34 L-34,34 Z" fill="{hair}"/>')
-    if kind == "buns":
-        g.append(f'<circle cx="-36" cy="-12" r="11" fill="{hair}"/><circle cx="36" cy="-12" r="11" fill="{hair}"/>')
-    g.append(f'<path d="M-56,60 C-54,34 -34,26 -14,22 L14,22 C34,26 54,34 56,60 Z" fill="{cloth}"/>')
-    if style.get("shirt"):
-        g.append(f'<path d="M-14,22 L0,60 L14,22 Z" fill="{style["shirt"]}"/>')
-    g.append(f'<rect x="-10" y="6" width="20" height="22" fill="{skin}"/>')
-    g.append(f'<ellipse cx="0" cy="-18" rx="29" ry="34" fill="{skin}"/>')
-    if kind == "long":
-        g.append(f'<path d="M-30,-14 C-32,-58 -14,-62 0,-62 C14,-62 32,-58 30,-14 C26,-34 14,-44 0,-44 C-14,-44 -26,-34 -30,-14 Z" fill="{hair}"/>')
-    elif kind == "spiky":
-        g.append(f'<path d="M-32,-22 L-30,-58 L-18,-52 L-12,-70 L0,-56 L12,-70 L18,-52 L30,-58 L32,-22 C26,-40 12,-46 0,-46 C-12,-46 -26,-40 -32,-22 Z" fill="{hair}"/>')
-    elif kind == "buns":
-        g.append(f'<path d="M-30,-16 C-34,-60 -10,-64 0,-64 C10,-64 34,-60 30,-16 C24,-38 10,-46 0,-46 C-10,-46 -24,-38 -30,-16 Z" fill="{hair}"/>')
-    elif kind == "beret":
-        g.append(f'<ellipse cx="0" cy="-48" rx="34" ry="18" fill="{hair}"/><path d="M-30,-30 L30,-30 L30,-40 L-30,-40 Z" fill="{hair}"/>')
-        g.append(f'<ellipse cx="0" cy="-20" rx="25" ry="4" fill="none"/>')
-    elif kind == "blond":
-        g.append(f'<path d="M-30,-14 C-34,-58 -10,-64 0,-64 C10,-64 34,-58 30,-14 C24,-30 10,-40 0,-40 C-10,-40 -24,-30 -30,-14 Z" fill="{hair}"/>')
-    elif kind == "boy":
-        g.append(f'<path d="M-32,-14 C-40,-60 -8,-72 8,-70 C30,-68 40,-52 32,-14 C28,-30 16,-44 0,-42 C-16,-44 -26,-30 -32,-14 Z" fill="{hair}"/>')
-    for sx in (-1, 1):
-        g.append(f'<ellipse cx="{11 * sx}" cy="-16" rx="5" ry="6.5" fill="#2a1f1b"/>')
-        g.append(f'<ellipse cx="{11 * sx}" cy="-15" rx="1.6" ry="1.8" fill="#fff"/>')
-    if style.get("glasses"):
-        for sx in (-1, 1):
-            g.append(f'<circle cx="{12 * sx}" cy="-15" r="10" fill="none" stroke="#5a3a2a" stroke-width="2"/>')
-    g.append('<path d="M-8,0 Q0,7 8,0" fill="none" stroke="#9b4b4b" stroke-width="2" stroke-linecap="round"/>')
-    g.append("</g>")
-    add("".join(g))
-
-
-STYLES = {
-    "pm": dict(kind="long", hair="#1d1a1a", cloth="#e8685a"),
-    "arch": dict(kind="spiky", hair="#26221f", cloth="#2a2625", shirt="#f2efe8"),
-    "proj": dict(kind="buns", hair="#241c1a", cloth="#f4a3a0", shirt="#fff0ea"),
-    "eng": dict(kind="beret", hair="#262626", cloth="#d4352f", skin="#7b4a32", glasses=True, shirt="#1c1c1c"),
-    "qa": dict(kind="blond", hair="#e9b88b", cloth="#2a2625", shirt="#f2efe8", glasses=True),
-    "boss": dict(kind="boy", hair="#e5b97c", cloth="#2a2523", shirt="#f4f0e8", skin="#f3d2c2"),
-}
-
-
 def role(cx, cy, key):
-    """Green chat-model badge, exchange arrows and the role avatar."""
-    gx, gy = cx - 346.5, cy
-    add(f'<circle cx="{gx}" cy="{gy}" r="100" fill="#57a981"/>')
-    for k in range(6):
-        add(
-            f'<rect x="-24" y="-48" width="48" height="96" rx="24" fill="none" stroke="#fff" stroke-width="13" '
-            f'transform="translate({gx} {gy}) rotate({k * 60}) translate(20 -40)"/>'
-        )
-    ax = cx - 211
-    ay = cy - 11
-    add(f'<path d="M{ax} {ay - 14}H{ax + 54}M{ax + 40} {ay - 28}L{ax + 54} {ay - 14}" fill="none" stroke="#4e5969" stroke-width="7"/>')
-    add(f'<path d="M{ax + 56} {ay + 22}H{ax + 2}M{ax + 16} {ay + 8}L{ax + 2} {ay + 22}" fill="none" stroke="#4e5969" stroke-width="7"/>')
-    add(f'<circle cx="{cx}" cy="{cy}" r="108" fill="#759fff"/>')
-    person(cx, cy - 6, 1.12, STYLES[key])
+    artwork(f"role-{int(cy)}", cx-450, cy-108, 558, 216)
 
 
 # ---------------------------------------------------------------- build
@@ -271,11 +219,8 @@ def build():
         ("Flappy Bird.", 3591, 3978, 1950),
     ]:
         text(s, a, b, base, 70, "#000")
-    person(4170, 1036, 1.5, STYLES["boss"])
-    person(4180, 2282, 1.5, STYLES["boss"])
-    add('<ellipse cx="4049" cy="2173" rx="44" ry="50" fill="#c9a661" transform="rotate(12 4049 2173)"/>')
-    add('<ellipse cx="4049" cy="2173" rx="32" ry="38" fill="none" stroke="#a88542" stroke-width="5" transform="rotate(12 4049 2173)"/>')
-    add('<path d="M4036,2150 L4049,2174 L4062,2150 M4036,2174 H4062 M4036,2186 H4062 M4049,2174 V2198" fill="none" stroke="#8a6a30" stroke-width="5"/>')
+    artwork("client", 4030, 900, 250, 230)
+    artwork("payment", 3995, 2124, 289, 250)
     add('<path d="M3385,715 L3444,686 L3441,711 C3470,714 3500,708 3515,696 C3500,730 3470,746 3431,748 L3427,767 Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/>')
     add('<path d="M3405,2271 C3430,2252 3470,2244 3512,2244 L3517,2213 L3554,2269 L3487,2293 L3495,2280 C3460,2268 3425,2268 3405,2271 Z" fill="#000" stroke="#000" stroke-width="6" stroke-linejoin="round"/>')
 

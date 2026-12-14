@@ -33,10 +33,10 @@ The [gallery](../README.md#gallery) labels source-dependent previews as **Layer 
 | [AgentOccam](../examples/agentoccam/) | Dual observation paths and action chips | Redrawn robot, browsers and shortened text |
 | [Website atlas](../examples/site-atlas/) | Nested sectors and six linked site examples | Fictional pages and category labels |
 | [SAFE-PRO 2](../examples/safepro-stages/) | Six cards, alternating direction and paired replies | Condensed labels and redrawn icons |
-| [SAFE-PRO 4](../examples/safepro-loops/) | Threshold branches, sampling tree, equations and return arrows | Illustrated input and substitute type |
-| [MMJailBench](../examples/mmjailbench/) | Four construction groups and five evaluation groups | Neutral examples and illustrated thumbnails |
-| [TextGrad](../examples/textgrad/) | Seven panels, gradient arrows and aligned code changes | Shortened excerpts and two optional media slots |
-| [GMAI-MMBench](../examples/gmai/) | Two banks of eight callouts and 20 media slots | Schematic body, shorter annotations and optional local images |
+| [SAFE-PRO 4](../examples/safepro-loops/) | Threshold branches, sampling tree, equations and return arrows | Redrawn tree and substitute type |
+| [MMJailBench](../examples/mmjailbench/) | Four construction groups and five evaluation groups | Shortened examples and redrawn icons |
+| [TextGrad](../examples/textgrad/) | Seven panels, gradient arrows and aligned code changes | Shortened excerpts and redrawn molecular geometry |
+| [GMAI-MMBench](../examples/gmai/) | Two banks of eight callouts and 20 media slots | Shorter annotations and different type metrics |
 
 ## Reproduction trial
 
@@ -83,11 +83,11 @@ The 25 inputs below passed the automatic figure-number lookup on the editions us
 | [obligation](../examples/obligation/) | 7 | `Im6` |
 | [webthinker](../examples/webthinker/) | 4 | `Im3` |
 
-The available references for PACE, GMAI-MMBench, MMJailBench, both SAFE-PRO diagrams and TextGrad were raster-only. Their templates are independent layout studies with remaining differences. The left column shows a reduced preview from the cited paper where available. For these raster inputs the right column shows the default script output. PACE shows only that output. The standalone scripts do not depend on the left-hand previews. The website atlas uses an earlier public PDF as its reference. The unverified PACE screenshot, full papers and private review files are excluded.
+The two MetaGPT diagrams, both SAFE-PRO diagrams, GMAI-MMBench and MMJailBench were published as single raster figures in the inspected PDFs. TextGrad uses the publisher’s raster figure. Their drawings include individual media assets and retain separate vector shapes and labels. PACE has only an unverified screenshot. None of these eight entries is certified as a match to a paper PDF.
 
 ## Measured redraws
 
-The [paper reproductions](../README.md#reproductions) labeled Code output are independent scripts. Each one reads positions, sizes, colours and text from the source PDF with PyMuPDF, then draws them again in SVG and prints a vector PDF. No paper bitmap is embedded: photos and screenshots stay as labelled frames, and each example README lists what differs from the original. Compare a rebuild with `skills/code2fig-reproduce/scripts/pair.py`; pass `--force` when a comparison file already exists, or it will show the previous render. The method and its pitfalls are in [the reproduce workflow](../skills/code2fig-reproduce/references/workflow.md).
+The new layer packages preserve the figure groups for DeepAgent, both InternAgent diagrams, MedMemoryBench, MultiTrust, SCAMPER and SWE-agent. MatInvent, StegoMemory, the page 81 portion of SuperGPQA Table 14 and VSI-Bench Table 1 use isolated page regions. Check the [RGB hashes](../assets/rebuilt/checks.json) for the tested bounds and resolutions. The independent drawings remain available in the template subfolders.
 
 ## Rerun a check
 

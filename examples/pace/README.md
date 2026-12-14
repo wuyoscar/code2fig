@@ -22,7 +22,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 120 drawing groups · 312 paths · 27 image placements
 
 - Embedded fonts or glyphs · AppleSymbols, HelveticaNeue-Bold, Menlo-Regular, TimesNewRomanPS-BoldMT, TimesNewRomanPS-ItalicMT, TimesNewRomanPSMT
-- Measured sizes in PDF points · 6.47, 7.19, 8.27, 9.71
+- Measured sizes in PDF points · 6.22, 6.92, 7.95, 8.99
 - `scene.json` stores editable commands in paint order. `resources.pdf` is a blank container for the original font subsets, graphics states and any embedded images.
 - `inventory.json` lists text styles, image bounds and per-group command counts. Embedded glyphs cover the existing labels. New text may need a different font.
 
@@ -30,7 +30,7 @@ Output · `figure.pdf`　This package rebuilds the gallery drawing. Its differen
 
 ## Editable drawing source
 
-The original design script below is a separate way to edit the layout. Its requirements are listed below.
+Run the design script to edit the layout.
 
 [Drawing code](draw.py) · [Raw script](https://raw.githubusercontent.com/wuyoscar/code2fig/main/examples/pace/draw.py) · [SVG](figure.svg) · [PDF](figure.pdf)
 
@@ -48,8 +48,8 @@ The script contains the drawing inputs. It writes or replaces the SVG and PDF in
 
 A supplied screenshot. The paper and figure number are not confirmed.
 
-## Notes
+## Differences from the original
 
-Texture patches are procedural illustrations.
+The proportions and title were adjusted against a supplied screenshot. Tissue patches remain procedural illustrations. No public source has been confirmed.
 
 [All figures](../../README.md#gallery) · [中文图库](../../README.zh.md#gallery)
