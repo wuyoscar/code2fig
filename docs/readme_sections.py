@@ -62,10 +62,10 @@ def icon_section(zh):
     cells = []
     for name, files in brands.items():
         files = sorted(set(files), key=order)
-        tiles = " ".join(f'<a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="44" alt="{name} {label(f)}"></a>' for f in files)
+        tiles = " ".join(f'<a href="icons/svg/{f}.svg"><img src="icons/tiles/{f}.svg" width="36" alt="{name} {label(f)}"></a>' for f in files)
         links = "<br>".join(f'{label(f)} <a href="icons/svg/{f}.svg">SVG</a> · <a href="icons/pdf/{f}.pdf">PDF</a>' for f in files)
-        cells.append(f'<td align="center" width="25%">{tiles}<br><b>{name}</b><br><sub>{links}</sub></td>')
-    cols, out = 4, ["<table>"]
+        cells.append(f'<td align="center" width="33%">{tiles}<br><b>{name}</b><br><sub>{links}</sub></td>')
+    cols, out = 3, ["<table>"]
     for i in range(0, len(cells), cols):
         out += ["<tr>"] + cells[i:i + cols] + ["</tr>"]
     out.append("</table>")
