@@ -8,10 +8,10 @@ Each set has a main face for most text and a second face with a narrow job. Choo
 
 | Set | Main face | Second face and its job | Suits |
 |---|---|---|---|
-| Classical | Source Serif 4, STIX Two Text, Times New Roman | STIX Two Math for symbols | algorithms, theory, RL objectives, formal agent loops |
+| Classical | Source Serif 4, STIX Two Text (static files), Times New Roman | a symbol face, see [below](#getting-the-intended-face-into-the-pdf) | algorithms, theory, RL objectives, formal agent loops |
 | Hand-drawn | Comic Sans MS, Comic Neue | IBM Plex Mono or Menlo for actions, tools and code | agent safety scenarios, attacks, multi-agent stories; may carry all the text |
 | Engineering | IBM Plex Sans, Avenir Next | IBM Plex Mono or Menlo for commands, fields and APIs | coding agents, tool calling, system architecture |
-| Swiss | Helvetica, Nimbus Sans, Source Sans 3 | STIX Two Math for symbols | training pipelines, ablations, model comparisons |
+| Swiss | Helvetica, Nimbus Sans, Source Sans 3 | a symbol face, as above | training pipelines, ablations, model comparisons |
 | Editorial | Source Serif 4, Charter, Palatino | Source Sans 3 for counts, tags and legends | benchmark construction, annotation, taxonomies |
 | Humanist | Lato, Seravek, Fira Sans | Comic Neue, or Kalam for short quotations, for human feedback | GUI agents, user studies, human–agent interaction |
 | Compact | Fira Sans, IBM Plex Sans Condensed, Avenir Next Condensed | Fira Mono | long module names, dense tool lists, layered architectures |
@@ -51,10 +51,16 @@ Figures in one paper share a type language; a different personality needs a diff
 A fallback chain is a safeguard, not a list of interchangeable faces: a substitute that looks similar can still change widths, spacing and vertical metrics. End it in a generic family:
 
 ```
-"Times New Roman", "STIX Two Text", "Liberation Serif", serif
+"Times New Roman", "Liberation Serif", serif
 Helvetica, "Nimbus Sans", Arial, "Liberation Sans", sans-serif
 "Comic Sans MS", "Comic Neue", cursive
 "IBM Plex Mono", Menlo, "Courier New", "Liberation Mono", monospace
 ```
 
-For a face that is not installed everywhere, load the saved file with `@font-face` (regular, bold and italic registered separately) and wait for `document.fonts.ready` before printing. `scripts/proof.py` compares the faces the SVG asks for with the faces in the PDF and lists text runs set in any other face, which catches single glyphs such as ✓ or → that fell back. Resolve each before delivery: load the face, or declare the substitute on purpose and measure again. Chrome embeds some macOS faces, Gill Sans among them, as Type 3 fonts, which `proof.py` rejects. A swap changes widths, so measure line breaks and box sizes again after every font change.
+For a face that is not installed everywhere, load the saved file with `@font-face` (regular, bold and italic registered separately) and wait for `document.fonts.ready` before printing. `scripts/proof.py` compares the faces the SVG asks for with the faces in the PDF and lists text runs set in any other face, which catches single glyphs such as ✓ or → that fell back. Resolve each before delivery: load the face, or declare the substitute on purpose and measure again. A swap changes widths, so measure line breaks and box sizes again after every font change.
+
+Name the face that is really drawn first in each chain. In a redraw, keep the paper's own face later in the chain and record the substitution in the notes.
+
+Chrome writes variable fonts and OpenType fonts with CFF outlines (most `.otf` files) as Type 3, which `proof.py` rejects. In tests on macOS the installed STIX Two Text, STIX Two Math, STIXGeneral, JetBrains Mono, Gill Sans and parts of Futura all came out as Type 3. `@font-face` alone does not help. Save a static TrueType file instead: an instance per weight from a variable `.ttf` (`fontTools.varLib.instancer`), or the family's static `.ttf` release.
+
+Text faces often lack math symbols and arrows: Times New Roman has no ∈, ℝ or ⊤, and Georgia has no →. Wrap such a symbol in its own `<tspan>` with a face that has it. On macOS, Apple Symbols covers ∈ ⊤ ∝ and Menlo covers ℝ, with DejaVu Sans next in the chain for Linux. Look at the result at 400%: symbol faces differ in size and side spacing.

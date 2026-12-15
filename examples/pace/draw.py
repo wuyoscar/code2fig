@@ -52,8 +52,9 @@ def text(
     body = s[1:] if s.startswith("!") else esc(s)
     # Fallback math glyphs can turn into outlines when Chromium uses system OTF.
     for symbol in "∈ℝ⊤∝":
+        face = "Menlo" if symbol == "ℝ" else "Apple Symbols"
         body = body.replace(
-            symbol, f'<tspan font-family="DejaVu Sans, Arial, sans-serif">{symbol}</tspan>'
+            symbol, f'<tspan font-family="{face}, DejaVu Sans, Arial, sans-serif">{symbol}</tspan>'
         )
     common = (
         f'font-family="{family}" font-size="{size}" font-weight="{weight}" '

@@ -70,6 +70,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 ## Differences from the original
 
 - Cropped from the paper: the six screenshots, the app and OS logos, the input-device icons and the pointer cursors. `crop_media.py` records how; it needs the paper PDF and is optional.
-- Google Sans, Consolas, Montserrat and Gill Sans fall back to installed fonts, each run pinned to its measured width. The small blur shadows under the icons are omitted.
+- Helvetica Neue, Menlo, Avenir Next and Seravek replace Google Sans, Consolas, Montserrat and Gill Sans, each run pinned to its measured width. The small blur shadows under the icons are omitted.
 
 [All figures](../../README.md#gallery)

@@ -70,7 +70,7 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 ## Differences in the alternative template
 
-- Fonts: Times New Roman as in the original; the Constantia italic lines ("Ah, there's a tool ...") fall back to Georgia italic. Every run is stretched to the original's measured width.
+- Fonts: Times New Roman as in the original; the Constantia italic lines ("Ah, there's a tool ...") are set in Georgia italic. Every run is stretched to the original's measured width.
 - The 41 small bitmap icons are redrawn as simple vector shapes and differ in detail (globe, brain, wrench, books, robot arm, cart, picture and others).
 - The soft shadows under the Tool Server panel, tool pills and reward boxes (bitmaps in the original) are approximated with stacked translucent shapes.
 - Wavy "multiple steps" lines are fitted sine curves; dash phases on some dashed boxes are not matched.

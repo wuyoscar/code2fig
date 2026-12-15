@@ -167,10 +167,10 @@ def barb_arrow(x1, y1, x2, y2, w, hl, hw, notch, col="#000"):
     path(f"M{f(x2)} {f(y2)}L{f(a[0])} {f(a[1])}Q{f(sx)} {f(sy)} {f(b[0])} {f(b[1])}Z", fill=col)
 
 W, H, S = 632.8, 390.24, 374.4 / 632.8
-GILL = "Gill Sans, Gill Sans MT, Optima, Helvetica Neue, sans-serif"
-GS = "Google Sans, Product Sans, Helvetica Neue, Helvetica, Arial, sans-serif"
-MONO = "Consolas, Menlo, DejaVu Sans Mono, monospace"
-MONT = "Montserrat, Avenir Next, Helvetica Neue, Helvetica, sans-serif"
+GILL = "Seravek, Gill Sans MT, Trebuchet MS, Helvetica Neue, sans-serif"
+GS = "Helvetica Neue, Google Sans, Product Sans, Helvetica, Arial, sans-serif"
+MONO = "Menlo, Consolas, DejaVu Sans Mono, monospace"
+MONT = "Avenir Next, Montserrat, Helvetica Neue, Helvetica, sans-serif"
 GREY = "#595959"
 
 DASH1 = "M102.7 100.1C103.7 101.9 106.7 111.8 108.7 111.2C110.7 110.6 110.4 97.6 114.7 96.6C118.9 95.6 127.1 106.6 134.4 105.2C141.6 103.8 147.6 101.5 158.3 88.1C169.0 74.7 184.6 21.9 198.6 24.7C212.6 27.6 226.1 91.8 242.2 105.2C258.4 118.6 279.2 104.1 295.3 105.2C311.5 106.3 323.7 109.2 339.0 112.0C354.3 114.9 375.1 126.9 386.9 122.3C398.8 117.8 406.6 94.3 410.1 84.6C413.5 74.9 407.8 70.9 407.5 64.1C407.2 57.2 408.2 49.4 408.4 43.5C408.5 37.7 406.9 32.6 408.4 29.0C409.8 25.4 414.1 17.3 416.9 22.1C419.8 27.0 423.3 47.4 425.5 58.1C427.6 68.8 424.5 80.5 429.8 86.4C435.0 92.2 439.3 93.1 457.2 93.2C475.0 93.3 522.5 87.1 536.8 87.2C551.1 87.4 538.4 92.3 542.8 94.1C547.2 95.8 559.9 94.2 563.3 97.5C566.8 100.8 558.5 110.6 563.3 113.8C568.2 116.9 587.6 115.9 592.4 116.3"

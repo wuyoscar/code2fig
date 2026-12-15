@@ -70,10 +70,13 @@ def label(x, y, width, size, font, weight, color, content, italic=False):
         "serif": "Georgia,Times New Roman,serif",
     }
     style = "italic" if italic else "normal"
+    content = escape(content)
+    if font == "serif":  # Georgia has no arrow glyph
+        content = content.replace("→", '<tspan font-family="Times New Roman,serif">→</tspan>')
     parts.append(
         f'<text x="{x}" y="{y}" textLength="{width}" lengthAdjust="spacingAndGlyphs" '
         f'font-family="{families[font]}" font-size="{size}" font-weight="{weight}" '
-        f'font-style="{style}" fill="#{color}" xml:space="preserve">{escape(content)}</text>'
+        f'font-style="{style}" fill="#{color}" xml:space="preserve">{content}</text>'
     )
 
 

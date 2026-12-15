@@ -455,7 +455,7 @@ for name, x, y, w, h in ICON_LIST:
 STYLE = {"": ("normal", "normal"), "b": ("normal", "bold"), "i": ("italic", "normal"), "bi": ("italic", "bold"), "ic": ("italic", "normal")}
 for x0, x1, base, size, st, content in TEXTS:
     style, weight = STYLE[st]
-    fam = "Constantia,Georgia,Times New Roman,serif" if st.endswith("c") else FONT
+    fam = "Georgia,Constantia,Times New Roman,serif" if st.endswith("c") else FONT
     add(
         f'<text x="{x0}" y="{base}" textLength="{x1 - x0:.2f}" lengthAdjust="spacingAndGlyphs" '
         f'font-family="{fam}" font-size="{size}" font-style="{style}" font-weight="{weight}" '

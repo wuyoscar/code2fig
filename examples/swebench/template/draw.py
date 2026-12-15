@@ -16,7 +16,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent
 W, H = 396.0, 93.07
-SANS = "Inter,'Helvetica Neue',Arial,'Liberation Sans',sans-serif"
+SANS = "'Helvetica Neue',Inter,Arial,'Liberation Sans',sans-serif"
 MONO = "'Roboto Mono','SF Mono',Menlo,'DejaVu Sans Mono',monospace"
 INK, WHITE = "#000000", "#ffffff"
 DARK, ARROW = "#22272e", "#1c2128"

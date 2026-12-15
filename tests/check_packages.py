@@ -53,5 +53,5 @@ def check(example):
 
 if __name__ == "__main__":
     for example in sorted((ROOT / "examples").iterdir()):
-        if example.is_dir():
+        if (example / "rebuild.zip").exists():  # bitmap originals ship a redraw only
             check(example)
