@@ -69,9 +69,13 @@ def render_items(items):
             _, x, y, size, font, color, text, w, ang = it
             fam, style, weight = font_attrs(font)
             tr = f' transform="rotate({ang} {x} {y})"' if ang else ""
+            body = escape(text)
+            for sign, plain in zip("₁₂₃ₙ", "123n"):  # Times has no subscript glyphs
+                body = body.replace(sign, f'<tspan font-size="{size * 0.62:.2f}" dy="{size * 0.16:.2f}">{plain}</tspan>')
+            body = body.replace("⋮", '<tspan font-family="Apple Symbols,DejaVu Sans,serif">⋮</tspan>')
             out.append(
                 f'<text x="{x}" y="{y}" font-family="{fam}" font-size="{size}" font-style="{style}" font-weight="{weight}" '
-                f'fill="{color}" textLength="{w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{tr}>{escape(text)}</text>'
+                f'fill="{color}" textLength="{w}" lengthAdjust="spacingAndGlyphs" xml:space="preserve"{tr}>{body}</text>'
             )
         else:
             out.append(it[1])

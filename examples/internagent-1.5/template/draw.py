@@ -54,10 +54,13 @@ def text(t, x, y, size, col, width, nat, sw=0, rot=0):
         elif len(t) > 1:
             adj = f' letter-spacing="{extra / (len(t) - 1):.3f}"'
     turn = f' transform="rotate({rot} {x} {y})"' if rot else ""
-    stroke = f' stroke="#{col}" stroke-width="{sw}" stroke-linejoin="round"' if sw else ""
+    heavy = ""
+    if sw:  # outlined in the original; Chrome prints stroked text as Type 3, so use the bold face
+        heavy = ' font-weight="700"'
+        adj = f' textLength="{width}" lengthAdjust="spacingAndGlyphs"'
     body.append(
         f'<text x="{x}" y="{y}"{turn} font-size="{size}" fill="#{col}" font-family="{FONT}" '
-        f'style="white-space:pre"{adj}{stroke} xml:space="preserve">{escape(t)}</text>'
+        f'style="white-space:pre"{adj}{heavy} xml:space="preserve">{escape(t)}</text>'
     )
 
 
@@ -326,10 +329,10 @@ TEXTS = [
     ('Solution 3-1', 334.27, 117.28, 5.15, '000000', 28.66, 28.81),
     ('Solution 3-2', 389.54, 117.69, 5.15, '000000', 29.48, 29.64),
     ('Solution 3-1', 398.7, 70.89, 5.15, '000000', 28.66, 28.81),
-    ('···', 445.75, 96, 6.62, '000000', 5.34, 4.95, 0.23),
-    ('···', 445.75, 117.32, 6.62, '000000', 5.34, 4.95, 0.23),
-    ('···', 445.78, 48.22, 6.62, '000000', 5.34, 4.95, 0.23),
-    ('···', 446.38, 71.35, 6.62, '000000', 5.34, 4.95, 0.23),
+    ('···', 445.75, 96.50, 8.4, '000000', 5.34, 6.28),
+    ('···', 445.75, 117.82, 8.4, '000000', 5.34, 6.28),
+    ('···', 445.78, 48.72, 8.4, '000000', 5.34, 6.28),
+    ('···', 446.38, 71.85, 8.4, '000000', 5.34, 6.28),
     ('Computer ', 321.12, 193.75, 6.41, '000000', 30.41, 30.49),
     ('Simulation', 319.88, 201.41, 6.41, '000000', 30.96, 31.12),
     ('Expert Model ', 364.49, 193.75, 6.41, '000000', 42.62, 42.71),
@@ -613,7 +616,7 @@ def draw_icons(stage=1):
     if stage == 0:
         raw('<defs><linearGradient id="solg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FBE3D6"/><stop offset="1" stop-color="#DCEAF7"/></linearGradient>'
             '<linearGradient id="labg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F3AC86"/><stop offset=".3" stop-color="#DEAAB2"/><stop offset=".6" stop-color="#B9A6C9"/><stop offset=".85" stop-color="#829ED6"/><stop offset="1" stop-color="#5298DA"/></linearGradient>'
-            '<linearGradient id="refl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4251D6" stop-opacity=".28"/><stop offset="1" stop-color="#4251D6" stop-opacity="0"/></linearGradient></defs>')
+            '<linearGradient id="refl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>')
         # gradient fills behind the stroked boxes "Solution 3-1" and its "..." box
         raw('<rect x="397.04" y="64.9" width="31.2" height="9.19" rx="1.5" fill="url(#solg)"/>')
         raw('<rect x="441.06" y="64.48" width="16.3" height="9.19" rx="1.5" fill="url(#solg)"/>')
@@ -652,7 +655,8 @@ def draw_icons(stage=1):
     raw(f'<path d="M180.9 80.6C184 77 191 73.3 199 73.2L239 73.2L238.4 70.1L260.8 75.5L238.4 81.8L239.6 78.2L207 78.2C198 78.4 190 82 185 82Z" fill="#E53935"/>')
     raw(f'<path d="M209.4 107.6L227 101.6Q229 101.4 229.8 102.5L230.8 105.1L267 105.1C277 105.1 283 102.5 288 102.2Q289.5 102.2 288.6 103.3C283 107.5 276 109 267 109L231 109L230 113Q229 114 227 113.5Z" fill="#2196F3"/>')
     # reflection under the InternAgent label
-    raw('<text transform="translate(195.7 94.97) scale(1 -0.5)" font-family="Comic Sans MS,Comic Neue,cursive" font-size="12.69" fill="url(#refl)" stroke="url(#refl)" stroke-width=".5" textLength="77.93" lengthAdjust="spacingAndGlyphs">InternAgent</text>')
+    raw('<text transform="translate(195.7 94.97) scale(1 -0.5)" font-family="Comic Sans MS,Comic Neue,cursive" font-size="12.69" font-weight="700" fill="#4251D6" fill-opacity=".28" textLength="77.93" lengthAdjust="spacingAndGlyphs">InternAgent</text>')
+    raw('<rect x="195" y="95" width="80" height="6.5" fill="url(#refl)"/>')  # fades the reflection out
     # Dry Lab <-> Wet Lab gradient bar
     raw('<rect x="336" y="155.4" width="99.7" height="6" fill="url(#labg)"/>')
     # toolset

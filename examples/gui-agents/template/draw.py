@@ -168,8 +168,8 @@ def barb_arrow(x1, y1, x2, y2, w, hl, hw, notch, col="#000"):
     path(f"M{f(x2)} {f(y2)}L{f(a[0])} {f(a[1])}Q{f(sx)} {f(sy)} {f(b[0])} {f(b[1])}Z", fill=col)
 
 W, H, S = 1772.4, 988.44, 516.0 / 1772.4
-CAND = "Candara, Calibri, Trebuchet MS, Segoe UI, Helvetica Neue, sans-serif"
-CALI = "Calibri, Carlito, Helvetica Neue, Arial, sans-serif"
+CAND = "Trebuchet MS, Candara, Calibri, Segoe UI, Helvetica Neue, sans-serif"
+CALI = "Helvetica Neue, Calibri, Carlito, Arial, sans-serif"
 YM = 988.44
 
 # (file, pixel width, pixel height, PDF matrix a b c d e f of the unit square, form space y up)

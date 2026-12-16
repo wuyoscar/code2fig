@@ -341,7 +341,7 @@
 <text x="461.49" y="90.59" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">classification</tspan></text>
 <text x="461.48" y="98.39" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">Predict distinct</tspan></text>
 <text x="461.48" y="106.19" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">niche labels</tspan></text>
-<text x="355.4" y="438.97" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">Unimodal suﬀicient</tspan></text>
+<text x="355.4" y="438.97" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">Unimodal sufficient</tspan></text>
 <text x="355.39" y="446.77" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">Cross-modal</tspan></text>
 <text x="355.39" y="454.57" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">dependent</tspan></text>
 <text x="380.91" y="468.26" text-anchor="start" font-family="Arial,Helvetica,sans-serif" xml:space="preserve"><tspan font-size="6.5">Emphasized</tspan></text>

@@ -72,7 +72,7 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 - Page size 471 × 174 pt, the printed size of the figure. Text is live and follows the original text layer.
 - Panels, cards, bubbles, block arrows and borders are the original vector shapes, stored as path data in `PATHS`.
-- Fonts: Times New Roman and Calibri by name; Berlin Sans FB (note box) and Microsoft YaHei (bullet dots) fall back to Calibri or Arial.
+- Fonts: Times New Roman as in the original. Helvetica Neue replaces Calibri and Berlin Sans FB (note box). The Microsoft YaHei bullet dots are Times New Roman bullets.
 - Character illustrations are left as grey frames: the patient avatar (large, small and in the profile ring), the physician and the small doctor avatars.
 - Redrawn as simple vector shapes, differing from the originals: robots, document and book icons, the Historical Sessions stack, memory cylinder, funnel, clipboards, check badges, extended-profile icons, doctor/shield/pen icons and row icons.
 - The hand-hatched circles (Q1–Q5, event graph, legend) are redrawn with a pattern fill; the blue graph arrows and the Memory Feedback arrow are redrawn with plain strokes.

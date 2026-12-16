@@ -19,7 +19,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 W, H = 396.0, 177.6
 SERIF = "'Times New Roman',Times,'Liberation Serif',serif"
-SYMBOL = "'Zapf Dingbats','Apple Symbols','Segoe UI Symbol','DejaVu Sans',sans-serif"
+SYMBOL = "'Arial Unicode MS','Segoe UI Symbol','DejaVu Sans',sans-serif"
 INK = "#000000"
 
 # dash styles: stroke width and (dash, gap, ...) lengths in points

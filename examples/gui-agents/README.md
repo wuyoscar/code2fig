@@ -70,6 +70,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 ## Differences from the original
 
 - Most of this figure is bitmap in the paper. The 35 screenshots, characters, emoji, arrows and glows are cropped from the paper and placed at their measured transforms; only the labels, the three dashed trajectories and the arrowhead are redrawn.
-- Screenshots are capped at 600 px on the long side, below the paper's resolution. Candara and Calibri fall back, with widths pinned.
+- Screenshots are capped at 600 px on the long side, below the paper's resolution. Trebuchet MS and Helvetica Neue replace Candara and Calibri, with widths pinned.
 
 [All figures](../../README.md#gallery)

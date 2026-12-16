@@ -25,7 +25,7 @@ from pathlib import Path
 W, H = 396.01, 242.94
 COMIC = "Comic Sans MS,Comic Neue,sans-serif"
 TIMES = "Times New Roman,Times,serif"
-CJK = "SimSun,Songti SC,STSong,serif"
+CJK = "Songti SC,SimSun,STSong,serif"
 COLON = "\uff1a"
 NAVY = "#130188"
 

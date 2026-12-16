@@ -11,7 +11,7 @@ Needs a Chromium-based browser for the PDF step (set FIG_CHROME to override).
 Independent redraw of the printed figure. Geometry, colours, line widths, text
 and baselines are measured from the paper's vector PDF (page points, origin at
 the figure's upper left) and stored below as data. Labels are live text; shapes
-are vector paths. Substitute fonts: Nimbus Sans -> Helvetica/Arial, Computer Modern symbols -> STIX Two Text.
+are vector paths. Substitute fonts: Nimbus Sans -> Helvetica/Arial, Computer Modern symbols -> Apple Symbols.
 Each label is pinned to its measured width with SVG textLength.
 """
 
@@ -25,7 +25,7 @@ FONTS = {
     'NimbusSanL-Regu': ("Helvetica,Arial,'Liberation Sans',sans-serif", 400, 'normal'),
     'NimbusSanL-Bold': ("Helvetica,Arial,'Liberation Sans',sans-serif", 700, 'normal'),
     'NimbusSanL-ReguItal': ("Helvetica,Arial,'Liberation Sans',sans-serif", 400, 'italic'),
-    'CMSY7': ("'STIX Two Text','Apple Symbols','Times New Roman',serif", 400, 'normal'),
+    'CMSY7': ("'Apple Symbols','STIX Two Text','Times New Roman',serif", 400, 'normal'),
 }
 
 PATHS = [  # (d, fill, fill_opacity, stroke, stroke_opacity, width, dash, cap, join, evenodd)

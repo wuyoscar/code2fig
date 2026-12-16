@@ -71,6 +71,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 - Frames, cards, dots, connectors, arrows and all labels are vector.
 - Cropped from the paper: about 96 illustrations, including the petals, robot, ring and icons, placed at their exact transforms.
-- Cambria falls back to Caladea or Georgia. The band behind the top cards is a plain rectangle where the original slants.
+- Georgia replaces Cambria. The band behind the top cards is a plain rectangle where the original slants.
 
 [All figures](../../README.md#gallery)

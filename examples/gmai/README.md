@@ -42,6 +42,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 - The paper embeds this figure as one bitmap, so boxes, text lines and highlights are measured from pixels.
 - Panels, frames, titles, all question lines and highlights are redrawn; the 16 thumbnails and the body illustration are cropped from the paper.
-- Calibri falls back to Carlito or Helvetica Neue, with widths pinned.
+- Helvetica Neue replaces Calibri, with widths pinned.
 
 [All figures](../../README.md#gallery)

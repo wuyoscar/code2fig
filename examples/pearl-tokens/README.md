@@ -70,6 +70,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 ## Differences from the original
 
 - Fully vector, nothing cropped; opacity is taken from the PDF transparency groups.
-- Nimbus Sans maps to Helvetica and Computer Modern math to STIX Two. Arrow tips and the ∼ and π glyphs differ slightly.
+- Nimbus Sans maps to Helvetica and Computer Modern math to STIX Two, embedded as small TrueType subsets (SIL Open Font License). Arrow tips and the ∼ and π glyphs differ slightly.
 
 [All figures](../../README.md#gallery)

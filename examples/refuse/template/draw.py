@@ -22,10 +22,10 @@ W, H = 396.01, 119.29
 
 # source font -> (CSS family, weight, style)
 FONTS = {
-    'TeXGyrePagella-Regular': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 400, 'normal'),
-    'TeXGyrePagella-Italic': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 400, 'italic'),
-    'TeXGyrePagella-Bold': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 700, 'normal'),
-    'TeXGyrePagella-BoldItalic': ("'TeX Gyre Pagella','Palatino Linotype',Palatino,'Book Antiqua',serif", 700, 'italic'),
+    'TeXGyrePagella-Regular': ("Palatino,'TeX Gyre Pagella','Palatino Linotype','Book Antiqua',serif", 400, 'normal'),
+    'TeXGyrePagella-Italic': ("Palatino,'TeX Gyre Pagella','Palatino Linotype','Book Antiqua',serif", 400, 'italic'),
+    'TeXGyrePagella-Bold': ("Palatino,'TeX Gyre Pagella','Palatino Linotype','Book Antiqua',serif", 700, 'normal'),
+    'TeXGyrePagella-BoldItalic': ("Palatino,'TeX Gyre Pagella','Palatino Linotype','Book Antiqua',serif", 700, 'italic'),
 }
 
 PATHS = [  # (d, fill, fill_opacity, stroke, stroke_opacity, width, dash, cap, join, evenodd)

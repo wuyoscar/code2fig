@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 P = []
 add = P.append
 COMIC = "'Comic Sans MS','Comic Neue','Chalkboard SE',cursive"
-SANS = "Aptos,Helvetica,Arial,sans-serif"
+SANS = "Helvetica,Aptos,Arial,sans-serif"
 INK = "042433"  # dark teal used for the dashed frames
 
 
@@ -95,7 +95,8 @@ def text(x, y, size, fam, color, s, w):
     if fix:
         s, spaced = fix
         tl = f' textLength="{f(w)}" lengthAdjust="spacing"' if spaced else ""
-    add(f'<text x="{f(x)}" y="{f(y)}" font-family="{ff}" font-size="{size}" font-weight="{wt}" fill="#{color}"{tl} xml:space="preserve">{escape(s)}</text>')
+    body = escape(s).replace("→", '<tspan font-family="Arial,sans-serif">→</tspan>')  # not in Helvetica
+    add(f'<text x="{f(x)}" y="{f(y)}" font-family="{ff}" font-size="{size}" font-weight="{wt}" fill="#{color}"{tl} xml:space="preserve">{body}</text>')
 
 
 # runs the PDF stores with tracked-out letters; the clean string is stretched to the measured width

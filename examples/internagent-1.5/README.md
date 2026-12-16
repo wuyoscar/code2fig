@@ -70,7 +70,7 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 ## Differences in the alternative template
 
-- Font is Comic Sans MS as in the original. Panel titles use a thin text outline (stroke width taken from the original, scaled by eye).
+- Font is Comic Sans MS as in the original. Panel titles use the bold face where the original outlines the regular one.
 - The three stacked paper-page thumbnails at the top left are bitmaps of paper pages; they are left as grey frames labelled "paper page".
 - The other 50 bitmap icons (Google, Hugging Face, lab and robot illustrations, arrows, smileys, graph-node pictures) are redrawn as simple vector shapes; inner detail and colours are approximate.
 - Gradients (Dry Lab to Wet Lab bar, "Solution 3-1" boxes) use colours sampled from the original; the "InternAgent" reflection is a faded flipped copy of the label.

@@ -71,7 +71,10 @@ FONTS = {
 def text(x, y, w, size, fam, bold, color, s, anchor=None):
     wt = "bold" if bold else "normal"
     tl = f' textLength="{w}" lengthAdjust="spacingAndGlyphs"' if w else ""
-    add(f'<text x="{x}" y="{y}"{tl} font-family="{FONTS[fam]}" font-size="{size}" font-weight="{wt}" fill="#{color}" xml:space="preserve">{escape(s)}</text>')
+    body = escape(s)
+    for c in "（）":  # full-width brackets need a Chinese face
+        body = body.replace(c, f'<tspan font-family="STKaiti,KaiTi,serif">{c}</tspan>')
+    add(f'<text x="{x}" y="{y}"{tl} font-family="{FONTS[fam]}" font-size="{size}" font-weight="{wt}" fill="#{color}" xml:space="preserve">{body}</text>')
 
 
 def photo(x, y, w, h, label="photo", size=3.2):

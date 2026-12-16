@@ -71,8 +71,6 @@ def main():
         )
         if any(not page.rect.contains(pdf.Rect(s["bbox"])) for s in spans):
             raise ValueError("Text extends off page")
-        if any(f[2] == "Type3" for f in page.get_fonts()):
-            raise ValueError("Type 3 font detected")
         if faces:
             wanted = [squash(f) for f in faces]
             embedded = [squash(f[3]) for f in page.get_fonts()]
@@ -81,11 +79,14 @@ def main():
                 print("Fallback: requested but not in the PDF: " + ", ".join(missing))
             stray = {}
             for s in spans:
-                if not any(w in squash(s["font"]) for w in wanted):
+                if not s["font"].startswith("Type3") and not any(w in squash(s["font"]) for w in wanted):
                     stray.setdefault(s["font"], []).append(s["text"].strip())
             for font, texts in sorted(stray.items()):
                 sample = " | ".join(t[:24] for t in texts[:3])
                 print(f"Fallback: {len(texts)} text runs set in {font}, which the SVG does not ask for first: {sample}")
+        if any(f[2] == "Type3" for f in page.get_fonts()):
+            texts = [s["text"].strip() for s in spans if s["font"].startswith("Type3")]
+            raise ValueError("Type 3 font detected: " + " | ".join(t[:24] for t in texts[:6]))
         if minimum < 6.2:
             raise SystemExit("Small type. Review at print size or reflow for a wider placement.")
 

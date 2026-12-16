@@ -70,6 +70,6 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 ## Differences from the original
 
 - Fully vector, nothing cropped.
-- Same font mapping as Fig. 2; the ← arrow is slightly smaller.
+- Nimbus Sans maps to Helvetica and the arrows to Apple Symbols; the ← arrow is slightly smaller.
 
 [All figures](../../README.md#gallery)

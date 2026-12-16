@@ -19,7 +19,7 @@ P, D = [], []
 
 BLUE = "#155dff"
 FONT = "'Times New Roman',Times,'Liberation Serif',serif"
-CODE = "Nunito,'Avenir Next','Helvetica Neue',Arial,sans-serif"
+CODE = "'Avenir Next',Nunito,'Helvetica Neue',Arial,sans-serif"
 SANS = "'Avenir Next','Helvetica Neue',Arial,sans-serif"
 INK = "#1c2127"
 

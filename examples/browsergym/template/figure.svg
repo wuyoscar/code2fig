@@ -11,10 +11,10 @@
 <rect x="9.4" y="40.7" width="161.7" height="158.4" rx="0.8" ry="0.8" fill="#000" fill-opacity="0.12"/>
 <rect x="8.9" y="39.9" width="161.7" height="158.4" rx="0.8" ry="0.8" fill="url(#pg)" stroke="#000" stroke-width="0.27"/>
 <rect x="9" y="40.1" width="161.4" height="12.1" rx="0.5" ry="0.5" fill="#d2e8f3"/>
-<text x="37.5" y="49.1" font-family="Helvetica, Arial, sans-serif" font-size="8.28" fill="#010304" stroke="#000" stroke-width="0.28" stroke-linejoin="round" textLength="107.6" lengthAdjust="spacingAndGlyphs" style="white-space:pre" xml:space="preserve">Efficient Parallel Experiments</text>
+<text x="37.5" y="49.1" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.28" fill="#010304" font-weight="500" textLength="107.6" lengthAdjust="spacingAndGlyphs" style="white-space:pre" xml:space="preserve">Efficient Parallel Experiments</text>
 <rect x="26.7" y="58.9" width="119.5" height="47.7" rx="1.2" ry="1.2" fill="#f4eed7" stroke="#000" stroke-width="0.35"/>
 <rect x="26.9" y="59.1" width="119.1" height="12.3" rx="0.9" ry="0.9" fill="#fbf8ee"/>
-<text x="63.6" y="67.5" font-family="Helvetica, Arial, sans-serif" font-size="8.28" fill="#010304" stroke="#000" stroke-width="0.28" stroke-linejoin="round" textLength="40.2" lengthAdjust="spacingAndGlyphs" style="white-space:pre" xml:space="preserve">Your Agent</text>
+<text x="63.6" y="67.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.28" fill="#010304" font-weight="500" textLength="40.2" lengthAdjust="spacingAndGlyphs" style="white-space:pre" xml:space="preserve">Your Agent</text>
 <rect x="32.44" y="76.78" width="43.61" height="22" rx="0.8" ry="0.8" fill="#000" fill-opacity="0.1"/>
 <rect x="32.65" y="77.05" width="43.4" height="21.5" rx="0.8" ry="0.8" fill="#000" fill-opacity="0.22"/>
 <rect x="32.3" y="76.5" width="43.4" height="21.5" rx="0.8" ry="0.8" fill="#d2e8f3"/>

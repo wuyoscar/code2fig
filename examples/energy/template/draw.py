@@ -11,7 +11,7 @@ Needs a Chromium-based browser for the PDF step (set FIG_CHROME to override).
 Independent redraw of the printed figure. Geometry, colours, line widths, text
 and baselines are measured from the paper's vector PDF (page points, origin at
 the figure's upper left) and stored below as data. Labels are live text; shapes
-are vector paths. Substitute fonts: DejaVu Sans / Serif -> DejaVu if installed, else Verdana / Times New Roman.
+are vector paths. Substitute fonts: DejaVu Sans -> Verdana, DejaVu Serif -> Times New Roman.
 Each label is pinned to its measured width with SVG textLength.
 """
 
@@ -22,10 +22,10 @@ W, H = 396.0, 179.43
 
 # source font -> (CSS family, weight, style)
 FONTS = {
-    'DejaVuSans': ("'DejaVu Sans',Verdana,'Segoe UI',sans-serif", 400, 'normal'),
-    'DejaVuSans-Oblique': ("'DejaVu Sans',Verdana,'Segoe UI',sans-serif", 400, 'italic'),
-    'DejaVuSans-Bold': ("'DejaVu Sans',Verdana,'Segoe UI',sans-serif", 700, 'normal'),
-    'DejaVuSerif': ("'DejaVu Serif','Times New Roman',serif", 400, 'normal'),
+    'DejaVuSans': ("Verdana,'DejaVu Sans','Segoe UI',sans-serif", 400, 'normal'),
+    'DejaVuSans-Oblique': ("Verdana,'DejaVu Sans','Segoe UI',sans-serif", 400, 'italic'),
+    'DejaVuSans-Bold': ("Verdana,'DejaVu Sans','Segoe UI',sans-serif", 700, 'normal'),
+    'DejaVuSerif': ("'Times New Roman','DejaVu Serif',serif", 400, 'normal'),
 }
 
 PATHS = [  # (d, fill, fill_opacity, stroke, stroke_opacity, width, dash, cap, join, evenodd)

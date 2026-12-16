@@ -65,16 +65,22 @@ def hatch(name, color, bg="none", step=1.1, lw=0.18, cross=False):
 
 FONTS = {
     "tnr": "Times New Roman,Times,Liberation Serif,serif",
-    "cal": "Calibri,Carlito,Helvetica Neue,Arial,sans-serif",
-    "yh": "Microsoft YaHei,PingFang SC,Arial,sans-serif",
-    "bin": "Berlin Sans FB,Calibri,Helvetica Neue,Arial,sans-serif",
+    "cal": "Helvetica Neue,Calibri,Carlito,Arial,sans-serif",
+    "yh": "Times New Roman,Microsoft YaHei,sans-serif",
+    "bin": "Helvetica Neue,Berlin Sans FB,Calibri,Arial,sans-serif",
 }
 
 
 def text(x, y, w, size, fam, bold, color, s):
     wt = "bold" if bold else "normal"
+    if fam == "yh":  # bullet dots; the plain middle dot of Times is much smaller than YaHei's
+        s = s.replace("·", "•")
+    body = escape(s)
+    for signs, face in (("ⅠⅡⅢⅣⅤ", "Times,Songti SC,serif"), ("₂", "Lucida Grande,DejaVu Sans,sans-serif")):
+        for c in signs:  # glyphs that Times New Roman lacks
+            body = body.replace(c, f'<tspan font-family="{face}">{c}</tspan>')
     add(f'<text x="{x}" y="{y}" textLength="{w}" lengthAdjust="spacingAndGlyphs" font-family="{FONTS[fam]}" '
-        f'font-size="{size}" font-weight="{wt}" fill="#{color}" xml:space="preserve">{escape(s)}</text>')
+        f'font-size="{size}" font-weight="{wt}" fill="#{color}" xml:space="preserve">{body}</text>')
 
 
 def frame(x, y, w, h, label="illustration", size=2.6, r=0):

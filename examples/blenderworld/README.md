@@ -69,7 +69,7 @@ If you reuse or adapt this figure, cite the original paper. All entries are in [
 
 ## Differences from the original
 
-- Wedges, sides, cards and rings are measured vector paths; all labels are live Futura text.
+- Wedges, sides, cards and rings are measured vector paths; all labels are live text. Avenir Next Demi Bold replaces Futura Medium, which Chrome embeds as Type 3.
 - The 83 photos, renders, the mascot and the logo are cropped from the paper at reduced resolution (720 px, JPEG).
 - The inner-ring labels are lighter in weight than the original and the wedge shading is approximate.
 

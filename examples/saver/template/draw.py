@@ -9,7 +9,7 @@ Independent redraw measured from the paper figure (page points, origin at the fi
 left, 1406 x 1097). Run uv run draw.py. Needs Google Chrome or Chromium for the PDF.
 Panel frames, cards, dots, connectors and every label are drawn here. The illustrations of the
 paper (pink arc, ring, petals, robot and the small icons) are placed from media/ at their
-measured boxes. Font: Cambria is not bundled; Cambria, Caladea, Georgia are tried in order and
+measured boxes. Font: Georgia replaces the Cambria of the paper and
 each label is pinned to its measured width.
 """
 
@@ -23,7 +23,7 @@ W, H = 1406.0, 1097.0
 HERE = Path(__file__).resolve().parent
 P = []
 add = P.append
-SERIF = "Cambria,Caladea,Georgia,'Times New Roman',serif"
+SERIF = "Georgia,Cambria,Caladea,'Times New Roman',serif"
 TIMES = "'Times New Roman',Times,serif"
 FONTS = {"B": (SERIF, "bold", "normal"), "R": (SERIF, "normal", "normal"), "BI": (SERIF, "bold", "italic"),
          "TBI": (TIMES, "bold", "italic"), "CO": ("'Courier New',Courier,monospace", "normal", "normal"),

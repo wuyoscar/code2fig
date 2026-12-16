@@ -160,7 +160,7 @@ text(494.3, 178.1, "LLM-Based Metrics", 12, "T")
 def metric(y1, y2, fn, a, b, w1, w2):
     for y, lab, rhs, w in ((y1, "Pred1", a, w1), (y2, "Pred2", b, w2)):
         text(435.4, y, lab + ":", 14.05, "TB")
-        add(f'<text x="475.5" y="{f(y)}" font-family="{MATH}" font-size="14.05" font-style="italic" textLength="{f(w)}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  {fn}(Label, {lab}) <tspan font-style="normal">{rhs}</tspan></text>')
+        add(f'<text x="475.5" y="{f(y)}" font-family="{MATH}" font-size="14.05" font-style="italic" textLength="{f(w)}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">  {fn}(Label, {lab}) <tspan font-style="normal">{escape(rhs)}</tspan></text>')
 
 
 metric(51.1, 67.9, "BLEU", "≈ 0.2", "≈ 0", 166.8, 156.2)

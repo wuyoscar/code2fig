@@ -9,7 +9,7 @@ The paper prints this figure as one raster (4096 x 3010 px). This script redraws
 panels and live text in that pixel space (printed at 396 x 291 pt). The medical thumbnails and
 the body illustration are cropped from the paper's raster at native resolution into media/.
 Run uv run draw.py. Needs Google Chrome or Chromium for the PDF.
-Font: Calibri (Carlito, Helvetica Neue, Arial as fallbacks); every line is pinned to its measured width.
+Font: Helvetica Neue in place of the paper's Calibri; every line is pinned to its measured width.
 """
 
 import math, os, re, shutil, subprocess, tempfile
@@ -23,7 +23,7 @@ W, H = 396.0, 291.0  # print size in points
 HERE = Path(__file__).resolve().parent
 P = []
 add = P.append
-FONT = "Calibri,Carlito,'Helvetica Neue',Arial,sans-serif"
+FONT = "'Helvetica Neue',Calibri,Carlito,Arial,sans-serif"
 ORANGE, RED, BLACK = "ed7d31", "ff0000", "000000"
 NAVY = "1f3864"
 COL = {"O": ORANGE, "R": RED, "K": BLACK}

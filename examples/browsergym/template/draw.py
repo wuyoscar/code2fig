@@ -219,12 +219,12 @@ for (x0, y0, x1, y1) in [(12.4, 42.6, 173.6, 201.5), (10.7, 40.9, 172.2, 199.9)]
 rect(9.4, 40.7, 161.7, 158.4, 0.8, fill="#000", fop=0.12)
 rect(8.9, 39.9, 161.7, 158.4, 0.8, fill="url(#pg)", stroke="#000", sw=0.274)
 rect(9.0, 40.1, 161.4, 12.1, 0.5, fill=BLUE)
-text("Efficient Parallel Experiments", 37.5, 49.1, 8.28, INK, stroke="#000", sw=0.28, width=107.6)
+text("Efficient Parallel Experiments", 37.5, 49.1, 8.28, INK, "Helvetica Neue, Helvetica, Arial, sans-serif", weight=500, width=107.6)
 
 # ---------------------------------------------------------------- your agent
 rect(26.7, 58.9, 119.5, 47.7, 1.2, fill="#f4eed7", stroke="#000", sw=0.352)
 rect(26.9, 59.1, 119.1, 12.3, 0.9, fill="#fbf8ee")
-text("Your Agent", 63.6, 67.5, 8.28, INK, stroke="#000", sw=0.28, width=40.2)
+text("Your Agent", 63.6, 67.5, 8.28, INK, "Helvetica Neue, Helvetica, Arial, sans-serif", weight=500, width=40.2)
 card(32.3, 76.5, 43.4, 21.5, BLUE)
 card(96.0, 76.8, 43.5, 21.6, BLUE)
 text("Dynamic", 41.5, 84.7, 6.38, INK)

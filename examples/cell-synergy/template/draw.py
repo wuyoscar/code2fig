@@ -262,7 +262,7 @@ TEXT = [
     (461.49, 90.59, 'middle', [('classification', 6.5, 0, '')]),
     (461.48, 98.39, 'middle', [('Predict distinct', 6.5, 0, '')]),
     (461.48, 106.19, 'middle', [('niche labels', 6.5, 0, '')]),
-    (355.4, 438.97, 'middle', [('Unimodal suﬀicient', 6.5, 0, '')]),
+    (355.4, 438.97, 'middle', [('Unimodal sufficient', 6.5, 0, '')]),
     (355.39, 446.77, 'middle', [('Cross-modal', 6.5, 0, '')]),
     (355.39, 454.57, 'middle', [('dependent', 6.5, 0, '')]),
     (380.91, 468.26, 'start', [('Emphasized', 6.5, 0, '')]),
